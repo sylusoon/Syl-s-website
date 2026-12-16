@@ -1,0 +1,14 @@
+@media (hover:hover) and (pointer:fine){html.cx,html.cx *{cursor:none!important}}
+.cx-shard,.cx-ring{position:fixed;left:0;top:0;width:0;height:0;overflow:visible;z-index:2147483647;pointer-events:none;opacity:0;transition:opacity .25s;will-change:transform}
+html.cx-in .cx-shard{opacity:1}
+.cx-shard svg{display:block;transform-origin:var(--hx) var(--hy);transform:translate(calc(var(--hx)*-1),calc(var(--hy)*-1));filter:drop-shadow(0 0 3px rgba(165,182,215,.26)) drop-shadow(0 1px 1px rgba(0,0,0,.55));transition:transform .32s cubic-bezier(.2,.7,.25,1),filter .32s}
+.cx-shard .glint{opacity:.55;transition:opacity .25s}
+html.cx-hot .cx-shard svg{transform:translate(calc(var(--hx)*-1),calc(var(--hy)*-1)) rotate(-8deg) scale(.88);filter:drop-shadow(0 0 5px rgba(190,205,235,.5)) drop-shadow(0 1px 1px rgba(0,0,0,.55))}
+html.cx-hot .cx-shard .glint{opacity:1}
+html.cx-down .cx-shard svg{transform:translate(calc(var(--hx)*-1),calc(var(--hy)*-1)) rotate(-8deg) scale(.76)}
+.cx-ring svg{display:block;transform:translate(-20px,-20px) scale(.4);opacity:0;transition:transform .35s cubic-bezier(.2,.7,.25,1),opacity .3s}
+html.cx-in.cx-hot .cx-ring{opacity:1}
+html.cx-hot .cx-ring svg{transform:translate(-20px,-20px) scale(1);opacity:1}
+html.cx-down .cx-ring svg{transform:translate(-20px,-20px) scale(.8)}
+html.cx-light .cx-shard svg{filter:drop-shadow(0 1px 2px rgba(16,16,20,.35))}
+html.cx-light .cx-ring path{stroke:rgba(16,16,20,.55)}
