@@ -1,0 +1,55 @@
+/* Typography themes — retro, elegant. html[data-type] selects one.
+   --fd display (name, headings) · --fa accent italics · --ft text · --fu small UI (nav, labels, eyebrow) */
+
+/* A · Didot 时装 — Bodoni Moda (matches the Didot cat) + Jost, a 1920s Paris geometric sans */
+html[data-type=a]{--fd:'Bodoni Moda',Didot,'Bodoni 72',serif;--fa:'Bodoni Moda',Didot,serif;--ft:Jost,'Futura',sans-serif;--fu:Jost,'Futura',sans-serif;
+  --name-w:500;--name-ls:.24em;--name-size:15px;--h-w:400;--h-ls:-.02em;--accent-ls:-.01em}
+/* B · 左岸书房 — Cormorant Garamond display + EB Garamond text: literary, old-style, bookish */
+html[data-type=b]{--fd:'Cormorant Garamond',Garamond,serif;--fa:'Cormorant Garamond',Garamond,serif;--ft:'EB Garamond',Garamond,serif;--fu:'EB Garamond',Garamond,serif;
+  --name-w:600;--name-ls:.26em;--name-size:16px;--h-w:400;--h-ls:-.015em;--accent-ls:0em}
+/* C · 巴黎海报 — Italiana caps + Cormorant italics + Josefin Sans: Art Deco poster */
+html[data-type=c]{--fd:Italiana,'Bodoni Moda',serif;--fa:'Cormorant Garamond',Garamond,serif;--ft:'Josefin Sans',Futura,sans-serif;--fu:'Josefin Sans',Futura,sans-serif;
+  --name-w:400;--name-ls:.3em;--name-size:17px;--h-w:400;--h-ls:.005em;--accent-ls:0em}
+
+html[data-type]{font-family:var(--ft)}
+html[data-type] .wordmark{font-family:var(--fd);font-weight:var(--name-w);letter-spacing:var(--name-ls);font-size:var(--name-size)}
+html[data-type] h1,html[data-type] h2,html[data-type] .page h1,html[data-type] .empty h1{font-family:var(--fd);font-weight:var(--h-w);letter-spacing:var(--h-ls)}
+html[data-type] .landing h1 em,html[data-type] .preview-title,html[data-type] .page .dek,html[data-type] .values h3,html[data-type] .footnote{font-family:var(--fa);font-style:italic;letter-spacing:var(--accent-ls)}
+html[data-type] .topnav,html[data-type] .tools,html[data-type] .eyebrow,html[data-type] .footer,html[data-type] .label{font-family:var(--fu)}
+html[data-type] .lead{font-family:var(--ft)}
+/* the numerals of the exposure timer stay tabular so they don't jitter */
+html[data-type] .exposure time{font-family:var(--fu);font-variant-numeric:tabular-nums}
+
+/* per-theme tuning */
+html[data-type=a] .landing h1{font-size:clamp(34px,4.6vw,68px)}
+html[data-type=a] .topnav{font-size:12px;letter-spacing:.06em}
+html[data-type=a] .eyebrow{letter-spacing:.26em}
+html[data-type=b] .landing h1{font-size:clamp(34px,3.9vw,58px);line-height:1.04}
+html[data-type=b] .topnav{font-size:15px;letter-spacing:.02em}
+html[data-type=b] .lead{font-size:16px}
+html[data-type=b] .eyebrow{font-size:11px;letter-spacing:.22em}
+html[data-type=b] .label{font-size:16px}
+html[data-type=c] .landing h1{font-size:clamp(36px,4.8vw,72px);line-height:1.02}
+html[data-type=c] .topnav{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+html[data-type=c] .eyebrow{letter-spacing:.28em}
+html[data-type=c] .lead{font-size:14px;line-height:1.7}
+html[data-type=c] .landing h1 em{font-size:1.1em}
+/* footer: contact links on the left, the place-and-horizon line on the right */
+.footer .fl{display:flex;gap:10px;align-items:baseline}
+.footer .fl a{color:var(--silver);transition:color .3s}.footer .fl a:hover{color:var(--white)}
+.footer .fr{display:flex;align-items:baseline;gap:8px;color:var(--white)}
+.footer .fr em{font:italic 500 18px/1 var(--fa,'Cormorant Garamond'),Garamond,serif;letter-spacing:.01em;text-transform:none}
+html[data-type] .landing h1{max-width:16em}
+.mark.logo{margin-right:0}.mark.logo svg{height:38px}html.book .mark.logo svg{height:34px}@media(max-width:767px){.mark.logo svg{height:30px}}
+/* greeting: a small italic "hi, i'm" above, the name large and upright in a calm Times-like serif */
+html[data-type] .landing h1.hello{margin-top:26px;font-family:Newsreader,'Times New Roman',Times,serif;font-weight:400;letter-spacing:-.025em;line-height:.98;max-width:none;font-size:clamp(46px,5.2vw,82px)}
+.landing h1.hello .hi{display:block;margin:0 0 .12em .04em;font:italic 400 .3em/1.1 Newsreader,'Times New Roman',serif;letter-spacing:0;color:var(--silver)}
+.landing h1.hello .nm{display:block;color:#e9e6f0}
+/* the name is printed in starlight: ivory into lavender and blue-grey, with fine grain like the sky behind it */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .landing h1.hello .nm{--nm-noise:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22220%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%221.05%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.16%20%200%200%200%200%20.17%20%200%200%200%200%20.32%20%200%200%200%203.4%20-1.75%22/%3E%3C/filter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url%28%23n%29%22/%3E%3C/svg%3E");color:transparent;background-image:var(--nm-noise),linear-gradient(100deg,#f4f0e8 0%,#e2dcef 38%,#bcb7dc 68%,#98a6cf 100%);background-size:220px 220px,100% 100%;-webkit-background-clip:text;background-clip:text;animation:grain 14s linear infinite}
+  .landing h1.hello .nm .wink{-webkit-text-fill-color:currentColor;color:var(--silver);background:none}
+}
+@keyframes grain{to{background-position:220px 110px,0 0}}
+
+.landing h1.hello .wink{font-size:.28em;letter-spacing:0;color:var(--silver);vertical-align:.25em;margin-left:.08em}

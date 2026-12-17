@@ -1,0 +1,195 @@
+/* SVG constellation, accessible navigation, hash routes. No external dependencies. */
+const main=document.getElementById('main'), menu=document.getElementById('menu'), panel=document.getElementById('menu-panel'), motion=document.getElementById('motion');
+const esc=(v='')=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const href=s=>'#/'+s.id; const sec=id=>SITE.sections.find(s=>s.id===id);
+let mode='map', lastNode=null, pending=null, resizeObserver=null;
+const reduceQuery=matchMedia('(prefers-reduced-motion: reduce)');
+function readPref(k){try{return localStorage.getItem(k)}catch{return null}}
+function savePref(k,v){try{localStorage.setItem(k,v)}catch{}}
+mode='map';
+let motionOff=reduceQuery.matches;   // motion is part of the work; only the OS-level reduce-motion setting turns it down
+function applyMotion(){document.documentElement.classList.toggle('reduce',motionOff);window.Universe?.setMotion(motionOff)}applyMotion();
+
+reduceQuery.addEventListener('change',e=>{if(e.matches){motionOff=true;applyMotion()}});
+panel.innerHTML='<p class="som-h">Contents</p>'+SITE.sections.map((s,i)=>`<a href="${href(s)}"><span class="sn">${['I','II','III','IV','V','VI','VII'][i]}.</span><span class="st">${esc(s.label)}</span><span class="sl"></span><span class="ss">${esc(s.subtitle)}</span></a>`).join('')+'<a class="som-home" href="#/">← Back to the stars</a>';
+function closeMenu(){if(!panel||!menu)return;panel.hidden=true;menu.setAttribute('aria-expanded','false')}
+menu?.addEventListener('click',()=>{panel.hidden=!panel.hidden;menu.setAttribute('aria-expanded',String(!panel.hidden))});
+document.addEventListener('click',e=>{if(menu&&!panel.hidden&&!panel.contains(e.target)&&!menu.contains(e.target))closeMenu()});
+document.addEventListener('keydown',e=>{if(menu&&e.key==='Escape'&&!panel.hidden){closeMenu();menu.focus()}});
+function indexRows(items){return items.map(s=>`<a class="index-row" href="${esc(s.href||href(s))}"><span class="number">${esc(s.num)}</span><span class="title">${esc(s.label)}</span><span class="sub">${esc(s.subtitle)}</span><span class="arrow" aria-hidden="true">↗</span></a>`).join('')}
+function rng(seed){let a=seed;return ()=>{a=(a*1664525+1013904223)>>>0;return a/4294967296}}
+function islandPath(x,y,r,seed,ring){let random=rng(seed), points=[];for(let i=0;i<22;i++){let a=i*Math.PI*2/22,dist=r*(.75+random()*.34)*(1+ring*.23);points.push([x+Math.cos(a)*dist*1.34,y+Math.sin(a)*dist*.77])}let d=`M${((points[21][0]+points[0][0])/2).toFixed(1)} ${((points[21][1]+points[0][1])/2).toFixed(1)}`;for(let i=0;i<22;i++){let p=points[i],q=points[(i+1)%22];d+=` Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${((p[0]+q[0])/2).toFixed(1)} ${((p[1]+q[1])/2).toFixed(1)}`}return d+' Z'}
+function drawMap(){const map=document.querySelector('.map');if(!map)return;const w=map.clientWidth,h=map.clientHeight, mobile=innerWidth<768; if(!w||!h)return;const positions={};SITE.sections.forEach(s=>{let p=mobile?s.mobile:s.desktop;positions[s.id]=[p[0]*w/100,p[1]*h/100];let a=map.querySelector(`[data-id="${s.id}"]`);a.style.left=p[0]+'%';a.style.top=p[1]+'%'});let stars='',random=rng(2241);for(let i=0;i<(mobile?100:230);i++){let x=random()*w,y=random()*h,r=.35+random()*.85,o=.12+random()*.38;stars+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#d1d5e0" opacity="${o.toFixed(2)}"/>`}const sf=map.querySelector('.starfield');sf.setAttribute('viewBox',`0 0 ${w} ${h}`);sf.innerHTML=stars;let lines='',seen=new Set();SITE.sections.forEach(s=>s.relations.forEach(id=>{let key=[s.id,id].sort().join('-');if(seen.has(key))return;seen.add(key);let [x,y]=positions[s.id],[a,b]=positions[id];let mx=(x+a)/2+(b-y)*.12,my=(y+b)/2-(a-x)*.12;lines+=`<path class="track" data-links="${s.id} ${id}" d="M${x} ${y} Q${mx} ${my} ${a} ${b}"/>`}));let islands=SITE.sections.map((s,i)=>{let [x,y]=positions[s.id],r=(mobile?25:Math.min(w/15,64))*s.size;return `<g class="island" data-island="${s.id}">${[0,1,2,3].map(j=>`<path d="${islandPath(x,y,r,941+i*47,j)}"/>`).join('')}</g>`}).join('');const svg=map.querySelector('.map-svg');svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=`<ellipse class="orbit" cx="${w*.49}" cy="${h*.48}" rx="${w*.37}" ry="${h*.37}" transform="rotate(-12 ${w*.49} ${h*.48})"/><ellipse class="orbit" cx="${w*.49}" cy="${h*.48}" rx="${w*.28}" ry="${h*.32}" transform="rotate(16 ${w*.49} ${h*.48})"/>${lines}${islands}`}
+function showPreview(id){window.Universe?.hover(id);let map=document.querySelector('.map'), preview=document.querySelector('.map-preview');if(!map||!preview)return;let s=sec(id);map.querySelectorAll('.node').forEach(a=>a.classList.toggle('active',a.dataset.id===id));map.querySelectorAll('.track').forEach(a=>a.classList.toggle('active',!!id&&a.dataset.links.split(' ').includes(id)));map.querySelectorAll('.island').forEach(a=>a.classList.toggle('active',a.dataset.island===id));preview.innerHTML=s?`<span class="eyebrow">${s.num} / ${esc(s.role)}</span><span class="preview-title">${esc(s.subtitle)}</span>`:'';preview.classList.remove('changed');void preview.offsetWidth;preview.classList.add('changed');let photo=map.querySelector('.map-photo');photo.classList.toggle('visible',!!s?.previewAsset);photo.style.backgroundImage=s?.previewAsset?`url(${JSON.stringify(s.previewAsset)})`:'';}
+function landing(){main.innerHTML=`<section class="landing"><div class="landing-head"><div><div class="eyebrow"><span class="exposure" aria-hidden="true"><i></i><svg class="aperture" viewBox="-11 -11 22 22" aria-hidden="true"><circle r="10"/><path d="M4.20 0.00L2.10 3.64L-2.10 3.64L-4.20 0.00L-2.10 -3.64L2.10 -3.64ZM4.20 0.00L4.69 8.83M2.10 3.64L-5.30 8.48M-2.10 3.64L-9.99 -0.35M-4.20 0.00L-4.69 -8.83M-2.10 -3.64L5.30 -8.48M2.10 -3.64L9.99 0.35"/></svg><time>00:00:00</time></span><span class="sr-only">A personal darkroom</span> / <span class="inf" aria-label="ongoing">∞</span></div><h1 class="hello"><span class="hi">${T('Hi, I’m','嗨！欢迎。我是')}</span><span class="nm">Sylvia Liu <span class="wink">;)</span></span></h1><p class="lead">${T('Welcome. Wander wherever you like.','很高兴认识你，请随心探索吧。')}</p></div></div><div id="view"></div></section>`;main.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;savePref('sylvia-view',mode);main.querySelectorAll('[data-mode]').forEach(a=>a.setAttribute('aria-pressed',String(a.dataset.mode===mode)));renderView()}));renderView()}
+function renderView(){resizeObserver?.disconnect();const view=document.getElementById('view');if(!view)return;if(mode==='index'){window.Universe?.setView('index');view.innerHTML=`<nav class="sommaire" aria-label="Section index"><p class="som-h">Contents</p>${SITE.sections.map((s,i)=>`<a href="${href(s)}"><span class="sn">${['I','II','III','IV','V','VI','VII'][i]}.</span><span class="st">${esc(s.label)}</span><span class="sl"></span><span class="ss">${esc(s.subtitle)}</span></a>`).join('')}</nav>`;return}view.innerHTML=`<div class="map" aria-label="Section map"><div class="atmosphere"></div><div class="map-photo"></div><svg class="starfield" aria-hidden="true"></svg><svg class="map-svg" aria-hidden="true"></svg>${SITE.sections.map(s=>`<a class="node" href="${href(s)}" data-id="${s.id}" aria-label="${esc(s.label)}: ${esc(s.subtitle)}"><span class="core"></span><span class="label"><span class="lt"><span class="ln">${esc(s.label)}</span>${s.hover?`<span class="lh" aria-hidden="true">${esc(s.hover)}</span>`:''}</span><small>${esc(s.role)}</small></span></a>`).join('')}</div><div class="map-preview" aria-hidden="true"></div>${felisMarkup()}`;initFelis(view);const map=view.querySelector('.map'), preview=view.querySelector('.map-preview');drawMap();resizeObserver=new ResizeObserver(drawMap);resizeObserver.observe(map);window.Universe?.attachMap(map);showPreview(null);map.querySelectorAll('.node').forEach(a=>{let id=a.dataset.id;a.addEventListener('mouseenter',()=>showPreview(id));a.addEventListener('mouseleave',()=>{if(document.activeElement!==a)showPreview(null)});a.addEventListener('focus',()=>showPreview(id));a.addEventListener('blur',()=>showPreview(null));a.addEventListener('click',()=>{lastNode=id})});map.addEventListener('pointermove',e=>{if(motionOff||e.pointerType==='touch')return;let rect=map.getBoundingClientRect();map.style.setProperty('--px',`${((e.clientX-rect.left)/rect.width-.5)*8}px`);map.style.setProperty('--py',`${((e.clientY-rect.top)/rect.height-.5)*8}px`)});map.addEventListener('pointerleave',()=>{map.style.setProperty('--px','0px');map.style.setProperty('--py','0px')})}
+function page(id,body,cls='',title=null,subtitle=null){const s=sec(id);main.innerHTML=`<article class="page ${cls}"><a class="back" href="#/" aria-label="Back to map or index">← <span>Back to ${mode==='map'?'map':'index'}</span></a><div class="eyebrow">${s.num} / ${esc(s.role)}</div>${title===false?'':`<h1>${esc(title||s.label)}</h1><p class="dek">${esc(subtitle||s.subtitle)}</p>`}${body}</article>`}
+function placeholder(text,sub='Approved media to be added'){return `<div class="media-placeholder" role="img" aria-label="${esc(text)} — placeholder"><span class="cross" aria-hidden="true">✳</span><span>${esc(text)}</span><small>${esc(sub)}</small></div>`}
+function showAbout(){page('about',`<div class="draft">About / Draft copy</div>${SITE.about.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}<div class="rule"></div><h2>My Journey</h2><div class="journey">${SITE.journey.map(j=>`<article><h3>${esc(j.title)}</h3><p>${esc(j.text)}</p></article>`).join('')}</div><div class="rule"></div><h2>What guides me</h2><div class="values"><article><h3>Connection.</h3><p>To build genuine relationships with people.</p></article><article><h3>Curiosity.</h3><p>To keep asking how the world works.</p></article><article><h3>Courage.</h3><p>To take thoughtful risks, even when the outcome is uncertain.</p></article></div>`,'',null,SITE.about.intro)}
+function showWork(slug){if(slug){const c=SITE.work.find(w=>w.slug===slug);if(!c)return notFound();page('work',`<a class="back" href="#/work">← All selected work</a><p class="draft">${esc(c.status)}</p><p>This case is awaiting review. No unapproved claims, internal metrics or company materials have been published.</p><div class="rule"></div>${['Context','Problem','My role','Approach & key decisions','Evidence & outcome','Reflection'].map(t=>`<h2>${t}</h2><p>${esc(c[t]||'To be completed.')}</p>`).join('')}`,'work-page',c.title,c.category);return}page('work',`<p>Selected explorations in product, strategy, and business. Case studies will be added as the work is reviewed.</p><nav class="index-list" aria-label="Work case studies">${indexRows(SITE.work.map((w,i)=>({num:String(i+1).padStart(2,'0'),label:w.title,subtitle:w.status,href:'#/work/'+w.slug})))}</nav>`,'work-page')}
+function showSoula(){page('soula',`${placeholder('SouLA / stage & team photography')}<div class="metric"><strong>${esc(SITE.soula.headline)}</strong><span>${esc(SITE.soula.metric)}</span></div><div class="draft">Audience scope and measurement date pending confirmation.</div><p>Music, collective creation, and the work of building a community.</p><div class="section-grid">${SITE.soula.sections.map(s=>`<article><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></article>`).join('')}</div>${SITE.soula.footnote?`<p class="footnote">${esc(SITE.soula.footnote)}</p>`:''}`)}
+function showLens(slug){const series=SITE.photos.find(s=>s.slug===slug);if(slug&&!series)return notFound();if(series){page('lens',`<a class="back" href="#/lens">← Collections</a><div class="gallery">${series.images.map((im,i)=>`<button data-photo="${i}" aria-label="Open photograph ${i+1}"><img loading="lazy" src="${esc(im.src)}" alt="${esc(im.alt||'Photograph')}"></button>`).join('')}</div><dialog id="lightbox"><img alt=""><div class="controls"><button data-prev aria-label="Previous photograph">←</button><span id="photo-caption"></span><button data-next aria-label="Next photograph">→</button><button data-close aria-label="Close">×</button></div></dialog>`,'',series.title,series.intro);bindLightbox(series);return}page('lens',SITE.photos.length?`<div class="gallery">${SITE.photos.map(s=>`<a href="#/lens/${esc(s.slug)}">${esc(s.title)} ↗</a>`).join('')}</div>`:`${placeholder('Photography / collections','Awaiting original photographs — no substitute artwork.')}<p>${T('Photographic series will appear here, in their original tonality and composition.','摄影系列将以原有的影调与构图在这里呈现。')}</p>`)}
+function bindLightbox(series){let d=document.getElementById('lightbox'),i=0,trigger;function set(n){i=(n+series.images.length)%series.images.length;let p=series.images[i];d.querySelector('img').src=p.src;d.querySelector('img').alt=p.alt||'Photograph';d.querySelector('#photo-caption').textContent=p.caption||`${i+1} / ${series.images.length}`}main.querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>{trigger=b;set(+b.dataset.photo);d.showModal();d.querySelector('[data-close]').focus()}));d.querySelector('[data-prev]').onclick=()=>set(i-1);d.querySelector('[data-next]').onclick=()=>set(i+1);d.querySelector('[data-close]').onclick=()=>d.close();d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')set(i-1);if(e.key==='ArrowRight')set(i+1)});d.addEventListener('close',()=>trigger?.focus())}
+function showCuriosities(){page('curiosities',`<div class="empty"><div class="ring" aria-hidden="true"></div><h1>Still unfolding.</h1><p>To be discovered.</p></div>`,'',false)}
+function showConnect(){page('connect',`<p>If our paths resonate, I’d love to hear from you.</p><div class="connect-links"><a href="mailto:${esc(SITE.email)}"><div>Email<br><span>${esc(SITE.email)}</span></div>↗</a><a href="${esc(SITE.linkedin)}" target="_blank" rel="noopener noreferrer"><div>LinkedIn<br><span>Connect with Sylvia</span></div>↗</a>${SITE.instagram?`<a href="https://www.instagram.com/${encodeURIComponent(SITE.instagram)}/" target="_blank" rel="noopener noreferrer"><div>Instagram<br><span>@${esc(SITE.instagram)}</span></div>↗</a>`:''}</div>`,'', 'Perhaps our paths will cross.','An open harbor.')}
+function notFound(){main.innerHTML='<article class="page"><h1>Uncharted.</h1><p>This destination does not exist.</p><a class="back" href="#/">← Back to map</a></article>'}
+function route(focus=true){resizeObserver?.disconnect();closeMenu();document.body.classList.remove('navigating');clearTimeout(pending);const path=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean),id=path[0];document.documentElement.classList.toggle('book',!!id);window.SylviaCursor?.lock(null);if(!id){landing();document.title='Sylvia Liu — Still developing'}else{let s=sec(id);document.title=`${s?.label||'Uncharted'} — Sylvia Liu`;window.Universe?.setView('page',id);({about:bookAbout,work:()=>bookWork(path[1]),music:bookMusic,soula:()=>location.replace('#/music'),lens:()=>bookLens(path[1]),curiosities:bookCuriosities,connect:bookConnect}[id]||bookNotFound)()}if(focus){window.scrollTo(0,0);if(!id&&lastNode&&mode==='map'){main.querySelector(`[data-id="${lastNode}"]`)?.focus({preventScroll:true})}else main.focus({preventScroll:true})}}
+/* Book pages: every section opens as a chapter set like a French literary book, in black and white. */
+const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
+const CAT_SVG=`<svg viewBox="138 144 310 746" aria-hidden="true"><path d="${document.querySelector('.mark.logo path')?.getAttribute('d')||''}"/></svg>`;
+const FIN='<i class="fin" aria-hidden="true"></i>';
+const chapterNo=id=>ROMAN[SITE.sections.findIndex(s=>s.id===id)]||'';
+const ZHN=['一','二','三','四','五','六','七','八','九','十'];
+const chLabel=id=>T('Chapter '+chapterNo(id),'第'+(ZHN[SITE.sections.findIndex(s=>s.id===id)]||'')+'章');
+function bookNight(){let j=false;try{j=localStorage.getItem('sl-jour')==='1'}catch(e){}document.documentElement.classList.toggle('jour',j);return j}
+function chapter(id,{title,dek,body,sub}){
+  const s=sec(id),i=SITE.sections.findIndex(x=>x.id===id),next=SITE.sections[(i+1)%SITE.sections.length],n=chapterNo(id);
+  const jour=bookNight();
+  main.innerHTML=`<article class="book" data-ch="${esc(id)}">
+  <div class="rh"><a class="back" href="#/">← <span>${T('Back to the stars','回到星空')}</span></a><span class="rc">${esc(s.label)}</span>
+    <span class="rr"><button class="jn" type="button" aria-label="Switch between night and day pages"><span class="${jour?'':'on'}">${T('Night','夜')}</span> · <span class="${jour?'on':''}">${T('Day','昼')}</span></button><span class="folio">${n}${sub?'.'+esc(sub):''}</span></span></div>
+  <header class="chead"><p class="cno dev">${chLabel(id)}</p><h1 class="dev">${esc(title||s.label)}</h1><p class="cdek dev">${esc(dek||s.subtitle)}</p><div class="orn dev" aria-hidden="true">⁂</div></header>
+  <div class="cbody">${body}</div>
+  <nav class="turn dev" aria-label="Next chapter"><a href="#/${esc(next.id)}"><small>${chLabel(next.id)}</small><span>${esc(next.label)} →</span></a></nav>
+  </article>`;
+  bindBook();
+}
+function bindBook(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+  main.querySelectorAll('.dev').forEach((el,i)=>{if(el.closest('.chead'))el.style.transitionDelay=(0.35+i*0.16)+'s';io.observe(el)});
+  const b=main.querySelector('.jn');
+  b?.addEventListener('click',e=>{
+    const j=!document.documentElement.classList.contains('jour');try{localStorage.setItem('sl-jour',j?'1':'0')}catch(err){}
+    const go=()=>{document.documentElement.classList.toggle('jour',j);b.children[0].classList.toggle('on',!j);b.children[1].classList.toggle('on',j)};
+    if(!document.startViewTransition||reduceQuery.matches){go();return}
+    const x=e.clientX||innerWidth-40,y=e.clientY||40,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(go).ready.then(()=>document.documentElement.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:900,easing:'cubic-bezier(.2,.7,.2,1)',pseudoElement:'::view-transition-new(root)'}));
+  });
+}
+const prose=ps=>`<div class="prose dev">${ps.map((p,i)=>`<p>${esc(p)}${i===ps.length-1?FIN:''}</p>`).join('')}</div>`;
+const leaders=rows=>`<ol class="leaders dev">${rows.map(r=>`<li><a href="${esc(r.href)}"${r.ext?' target="_blank" rel="noopener noreferrer"':''}><b>${esc(r.a)}</b><span class="lead"></span><span class="rv">${esc(r.b)}</span></a></li>`).join('')}</ol>`;
+const endcat=`<div class="fin-c dev">${FIN}</div>`;
+
+function bookAbout(){
+  const p=SITE.about.paragraphs;
+  chapter('about',{body:`<div class="col wrap">
+    <h2 class="sh dev">${T('Who I Am','我是谁')}</h2>
+    <div class="prose dev">${[p[0],p[2],p[3]].map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+  </div>
+  <section class="journey" aria-label="Journey">
+    <h2 class="sh dev">${T('Journey','旅程')}</h2>
+    <p class="jr-lede dev">${esc(p[1])}</p>
+    <figure class="jr-origin dev"><canvas aria-hidden="true"></canvas><figcaption><b>${T('Inner Mongolia &amp; Beijing','内蒙古与北京')}</b><i>${T('Where it began.','起点')}</i> ${T('Grasslands taught me to look outward, the city to reach upward.','草原教我向外看，城市教我向上走。')}</figcaption></figure>
+    <div class="jr-route">${SITE.journey.map(j=>`<div class="jr-stop ${j.side==='l'?'l':'r'}"><b>${esc(j.place)}</b><i>${esc(j.when)}</i><span>${esc(j.text)}</span></div>`).join('')}</div>
+    <figure class="jr-ocean dev"><canvas aria-hidden="true"></canvas><figcaption><b>${T('Los Angeles, California','加州 · 洛杉矶')}</b><i>${T('Now.','此刻')}</i> ${T('Open to wherever opportunity calls.','去往任何机会召唤的地方。')}</figcaption></figure>
+  </section>
+  <div class="col wrap">
+    <h2 class="sh dev">${T('What Guides Me','指引我的')}</h2>
+    <div class="run dev">${T(`<p><b>Connection.</b> To build genuine relationships with people.</p><p><b>Curiosity.</b> To keep asking how the world works.</p><p><b>Courage.</b> To take thoughtful risks, even when the outcome is uncertain.${FIN}</p>`,`<p><b>连接。</b>与人建立真诚的关系。</p><p><b>好奇。</b>不断追问世界如何运转。</p><p><b>勇气。</b>即使结果未知，也敢于审慎地冒险。${FIN}</p>`)}</div>
+  </div>`});
+  const j=main.querySelector('.journey');const go=()=>{if(!j.isConnected)return;window.SylviaJourney?SylviaJourney.mount(j):setTimeout(go,60)};requestAnimationFrame(go);
+}
+function bookWork(slug){
+  if(slug){const c=SITE.work.find(w=>w.slug===slug);if(!c)return bookNotFound();
+    const parts=['Context','Problem','My role','Approach & key decisions','Evidence & outcome','Reflection'],partsZ=['背景','问题','我的角色','方法与关键决策','证据与结果','反思'];
+    chapter('work',{title:c.title,dek:c.category,sub:String(SITE.work.indexOf(c)+1),body:`<div class="col wrap"><p class="draft-n dev">${esc(c.status)}${T(' — this case is awaiting review. No unapproved claims, internal metrics or company materials have been published.','。案例待审阅，尚未发布任何未经批准的说法、内部数据或公司资料。')}</p>
+      <div class="run dev">${parts.map((t,i)=>`<p><b>${esc(T(t,partsZ[i]))}${T('.','。')}</b> ${esc(c[t]||T('To be completed.','待补充。'))}${i===parts.length-1?FIN:''}</p>`).join('')}</div>
+      <p class="aside-link dev"><a href="#/work">← ${T('All selected work','全部经历')}</a></p></div>`});return}
+  const grp=(g,n,h,lede)=>{const L=SITE.work.filter(w=>w.group===g);return `<section class="wk-part dev"><h2 class="sh">${n}. ${h}</h2><p class="wk-lede">${lede}</p><ol class="entries">${L.map(w=>`<li><a href="#/work/${esc(w.slug)}"><b>${esc(w.title)}</b><i>${esc(w.category)}</i><span>${esc(w.status)}</span></a></li>`).join('')}</ol></section>`};
+  chapter('work',{body:`<div class="col">${grp('intern','I',T('Internships','公司实习'),T('Inside companies, learning how value is created.','在公司里，学习价值如何被创造。'))}${grp('own','II',T('Independent Projects','个人实践'),T('On my own, building from zero.','靠自己，从零开始搭建。'))}${endcat}</div>`});
+}
+function bookMusic(){
+  const s=SITE.soula;
+  chapter('music',{body:`<div class="col wrap">
+    <div class="prose dev"><p>${T('Singing is how I listen to the world. I sing every day — with SouLA A Cappella, with my band, and on my own.','唱歌是我倾听世界的方式。我每天都在唱：和 SouLA A Cappella 一起，和我的乐队一起，也一个人唱。')}</p></div>
+    <h2 class="sh dev">SouLA A Cappella</h2>
+    <p class="big-n dev">${esc(s.headline.replace(/,/g,'\u202f'))}</p><p class="big-c dev">${esc(s.metric)}</p>
+    <aside class="note dev">${T('Audience scope and measurement date pending confirmation.','受众范围与统计时间待确认。')}</aside>
+    <div class="run dev">${T('<p><b>President.</b> I run the organization — its people, its performances and its voice.</p>','<p><b>社长。</b>我负责整个团体：它的成员、演出与声音。</p>')}${s.sections.map(x=>`<p><b>${esc(x.title)}${T('.','。')}</b> ${esc(x.text)}</p>`).join('')}</div>
+    <h2 class="sh dev">${T('The band','乐队')}</h2>
+    <div class="run dev"><p><b>${T('Repertoire &amp; recordings.','曲目与录音。')}</b> ${T('To be added.','待补充。')}${FIN}</p></div>
+    ${s.footnote?`<blockquote class="epi dev">“${esc(s.footnote)}”</blockquote>`:''}</div>`});
+}
+function bookLens(slug){
+  if(slug||SITE.photos.length)return showLens(slug);   // real photo series keep the gallery and lightbox
+  chapter('lens',{body:`<div class="col"><div class="prose plain dev"><p>${T('Photographic series will appear here, in their original tonality and composition.','摄影系列将以原有的影调与构图在这里呈现。')}</p></div>
+    <div class="plates dev">${['i','ii','iii'].map(r=>`<figure><div>${T('Coming soon','即将呈现')}</div><figcaption>${T('Plate','图版')} ${r}</figcaption></figure>`).join('')}</div>${endcat}</div>`});
+}
+function bookCuriosities(){
+  chapter('curiosities',{body:`<div class="col">${prose([T('Some chapters are still being written. This one is kept open on purpose, for what has not yet come into focus.','有些章节还在书写。这一章特意留白，留给那些尚未清晰的事物。')])}</div>`});
+}
+function bookConnect(){
+  const rows=[{a:T('Email','邮箱'),b:SITE.email,href:'mailto:'+SITE.email},{a:'LinkedIn',b:'linkedin.com/in/sylvialiu030',href:SITE.linkedin,ext:1}];
+  if(SITE.instagram)rows.push({a:'Instagram',b:'@'+SITE.instagram,href:`https://www.instagram.com/${encodeURIComponent(SITE.instagram)}/`,ext:1});
+  chapter('connect',{dek:T('All the waters of the world meet again.','全世界的水都会重逢。'),body:`<div class="col"><div class="prose plain dev"><p>${T('If our paths resonate, I’d love to hear from you.','如果我们的方向彼此共鸣，很期待收到你的消息。')}</p></div>${leaders(rows)}${endcat}</div>`});
+}
+function bookNotFound(){
+  bookNight();
+  main.innerHTML=`<article class="book perdu"><div class="pcat">${CAT_SVG}</div><p class="cno">CDIV</p><h1>${T('This frame didn’t develop.','这一帧没有显影。')}</h1><p class="cdek">${T('The page you were looking for has wandered off — like a cat.','你要找的页面，像猫一样溜走了。')}</p><a class="pback" href="#/">← ${T('Back to the stars','回到星空')}</a></article>`;
+}
+
+const NAVZ={'#/work':'工作','#/music':'音乐','#/lens':'镜头','#/connect':'联系'};
+function paintLang(){const zh=SL_LANG()==='zh';
+  document.querySelectorAll('.lang-switch [data-lang]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.lang===SL_LANG())));
+  document.querySelectorAll('.topnav a').forEach(x=>{x.dataset.en??=x.textContent;x.textContent=zh?(NAVZ[x.getAttribute('href')]||x.dataset.en):x.dataset.en});
+  document.querySelectorAll('.footer .fl a').forEach(x=>{x.dataset.en??=x.textContent;x.textContent=zh&&x.dataset.en==='Email'?'邮箱':x.dataset.en})}
+document.querySelectorAll('.lang-switch [data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang===SL_LANG())return;const y=scrollY;setSiteLang(b.dataset.lang);paintLang();route(false);requestAnimationFrame(()=>scrollTo(0,y))}));
+paintLang();
+
+/* ——— Easter egg: Felis, the lost cat constellation ———
+   A few ordinary-looking stars in the empty north-east of the map. As the pointer comes near, the reticle
+   locks on, lines draw between the stars and the cat appears, with its name. A click opens its story. */
+const CAT_D=document.querySelector('.mark.logo path')?.getAttribute('d')||'';
+function felisMarkup(){
+  return `<div class="felis" id="felis"><button class="felis-hit" type="button" aria-label="Felis, a lost constellation. Open its story." aria-haspopup="dialog">
+    <svg class="felis-art" viewBox="118 124 350 786" aria-hidden="true"><defs>
+      <pattern id="felis-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="9" stroke="#e6e9f2" stroke-width="1.4"/></pattern>
+      <clipPath id="felis-clip"><path d="${CAT_D}"/></clipPath></defs>
+      <g class="felis-cat"><rect x="118" y="124" width="350" height="786" fill="url(#felis-hatch)" clip-path="url(#felis-clip)" opacity=".38"/><path d="${CAT_D}" fill="none" stroke="#e6e9f2" stroke-width="3"/></g>
+      <polyline class="felis-lines" fill="none" stroke="#e6e9f2" stroke-width="2.2" stroke-dasharray="7 9"/>
+      <g class="felis-stars"></g></svg></button>
+    <div class="felis-name" aria-hidden="true"><em>Felis</em><small>${T('Felis · Lalande, 1799 · a lost constellation','Felis 猫座 · 拉朗德，1799 · 失落的星座')}</small></div>
+    <div class="felis-card" role="dialog" aria-label="Felis, the lost cat constellation" hidden>
+      <button class="felis-x" type="button" aria-label="Close">×</button>
+      <p class="fc-k"><a href="https://en.wikipedia.org/wiki/Felis_(constellation)" target="_blank" rel="noopener noreferrer" title="Felis on Wikipedia">Felis</a> · <span>${T('the Cat','猫座')}</span></p>
+      ${T('<p>Felis was created in 1799 by the French astronomer Jérôme Lalande. Two years later, Johann Elert Bode drew it into his great star atlas, <i>Uranographia</i> (1801).</p>','<p>猫座由法国天文学家热罗姆·拉朗德在 1799 年创立。两年后的 1801 年，约翰·埃勒特·波得将其画进了自己的星图巨著《Uranographia》。</p>')}
+      <p>${T('Lalande loved cats dearly. The sky held two lions and a lynx, yet not a single cat, and this he regretted. So he gave the cat a constellation of its own.','拉朗德喜欢猫，非常。天上有两头狮子和一只猞猁，却没有一只猫，他对此感到遗憾。于是，他为猫创造了一个属于它自己的星座。')}</p>
+      <div class="fc-note-wrap"><svg class="fc-arrow" viewBox="0 0 70 54" aria-hidden="true"><path d="M62 50 C 40 52, 18 44, 22 28 C 25 16, 40 16, 38 27 C 36 36, 20 34, 10 12"/><path d="M5 18 L10 11 L16 17"/></svg><p class="fc-note">${T('Syl: I share his regret. :(','Syl：我对此也很遗憾。:(')}</p></div>
+      <p>${T('It never found a lasting place among the official constellations, and by the end of the nineteenth century it had faded from star charts, a lost constellation.','它始终没能在正式星座中站稳脚跟。至十九世纪末，它已从星图中被隐去，成了一个失落的星座。')}</p>
+    </div></div>`;
+}
+function initFelis(view){
+  const box=view.querySelector('#felis');if(!box)return;
+  const svg=box.querySelector('.felis-art'),path=svg.querySelector('.felis-cat path'),line=svg.querySelector('.felis-lines'),sg=svg.querySelector('.felis-stars');
+  const card=box.querySelector('.felis-card'),hit=box.querySelector('.felis-hit');
+  // place the stars on the cat's own outline, so the constellation really draws the logo
+  const L=path.getTotalLength(),picks=[0.02,0.1,0.19,0.3,0.42,0.53,0.64,0.76,0.88];
+  const pts=picks.map(f=>path.getPointAtLength(f*L));
+  line.setAttribute('points',pts.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '));
+  sg.innerHTML=pts.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="${i%3?7:10}" class="fs-glow"/><circle cx="${p.x}" cy="${p.y}" r="${i%3?3:4.4}" class="fs"/>`).join('');
+  let p=0,target=0,raf=0,open=false;
+  const center=()=>{const r=svg.getBoundingClientRect();return {x:r.left+r.width*.6,y:r.top+r.height*.46,r:Math.max(r.width,r.height)}};
+  function step(){p+=(target-p)*0.08;if(Math.abs(target-p)<0.002)p=target;box.style.setProperty('--fp',p.toFixed(3));
+    if(p!==target)raf=requestAnimationFrame(step);else raf=0}
+  function set(t){target=t;if(!raf)raf=requestAnimationFrame(step)}
+  function onMove(e){if(!document.body.contains(box)){removeEventListener('pointermove',onMove);return}
+    if(open)return;const c=center(),d=Math.hypot(e.clientX-c.x,e.clientY-c.y);
+    const near=1-Math.min(1,Math.max(0,(d-c.r*0.35)/(c.r*0.9)));   // 0 far … 1 right over it
+    set(near);window.SylviaCursor?.lock(near>0.25?{x:c.x,y:c.y}:null)}
+  addEventListener('pointermove',onMove,{passive:true});
+  function show(v){open=v;card.hidden=!v;box.classList.toggle('open',v);hit.setAttribute('aria-expanded',String(v));if(v){set(1);window.SylviaCursor?.lock(null);card.querySelector('.felis-x').focus()}else hit.focus()}
+  hit.addEventListener('click',()=>show(!open));
+  card.querySelector('.felis-x').addEventListener('click',()=>show(false));
+  card.addEventListener('pointerdown',e=>e.stopPropagation());
+  document.addEventListener('keydown',e=>{if(open&&e.key==='Escape')show(false)});
+  document.addEventListener('pointerdown',e=>{if(open&&!box.contains(e.target))show(false)});
+}
+
+window.addEventListener('hashchange',()=>route());
+// Normal links and keyboard activation work without interception; only mouse clicks on map nodes receive a short transition.
+main.addEventListener('click',e=>{const a=e.target.closest('.node');if(!a||motionOff||e.detail===0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;e.preventDefault();if(pending)return;document.body.classList.add('navigating');if(window.Universe){pending=1;window.Universe.flyTo(a.dataset.id,()=>{pending=null;location.hash=a.getAttribute('href')});return}pending=setTimeout(()=>{pending=null;location.hash=a.getAttribute('href')},300)});
+document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();main.focus();main.scrollIntoView({block:'start'})});
+route(false);
+
+/* darkroom exposure timer: time spent on the site, shown like an enlarger timer */
+(()=>{const t0=Date.now(),pad=n=>String(n).padStart(2,'0');setInterval(()=>{const el=document.querySelector('.exposure time');if(!el)return;const s=Math.floor((Date.now()-t0)/1000);el.textContent=`${pad(Math.floor(s/3600))}:${pad(Math.floor(s/60)%60)}:${pad(s%60)}`},1000)})();

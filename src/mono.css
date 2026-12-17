@@ -1,0 +1,19 @@
+/* ——— Monochrome edition: no coloured glow anywhere, only black, white and greys ——— */
+html.mono{--black:#000;--white:#fff;--violet:#2a2a2a;--navy:#1a1a1a;--silver:#c8c8c8;--muted:#9a9a9a;--line:rgba(255,255,255,.2);background:#000}
+html.mono body{background:#000}
+html.mono #universe{filter:grayscale(1) contrast(1.06)}
+html.mono .u-safelight{display:none!important}
+html.mono .u-vignette{filter:grayscale(1)}
+html.mono .top{background:linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,0))}
+html.mono .exposure i,html.mono .exposure i::after{background:#fff!important;box-shadow:0 0 6px rgba(255,255,255,.6)!important}
+html.mono .wordmark i,html.mono .wordmark em{color:#9a9a9a}
+html.mono .landing h1 em,html.mono .eyebrow .inf{color:#d0d0d0}
+html.mono .cc-lag .rec{background:currentColor!important;box-shadow:none!important}
+html.mono .cc-pt,html.mono .cc-lag{color:#fff}
+html.mono .cc-pt .dot{box-shadow:0 0 6px rgba(255,255,255,.6)}
+html.mono .map-preview *,html.mono .label,html.mono .label small{color:inherit}
+html.mono .landing h1.hello .nm{background-image:var(--nm-noise),linear-gradient(100deg,#f4f4f4 0%,#d6d6d6 45%,#a8a8a8 100%)!important}
+html.mono .felis-card .fc-note,html.mono .felis-card .fc-arrow path{color:#8f8f8f;stroke:#8f8f8f}
+html.mono .felis-card .fc-note{color:#8f8f8f}
+html.mono .felis .fs-glow{fill:rgba(255,255,255,.14)}
+html.mono .exposure i{animation:none}
