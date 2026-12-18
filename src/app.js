@@ -79,7 +79,7 @@ function bookAbout(){
   const pyramid=`<figure class="ab-pyr dev" aria-label="${T('Core abilities','底层能力')}: High Agency, Taste, Decisiveness, Empathy, Deep Thinking, Resilience">
     <svg viewBox="0 0 600 330" role="img" aria-hidden="true"><path class="pyr-edge" d="M300 8 L568 322 L32 322 Z"/><path class="pyr-cut" d="M206 118 H394 M142 193 H458 M83 262 H517"/><circle class="pyr-apex" cx="300" cy="8" r="3.4"/>
     ${tier(94,'High Agency',1.2)}${tier(163,'Taste · Decisiveness',.9)}${tier(235,'Empathy · Deep Thinking',.6)}${tier(300,'Resilience',.3)}</svg></figure>`;
-  const TRACKS=['2veF4EOyA8zhcLjmlqXwzo','2jI6Z31VHzapVyPBdaTMuX'];
+  const TRACKS=['2veF4EOyA8zhcLjmlqXwzo','2jI6Z31VHzapVyPBdaTMuX','7N0spG9rT7zFYBBdhICrt8'];
   const playlist=`<div class="ab-playlist dev" aria-label="Playlist">${TRACKS.map(id=>`<iframe title="Spotify" src="https://open.spotify.com/embed/track/${id}?utm_source=generator&amp;theme=0" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`).join('')}</div>`;
   chapter('about',{title:T('About','关于'),rc:"Syl's Bio",dekHtml:'<span hidden></span>',body:`<section class="journey about-flow" aria-label="Sylvia Liu">
     <figure class="ab-portrait dev"><img src="photos/portrait-960.webp" srcset="photos/portrait-960.webp 960w, photos/portrait-1440.webp 1440w" sizes="(max-width:800px) 100vw, 760px" width="1440" height="960" alt="Sylvia Liu" decoding="async"></figure>
