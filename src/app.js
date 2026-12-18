@@ -132,7 +132,7 @@ function bookCuriosities(){
 function bookConnect(){
   const rows=[{a:T('Email','邮箱'),b:SITE.email,href:'mailto:'+SITE.email},{a:'LinkedIn',b:'linkedin.com/in/sylvialiu030',href:SITE.linkedin,ext:1}];
   if(SITE.instagram)rows.push({a:'Instagram',b:'@'+SITE.instagram,href:`https://www.instagram.com/${encodeURIComponent(SITE.instagram)}/`,ext:1});
-  chapter('connect',{dek:T('All the waters of the world meet again.','全世界的水都会重逢。'),body:`<div class="col"><div class="prose plain dev"><p>${T('If our paths resonate, I’d love to hear from you.','如果我们的方向彼此共鸣，很期待收到你的消息。')}</p></div>${leaders(rows)}${endcat}</div>`});
+  chapter('connect',{title:T('All the waters of the world meet again.','全世界的水都会重逢。'),dekHtml:'<span hidden></span>',body:`<div class="col">${leaders(rows)}${endcat}</div>`});
 }
 function bookNotFound(){
   bookNight();
