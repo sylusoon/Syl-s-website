@@ -16,6 +16,31 @@ const SITE = {
   // Photo series, newest roll first. Images live in photos/lens/<slug>/NN-960.webp and NN-2000.webp.
   // {slug,date,place,placeZh,tags:[street|fashion|film|digital|portrait|travel],cover,title,titleZh,dek,dekZh,intro,introZh,gear,images:[{n,zh:'中文标签',x:'exposure',w,h,alt}]}.
   // Optional hang:['hero','right','left','pair','small','wide',...] sets how each photo is hung on the series page. No borrowed art.
+  /* Untitled photographs, hung together below the series and ordered by colour. Add {n,w,h,alt} in colour order. */
+  lensLoose:{slug:'loose',title:'',titleZh:'',images:[
+    {n:'01',w:4352,h:3264,alt:'A gallery hung with red textiles'},
+    {n:'02',w:4352,h:3264,alt:'A jewellery shop, a woman in a black dress'},
+    {n:'03',w:3251,h:2508,alt:'A bookshop lit by tall arched windows'},
+    {n:'04',w:2272,h:1496,alt:'An open kitchen counter at night'},
+    {n:'05',w:2272,h:1496,alt:'A child at a table, a red bowl in front'},
+    {n:'06',w:2267,h:1503,alt:'An orange and white cat on a desk'},
+    {n:'07',w:2268,h:1506,alt:'A cat watching from a window'},
+    {n:'08',w:2272,h:1496,alt:'A white-tiled kitchen, a cook at work'},
+    {n:'09',w:4352,h:3264,alt:'Stairs down to a crosswalk'},
+    {n:'10',w:2730,h:1820,alt:'A rider galloping across sand'},
+    {n:'11',w:2730,h:1820,alt:'Horses under heavy cloud'},
+    {n:'12',w:2730,h:1820,alt:'Horses crossing a grassland'},
+    {n:'13',w:2730,h:1820,alt:'A grassland road and a red-brick hut'},
+    {n:'14',w:3072,h:2304,alt:'Fern leaves against a pale sky'},
+    {n:'15',w:3072,h:2304,alt:'Monstera leaves and towers in rain'},
+    {n:'16',w:4096,h:3072,alt:'A green wall, a lit shop through a window'},
+    {n:'17',w:2736,h:1824,alt:'Dark trees through wet glass'},
+    {n:'18',w:3072,h:2304,alt:'A figure on a stair under trees'},
+    {n:'19',w:4352,h:3264,alt:'Rain on a window, towers above'},
+    {n:'20',w:4352,h:3264,alt:'The Oriental Pearl Tower through glass'},
+    {n:'21',w:4194,h:3145,alt:'A footbridge between old buildings'},
+    {n:'22',w:4352,h:3264,alt:'A dark doorway onto the street'},
+    {n:'23',w:3242,h:2508,alt:'A dark gallery, two visitors'}]},
   photos:[{slug:'la-march',date:'12.12.2026',place:'Los Angeles',placeZh:'洛杉矶',tags:['street','digital'],cover:2,title:'We Are All Jacky',titleZh:'我们都是 Jacky',dek:'Street photography · Los Angeles · 12.12.2026',dekZh:'扫街 · 洛杉矶 · 12.12.2026',intro:'On 12.12.2026 I joined the march in Los Angeles for Jacky Liang, and photographed the street as it moved.',introZh:'12.12.2026，我参与了洛杉矶为 Jacky Liang 发起的游行，一路走，一路扫街。',gear:'Ricoh GR IV · Fujifilm X-T5',images:[
     {n:'01',zh:'游行的人群挤在一起，标语高举，最前面有个被抱着的孩子。',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 250',w:960,h:640,alt:"Marchers pressed together with signs raised, a small child carried at the front."},
     {n:'02',zh:'示威者站成一排，标语写着“团结反对针对亚裔的暴力”和“我们需要全面的解决方案，而不是种族主义的替罪羊”。',x:'GR IV · 28mm · f/2.8 · 1/1250 · ISO 320',w:960,h:640,alt:"Demonstrators line a ledge with signs reading “United against Asian violence” and “We need holistic solutions, not racist scapegoating.”"},

@@ -144,19 +144,25 @@ function bookLens(slug){
     const x=SITE.photos.find(s=>s.slug===slug);if(!x)return bookNotFound();
     chapter('lens',{title:T(x.title,x.titleZh),dekHtml:' ',sub:SITE.photos.indexOf(x)+1,back:['#/lens',T('Through My Lens','摄影')],body:`<div class="hang">${lensHang(x)}</div>
       <div class="vitrine dev">${lensStrip(x)}</div>${endcat}
-      <dialog class="lv" aria-label="${T('Photograph viewer','照片查看器')}"><div class="lv-f"><img alt=""></div><button class="lv-p" data-prev aria-label="${T('Previous','上一张')}"><span>‹</span></button><button class="lv-n" data-next aria-label="${T('Next','下一张')}"><span>›</span></button><div class="lv-hud"><span class="lv-t">${esc(T(x.title,x.titleZh))}</span><span class="lv-c"></span><span class="lv-x"></span></div><button class="lv-close" data-close aria-label="${T('Close','关闭')}">×</button></dialog>`});
+      ${lensDialog(x)}`});
     lensViewer(x);return;
   }
   const P=SITE.photos;
   const clusters=P.map((x,r)=>{const L=lensCluster(x,r),n=x.images.length,href=`#/lens/${esc(x.slug)}`;
     const prints=L.items.map(o=>{const im=x.images[o.i];return `<a class="print" href="${href}" tabindex="-1" style="--x:${o.d.x}%;--y:${o.d.y}%;--w:${o.d.w}%;--mx:${o.m.x}%;--my:${o.m.y}%;--mw:${o.m.w}%;--dl:${o.dl}s">${lensImg(x,im,'(max-width:700px) 40vw, 220px',0)}</a>`}).join('');
     const meta=[x.date,x.place].filter(Boolean).join(' · ');
-    return `<section class="cluster dev" style="--ar:${L.d.ar};--mar:${L.m.ar};--cy:${L.d.cy}%;--mcy:${L.m.cy}%">${prints}<a class="c-label" href="${href}"><span class="c-t">${esc(T(x.title,x.titleZh))}</span>${meta?`<span class="c-m">${esc(meta)}</span>`:''}<span class="c-n">${T(n+' photographs',n+' 张')}</span></a></section>`}).join('');
+    return `<section class="cluster dev" id="s-${esc(x.slug)}" style="--ar:${L.d.ar};--mar:${L.m.ar};--cy:${L.d.cy}%;--mcy:${L.m.cy}%">${prints}<a class="c-label" href="${href}"><span class="c-t">${esc(T(x.title,x.titleZh))}</span>${meta?`<span class="c-m">${esc(meta)}</span>`:''}<span class="c-n">${T(n+' photographs',n+' 张')}</span></a></section>`}).join('');
+  const lo=SITE.lensLoose?.images?.length?SITE.lensLoose:null;
+  const loose=lo?`<section class="loose" id="s-loose" aria-label="${T('Untitled','无题')}">${lo.images.map((im,i)=>`<button type="button" class="lp dev" data-photo="${i}" style="--ar:${(im.w/im.h).toFixed(3)}">${lensImg(lo,im,'(max-width:700px) 50vw, 400px')}</button>`).join('')}</section>`:'';
+  const marks=[...P.map(x=>['s-'+x.slug,T(x.title,x.titleZh)]),...(lo?[['s-loose',T('Untitled','无题')]]:[])];
   const intro=!lensSeen;lensSeen=true;
   chapter('lens',{title:T('My Intimate Other Eye','我亲密的另一只眼睛'),dek:"See u in Syl's lens",body:`<figure class="eye-lead dev">${ME('wink',T('Sylvia winking behind a compact film camera','Sylvia 举着胶片相机眨眼'),'(max-width:700px) 80vw, 420px')}</figure>
     <p class="intertitle dev"><span>${T('Press the shutter, or blink.','按下快门，或眨眨眼睛。')}</span></p>
     <figure class="eye dev"><div>${[['sofa','Two photographs of Sylvia on a leather sofa, camera in hand'],['skyline2','Two photographs of Sylvia above a city skyline, camera in hand'],['villa2','Two photographs of Sylvia in a colonnade, camera in hand']].map(([k,a])=>ME(k,a,'(max-width:700px) 31vw, 320px')).join('')}</div><figcaption>${T('I would rather take the picture than be in it.<br>I like observing, composing and capturing more than showing myself. In 70% of the photos my friends take of me, I am holding at least one camera.','比起被拍摄，我更喜欢做拍摄者。<br>喜欢观测、构建与捕获，胜过展示自我。在朋友的镜头下，70%的影像中我都握着至少一部相机。')}</figcaption></figure>
-    <div class="clusters" aria-label="${T('Series','系列')}">${clusters}</div>${endcat}`});
+    <div class="clusters" aria-label="${T('Series','系列')}">${clusters}</div>${loose}${endcat}
+    <nav class="bars" aria-label="${T('Sections','板块')}">${marks.map(([id,l])=>`<button type="button" data-go="${id}" aria-label="${esc(l)}"><i></i></button>`).join('')}</nav>${lo?lensDialog(lo):''}`});
+  if(lo)lensViewer(lo);
+  lensBars();
   if(intro)lensShutter();
 }
 /* The camera wakes: a sensor frame lights, a readout line sweeps it, the shutter curtains part,
@@ -202,6 +208,17 @@ function lensCluster(x,r){
   const mi=new Map(m.items.map(p=>[p.i,p]));
   const items=d.items.filter(p=>mi.has(p.i)).map(p=>({i:p.i,d:p,m:mi.get(p.i),dl:(.15+Math.hypot(p.cx,p.cy*1.4)/40).toFixed(2)}));
   return {d,m,items};
+}
+function lensDialog(x){return `<dialog class="lv" aria-label="${T('Photograph viewer','照片查看器')}"><div class="lv-f"><img alt=""></div><button class="lv-p" data-prev aria-label="${T('Previous','上一张')}"><span>‹</span></button><button class="lv-n" data-next aria-label="${T('Next','下一张')}"><span>›</span></button><div class="lv-hud"><span class="lv-t">${esc(T(x.title,x.titleZh))}</span><span class="lv-c"></span><span class="lv-x"></span></div><button class="lv-close" data-close aria-label="${T('Close','关闭')}">×</button></dialog>`}
+/* Outline on the left edge, like a document's: one short bar per section, the one in view is lit. */
+function lensBars(){
+  const bars=[...main.querySelectorAll('.bars [data-go]')],secs=bars.map(b=>document.getElementById(b.dataset.go)),nav=main.querySelector('.bars');if(!nav)return;
+  const sm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  bars.forEach((b,i)=>b.onclick=()=>{const t=secs[i];if(!t)return;scrollTo({top:t.getBoundingClientRect().top+scrollY-110,behavior:sm?'auto':'smooth'})});
+  const tick=()=>{if(!nav.isConnected){removeEventListener('scroll',tick);return}
+    const mid=innerHeight*.45;let k=-1;secs.forEach((t,i)=>{if(t&&t.getBoundingClientRect().top<mid)k=i});
+    bars.forEach((b,i)=>{b.classList.toggle('on',i===k);b.setAttribute('aria-current',i===k?'true':'false')})};
+  addEventListener('scroll',tick,{passive:true});tick();
 }
 function lensViewer(x){
   const d=main.querySelector('.lv'),img=d.querySelector('img'),N=x.images.length;let i=0,trigger,sx=null;

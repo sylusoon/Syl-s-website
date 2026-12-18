@@ -410,3 +410,22 @@ html:lang(zh-Hans) .book .c-t{font-style:normal;letter-spacing:.18em}
   .book .c-label{top:var(--mcy);width:60%}
   .book[data-ch="lens"] .hang{gap:64px}
 }
+/* untitled photographs: ordered by colour, rows of equal height, an even gap around every print */
+.book .loose{max-width:1120px;margin:30vh auto 0;padding:0 4vw;display:flex;flex-wrap:wrap;gap:clamp(14px,2.2vw,30px);container-type:inline-size}
+.book .loose::after{content:"";flex:1.4 1 calc(1.4 * 19cqw)}
+.book .lp{flex:var(--ar) 1 calc(var(--ar) * 19cqw);padding:0;border:0;background:none;cursor:zoom-in;display:block}
+.book .lp img{display:block;width:100%;height:auto;transition:filter .8s}
+.book .loose:has(.lp:hover) .lp:not(:hover) img{filter:grayscale(1) brightness(.55)}
+html.jour .book .loose:has(.lp:hover) .lp:not(:hover) img{filter:grayscale(1) opacity(.5)}
+/* left-edge outline: one bar per section, no names */
+.book .bars{position:fixed;left:clamp(12px,2.2vw,34px);top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:6px;transition:opacity 1.6s ease 1.8s}
+.book.hold .bars{opacity:0;pointer-events:none;transition:none}
+.book .bars button{display:block;width:40px;height:18px;padding:0;border:0;background:none;cursor:pointer;color:var(--bi)}
+.book .bars i{display:block;width:16px;height:1.5px;background:currentColor;opacity:.32;transition:width .5s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.book .bars button:hover i{opacity:.7;width:22px}
+.book .bars button.on i{width:28px;opacity:1}
+.book .bars button:focus-visible{outline:1px solid var(--bi);outline-offset:2px}
+@media(max-width:700px){
+  .book .loose{padding:0 14px;margin-top:140px;gap:10px}.book .lp{flex-basis:calc(var(--ar) * 29cqw)}
+  .book .bars{left:2px}.book .bars button{width:26px}.book .bars i{width:10px}.book .bars button.on i{width:18px}
+}
