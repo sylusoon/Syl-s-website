@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>方案 B · 照片星图</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=EB+Garamond:ital@0;1&family=Noto+Serif+SC&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#05060a;color:#e8e6f0;font-family:'EB Garamond','Noto Serif SC',serif}
+#sky{position:fixed;inset:0;cursor:grab;touch-action:none;background:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 80%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 60%,#fff5,transparent),radial-gradient(1px 1px at 85% 20%,#fff7,transparent),radial-gradient(ellipse at 50% 50%,#121428 0,#05060a 75%)}
+#sky:active{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.p{position:absolute;transform:translate(-50%,-50%);transition:box-shadow .4s,filter .4s;cursor:pointer}
+.p img,.p .ph{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}.ph{background:var(--ph);outline:1px solid #ffffff22}
+.p:hover{box-shadow:0 0 40px 6px rgba(200,210,255,.35);filter:brightness(1.12);z-index:5}
+.cl{position:absolute;transform:translate(-50%,-50%);text-align:center;pointer-events:auto;cursor:pointer;white-space:nowrap}
+.cl b{display:block;font:400 64px/1 'Cormorant Garamond','Noto Serif SC',serif;text-shadow:0 0 30px #000}
+.cl small{display:block;font-style:italic;font-size:22px;opacity:.65;margin-top:8px}
+svg.lines{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+header{position:fixed;top:18px;left:24px;z-index:5;pointer-events:none}header h1{margin:0;font:400 28px/1 'Cormorant Garamond','Noto Serif SC',serif}header p{margin:6px 0 0;font-style:italic;opacity:.6;font-size:15px}
+a.back{position:fixed;top:22px;right:24px;color:inherit;opacity:.6;font-style:italic;z-index:5}
+nav{position:fixed;left:24px;bottom:22px;display:flex;gap:18px;z-index:5;font-style:italic;flex-wrap:wrap;max-width:70vw}nav button{background:none;border:0;color:inherit;font:inherit;font-size:16px;opacity:.55;cursor:pointer;padding:4px 0;border-bottom:1px solid transparent}nav button:hover,nav button.on{opacity:1;border-bottom-color:currentColor}
+#mini{position:fixed;right:20px;bottom:20px;width:170px;height:120px;border:1px solid #ffffff30;background:#0009;z-index:5}#mini i{position:absolute;width:5px;height:5px;border-radius:50%;background:#cfd3ff;transform:translate(-50%,-50%)}#mini u{position:absolute;border:1px solid #fff9}
+#view{position:fixed;inset:0;background:rgba(3,3,8,.95);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:9}#view.on{display:flex}#view img{max-width:88vw;max-height:80vh}#view p{font-style:italic;opacity:.7}
+.hint{position:fixed;top:76px;left:24px;font-style:italic;opacity:.4;font-size:14px;z-index:5;pointer-events:none;margin-top:12px}
+@media(max-width:700px){#mini{display:none}.cl b{font-size:48px}}
+@media(max-width:700px){header h1{font-size:21px}a.back{top:auto;bottom:14px;right:16px;font-size:14px}}</style></head><body>
+<div id="sky"><div id="world"><svg class="lines"></svg></div></div>
+<header><h1>我亲密的另一只眼睛</h1><p>方案 B · 照片星图</p></header><p class="hint">拖动漫游 · 滚轮或双指缩放 · 点星座飞进去 · 点照片看大图</p><a class="back" href="./">← 全部方案</a>
+<nav></nav><div id="mini"></div><div id="view"><img alt=""><p></p></div>
+<script src="data.js"></script><script>
+const W=document.getElementById('world'),S=document.getElementById('sky'),svg=W.querySelector('svg'),V=document.getElementById('view'),M=document.getElementById('mini');
+const C=[[0,0],[2300,-900],[2500,1300],[-300,2300]],GA=Math.PI*(3-Math.sqrt(5));let html='',lines='',mini='';
+LAB.forEach((s,k)=>{const [cx,cy]=C[k];s.cx=cx;s.cy=cy;let prev=null;
+ s.imgs.forEach((im,i)=>{const r=470+130*Math.sqrt(i)*1.5,a=i*GA*1.0+k,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.8,sz=i===0?1.25:1-i*.025;const w=(im.tall?200:300)*sz,h=(im.tall?300:200)*sz;
+  html+=`<div class="p" data-k="${k}" data-i="${i}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${pic(im,0)}</div>`;if(prev)lines+=`<line x1="${prev[0]}" y1="${prev[1]}" x2="${x}" y2="${y}" stroke="#aab2ff" stroke-opacity=".16" stroke-width="1.5"/>`;prev=[x,y]});
+ html+=`<div class="cl" data-k="${k}" style="left:${cx}px;top:${cy}px"><b>${s.zh}</b><small>${s.title} · ${s.meta} · ${s.imgs.length} 张</small></div>`;
+ document.querySelector('nav').innerHTML+=`<button data-k="${k}">${s.zh}</button>`;});
+svg.innerHTML=lines;W.insertAdjacentHTML('beforeend',html);
+let tx=innerWidth/2,ty=innerHeight/2,sc=.22,anim;
+function apply(){W.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;drawMini()}
+const B={x0:-1400,y0:-1700,x1:3800,y1:3600};
+M.innerHTML=LAB.map(s=>`<i style="left:${(s.cx-B.x0)/(B.x1-B.x0)*100}%;top:${(s.cy-B.y0)/(B.y1-B.y0)*100}%"></i>`).join('')+'<u></u>';
+function drawMini(){const u=M.querySelector('u'),wx=-tx/sc,wy=-ty/sc,ww=innerWidth/sc,wh=innerHeight/sc;u.style.left=(wx-B.x0)/(B.x1-B.x0)*100+'%';u.style.top=(wy-B.y0)/(B.y1-B.y0)*100+'%';u.style.width=ww/(B.x1-B.x0)*100+'%';u.style.height=wh/(B.y1-B.y0)*100+'%'}
+function fly(x,y,s2){cancelAnimationFrame(anim);const a={tx,ty,sc},b={sc:s2,tx:innerWidth/2-x*s2,ty:innerHeight/2-y*s2},t0=performance.now();
+ (function f(t){let p=Math.min(1,(t-t0)/1100);p=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;sc=a.sc+(b.sc-a.sc)*p;tx=a.tx+(b.tx-a.tx)*p;ty=a.ty+(b.ty-a.ty)*p;apply();if(p<1)anim=requestAnimationFrame(f)})(t0)}
+const ptr=new Map();let last=null,dist=null,moved=0;
+S.addEventListener('pointerdown',e=>{S.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);moved=0;cancelAnimationFrame(anim)});
+S.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const p=ptr.get(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);
+ if(ptr.size===1){tx+=e.clientX-p[0];ty+=e.clientY-p[1];moved+=Math.abs(e.clientX-p[0])+Math.abs(e.clientY-p[1])}
+ else{const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(dist){zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,d/dist)}dist=d;moved=99}apply()});
+S.addEventListener('pointerup',e=>{ptr.delete(e.pointerId);dist=null;if(moved>6)return;const el=document.elementFromPoint(e.clientX,e.clientY),p=el&&el.closest('.p'),c=el&&el.closest('.cl');
+ if(c){const s=LAB[c.dataset.k];fly(s.cx,s.cy,Math.min(innerWidth,innerHeight)/1500)}
+ else if(p){const s=LAB[p.dataset.k],im=s.imgs[p.dataset.i];if(sc<.33){fly(parseFloat(p.style.left),parseFloat(p.style.top),.9);return}if(im.ph)return;V.querySelector('img').src=im.l;V.querySelector('p').textContent=`${s.zh} · ${+p.dataset.i+1}/${s.imgs.length} · ${im.cam}, ${im.exp}`;V.classList.add('on')}});
+function zoomAt(x,y,f){const n=Math.max(.06,Math.min(2.2,sc*f));tx=x-(x-tx)*n/sc;ty=y-(y-ty)*n/sc;sc=n}
+S.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*.0015));apply()},{passive:false});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(o=>o.classList.toggle('on',o===b));const s=LAB[b.dataset.k];fly(s.cx,s.cy,Math.min(innerWidth,innerHeight)/1500)});
+V.onclick=()=>V.classList.remove('on');
+apply();setTimeout(()=>fly(1100,600,Math.min(innerWidth/5600,innerHeight/4200)),300);
+</script></body></html>

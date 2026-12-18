@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>方案 C · 眨眼</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=EB+Garamond:ital@0;1&family=Noto+Serif+SC&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#ece6da;font-family:'EB Garamond','Noto Serif SC',serif;user-select:none}
+#stage{position:fixed;top:80px;bottom:150px;left:0;right:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#stage img,#stage .ph{max-width:84vw;max-height:100%;display:block}#stage .ph{width:60vw;height:40vh;background:var(--ph);display:flex;align-items:center;justify-content:center;font-style:italic;opacity:.8}
+#after{position:fixed;top:80px;bottom:150px;left:0;right:0;display:flex;align-items:center;justify-content:center;pointer-events:none;mix-blend-mode:screen}
+#after img{max-width:84vw;max-height:100%;filter:invert(1) hue-rotate(180deg) blur(3px) saturate(1.4);opacity:0}
+#after img.go{animation:ghost 2.6s ease-out forwards}
+@keyframes ghost{0%{opacity:.42}100%{opacity:0;transform:scale(1.015)}}
+.lid{position:fixed;left:-10vw;right:-10vw;height:62vh;background:#000;z-index:5;transition:transform .13s cubic-bezier(.6,0,.9,.4)}
+.lid.top{top:0;border-radius:0 0 50% 50%/0 0 22vh 22vh;transform:translateY(-102%)}.lid.bot{bottom:0;border-radius:50% 50% 0 0/22vh 22vh 0 0;transform:translateY(102%)}
+body.shut .lid{transform:none!important;transition-timing-function:cubic-bezier(.5,0,.75,0)}
+body.open .lid{transition:transform .32s cubic-bezier(.15,.7,.3,1)}
+header{position:fixed;top:18px;left:24px;z-index:9}header h1{margin:0;font:400 28px/1 'Cormorant Garamond','Noto Serif SC',serif}header p{margin:6px 0 0;font-style:italic;opacity:.6;font-size:15px}
+a.back{position:fixed;top:22px;right:24px;color:inherit;opacity:.6;font-style:italic;z-index:9}
+#cap{position:fixed;left:0;right:0;bottom:96px;text-align:center;z-index:9;font-style:italic;opacity:.7;font-size:15px}
+#count{position:fixed;top:50%;right:28px;transform:translateY(-50%);z-index:9;font:400 15px/1.6 'Cormorant Garamond',serif;text-align:right;opacity:.6}
+#dial{position:fixed;left:50%;bottom:26px;width:420px;margin-left:-210px;height:54px;overflow:hidden;z-index:9;touch-action:none;-webkit-mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
+#dial .rail{position:absolute;left:50%;top:0;height:100%;display:flex;transition:transform .7s cubic-bezier(.2,.7,.25,1)}
+#dial .rail::before{content:"";position:absolute;left:-400px;right:-400px;top:0;height:10px;background:repeating-linear-gradient(90deg,#ece6da66 0 1px,transparent 1px 7px)}
+#dial button{width:130px;margin-left:-65px;margin-right:65px;padding-top:22px;background:none;border:0;color:inherit;font:400 19px/1 'Cormorant Garamond','Noto Serif SC',serif;cursor:pointer;opacity:.4;white-space:nowrap;text-align:center}
+#dial button+button{margin-left:-65px}
+#dial button.on{opacity:1}
+#tick{position:fixed;left:50%;bottom:66px;width:1px;height:16px;background:#d29a45;z-index:10}
+.hint{position:fixed;top:72px;right:24px;text-align:right;font-style:italic;opacity:.4;font-size:14px;z-index:9}
+@media(max-width:700px){#stage img{max-width:96vw}#count{display:none}#cap{padding:0 20px}#dial{width:330px;margin-left:-165px}.hint{display:none}}
+@media(max-width:700px){header h1{font-size:21px}a.back{top:auto;bottom:14px;right:16px;font-size:14px}}</style></head><body>
+<header><h1>我亲密的另一只眼睛</h1><p>方案 C · 眨眼</p></header><a class="back" href="./">← 全部方案</a>
+<div id="stage"></div><div id="after"><img alt=""></div><div class="lid top"></div><div class="lid bot"></div>
+<p id="cap"></p><div id="count"></div><div id="tick"></div><div id="dial"></div>
+<p class="hint">点击、空格或滚动 = 眨一下眼 · 转动下面的拨盘换一组</p>
+<script src="data.js"></script><script>
+const st=document.getElementById('stage'),af=document.querySelector('#after img'),cap=document.getElementById('cap'),cnt=document.getElementById('count'),dial=document.getElementById('dial');
+let k=0,i=0,busy=false;const STEP=34;
+dial.innerHTML='<div class="rail">'+LAB.map((s,n)=>`<button data-k="${n}">${s.zh}</button>`).join('')+'</div>';
+dial.querySelectorAll('button').forEach((b,n)=>b.onclick=e=>{e.stopPropagation();pick(n)});
+function show(){const s=LAB[k],im=s.imgs[i];st.innerHTML=im.ph?`<span class="ph" style="--ph:${im.ph}">${s.zh} · 第 ${i+1} 张 · 待放</span>`:`<img src="${im.l}" alt="">`;
+ cap.textContent=`${s.zh} · ${s.meta}${im.cam?' · '+im.cam+', '+im.exp:''}`;cnt.innerHTML=`${String(i+1).padStart(2,'0')}<br>—<br>${String(s.imgs.length).padStart(2,'0')}`;
+ dial.querySelector('.rail').style.transform=`translateX(${-k*130}px)`;dial.querySelectorAll('button').forEach((b,n)=>b.classList.toggle('on',n===k));
+ const nx=s.imgs[(i+1)%s.imgs.length];if(nx.l)new Image().src=nx.l}
+function blink(next){if(busy)return;busy=true;const old=st.querySelector('img');document.body.classList.remove('open');document.body.classList.add('shut');
+ setTimeout(()=>{next();show();if(old){af.src=old.src;af.classList.remove('go');void af.offsetWidth;af.classList.add('go')}
+  document.body.classList.remove('shut');document.body.classList.add('open');setTimeout(()=>busy=false,330)},150)}
+const fwd=()=>blink(()=>{i=(i+1)%LAB[k].imgs.length}),back=()=>blink(()=>{i=(i-1+LAB[k].imgs.length)%LAB[k].imgs.length});
+function pick(n){if(n===k)return;blink(()=>{k=n;i=0})}
+st.onclick=fwd;addEventListener('keydown',e=>{if(e.key===' '||e.key==='ArrowRight'){e.preventDefault();fwd()}if(e.key==='ArrowLeft')back();if(e.key==='ArrowUp')pick((k-1+LAB.length)%LAB.length);if(e.key==='ArrowDown')pick((k+1)%LAB.length)});
+let acc=0;addEventListener('wheel',e=>{acc+=e.deltaY;if(Math.abs(acc)>60){acc>0?fwd():back();acc=0}},{passive:true});
+let dx0=null;dial.addEventListener('pointerdown',e=>{dx0=e.clientX});addEventListener('pointerup',e=>{if(dx0==null)return;const d=e.clientX-dx0;dx0=null;if(Math.abs(d)>30)pick(Math.max(0,Math.min(LAB.length-1,k+(d<0?1:-1))))});
+let tx0=null;st.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});st.addEventListener('touchend',e=>{if(tx0!=null&&e.changedTouches[0].clientX-tx0>50){back();st.onclick=null;setTimeout(()=>st.onclick=fwd,400)}tx0=null});
+show();
+</script></body></html>
