@@ -369,3 +369,8 @@ dialog.lv::backdrop{background:#000}
   .lv .lv-hud{height:96px;grid-template-columns:1fr auto;grid-template-rows:auto auto;row-gap:6px;padding:0 18px}.lv .lv-c{grid-column:2;grid-row:1}.lv .lv-x{grid-column:1/-1;text-align:left}
 }
 @media(prefers-reduced-motion:reduce){.book .room-img img,.lv img{transition:none}}
+/* the photographer, small: three self-portraits with a camera under the intro */
+.book .eye{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:40px 0 0}
+.book .eye img{display:block;height:150px;width:auto;object-fit:cover}
+.book .eye img:nth-child(2){height:178px}
+@media(max-width:700px){.book .eye{gap:8px}.book .eye img{height:96px;max-width:31%;object-fit:cover}.book .eye img:nth-child(2){height:112px}}
