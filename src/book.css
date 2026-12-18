@@ -232,3 +232,7 @@ html.book,html.book body{background:#000}html.book.jour,html.book.jour body{back
 .book .ab-pyr.on text{opacity:.92}
 .book .ab-pyr text:first-of-type{font-style:italic;font-size:23px}
 @media (max-width:700px){.book .ab-ind canvas{height:260px}.book .ab-pyr text,.book .ab-pyr text:first-of-type{font-size:24px}}
+.book .ab-links{position:absolute;left:0;right:0;top:0;height:240px;display:grid;grid-template-columns:repeat(3,1fr)}
+.book .ab-links a{display:block;border-radius:12px;cursor:pointer;transition:background .4s}
+.book .ab-links a:hover,.book .ab-links a:focus-visible{background:rgba(127,127,127,.08)}
+@media (max-width:700px){.book .ab-links{height:200px}}

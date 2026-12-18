@@ -90,7 +90,7 @@ function bookAbout(){
     <figure class="jr-ocean dev"><canvas aria-hidden="true"></canvas><figcaption><b>${T('Los Angeles, California','加州 · 洛杉矶')}</b><i>Junior &amp; Senior</i><span class="jr-sch">UCLA</span></figcaption></figure>
     ${p.slice(2).map((t,k)=>para(t)+[
       `<figure class="ab-fig ab-ind dev"><canvas aria-hidden="true" data-labels="${esc(ind)}"></canvas></figure>${pyramid}`,
-      fig('ab-art',T('Music · Photography · Writing','音乐 · 摄影 · 写作'),T('Old companions','多年的玩伴')),
+      `<figure class="ab-fig ab-art dev"><canvas aria-hidden="true"></canvas><nav class="ab-links" aria-label="${T('Music, photography, writing','音乐、摄影、写作')}"><a href="#/music" aria-label="${T('Music','音乐')}"></a><a href="#/lens" aria-label="${T('Photography','摄影')}"></a><a href="#/curiosities" aria-label="${T('Writing','写作')}"></a></nav><figcaption><b>${seg(T('Music · Photography · Writing','音乐 · 摄影 · 写作'))}</b></figcaption></figure>`,
       fig('ab-star',T('Life as a long-term product','人生，一款长线经营的产品'),T('Starting now','从此刻开始'))][k]||'').join('')}
   </section>
   <div class="col wrap">
