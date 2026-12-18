@@ -350,54 +350,39 @@ dialog.lv::backdrop{background:#000}
   .lv .lv-hud{height:96px;grid-template-columns:1fr auto;grid-template-rows:auto auto;row-gap:6px;padding:0 18px}.lv .lv-c{grid-column:2;grid-row:1}.lv .lv-x{grid-column:1/-1;text-align:left}
 }
 @media(prefers-reduced-motion:reduce){.book .room-img img,.lv img{transition:none}}
-/* Through My Lens as a vintage fashion magazine: always on paper, Didone mastheads, a contents page, feature spreads */
-html.mag,html.mag.jour{--bp:#ece5d6;--bi:#1a1611}
-html.mag.book,html.mag.book body{background:#ece5d6}
-html.mag body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.32;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
-html.mag .jn{visibility:hidden}
-.book[data-ch="lens"]{--didone:'Bodoni Moda','Noto Serif SC',serif}
-.book[data-ch="lens"] .chead h1{font:400 clamp(46px,8.4vw,118px)/.92 var(--didone);letter-spacing:-.02em;font-optical-sizing:auto;max-width:12ch;margin-left:auto;margin-right:auto}
-html:lang(zh-Hans) .book[data-ch="lens"] .chead h1{font-family:'Noto Serif SC',var(--disp);font-weight:500;letter-spacing:.04em;max-width:none}
-.book[data-ch="lens"] .chead .cdek{font:italic 400 clamp(20px,2.2vw,28px)/1.2 var(--didone);margin-top:16px}
-.book[data-ch="lens"] .chead .cno{font:500 12px/1 var(--didone);letter-spacing:.5em}
-.book[data-ch="lens"] .orn{display:none}
-.book[data-ch="lens"] .chead{border-bottom:2px solid var(--bi);padding-bottom:30px;max-width:1120px;margin-left:auto;margin-right:auto;position:relative}
-.book[data-ch="lens"] .chead::after{content:"";position:absolute;left:0;right:0;bottom:-7px;border-bottom:.5px solid var(--bi)}
-/* cover, pull line, contributor photos */
-.book .mag-cover{margin:64px auto 0;max-width:520px;padding:0 20px}
-.book .mag-cover img{display:block;width:100%;height:auto;filter:contrast(1.04) saturate(.9);box-shadow:0 1px 0 rgba(0,0,0,.08)}
-.book .mag-pull{margin:72px auto 0;max-width:16em;padding:0 20px;text-align:center;font:italic 400 clamp(30px,4.4vw,58px)/1.12 var(--didone);letter-spacing:-.01em}
-html:lang(zh-Hans) .book .mag-pull{font:400 clamp(26px,3.6vw,44px)/1.4 'Noto Serif SC',var(--disp);letter-spacing:.12em;max-width:none}
-.book .eye{margin:84px auto 0;max-width:760px;padding:0 20px}
+/* Through My Lens: conceptual, silent-film. Same frame as every chapter (night and day follow the switch);
+   images open with an iris, series hang irregularly with room to breathe, one intertitle carries the words. */
+.book .eye-lead{margin:0 auto 0;max-width:400px;padding:0 20px}
+.book .eye-lead img{display:block;width:100%;height:auto}
+.book .intertitle{margin:16vh auto 0;max-width:30em;padding:0 20px;text-align:center}
+.book .intertitle span{display:inline-block;padding:26px 44px;border:.5px solid var(--bi);outline:.5px solid var(--bi);outline-offset:5px;font:italic 400 clamp(22px,2.6vw,32px)/1.4 var(--disp);letter-spacing:.04em}
+html:lang(zh-Hans) .book .intertitle span{font-style:normal;letter-spacing:.2em;font-size:clamp(19px,2.1vw,26px)}
+.book .eye{margin:16vh auto 0;max-width:720px;padding:0 20px}
 .book .eye>div{display:flex;justify-content:center;gap:10px}
-.book .eye img{display:block;height:230px;width:auto;filter:saturate(.9)}
-.book .eye figcaption{margin:16px auto 0;max-width:32em;text-align:center;font:italic 400 15px/1.6 'EB Garamond',Garamond,'Noto Serif SC',serif;opacity:.75}
-/* contents */
-.book .mag-toc{max-width:760px;margin:110px auto 0;padding:0 20px;border-top:2px solid var(--bi)}
-.book .mag-toc a{display:flex;align-items:baseline;gap:22px;padding:18px 0;border-bottom:.5px solid var(--bi);color:inherit;text-decoration:none}
-.book .mag-toc span{font:400 14px/1 var(--didone,'Bodoni Moda',serif);letter-spacing:.08em;min-width:3.4em}
-.book .mag-toc b{font:400 clamp(24px,3vw,36px)/1.1 'Bodoni Moda','Noto Serif SC',serif;transition:letter-spacing .6s}
-.book .mag-toc a:hover b{letter-spacing:.02em}
-/* feature spreads */
-.book .spreads{max-width:1200px;margin:120px auto 0;padding:0 4vw;display:flex;flex-direction:column;gap:16vh}
-.book .spread{display:grid;grid-template-columns:repeat(12,1fr);column-gap:2vw;align-items:center;color:inherit;text-decoration:none}
-.book .sp-img{grid-column:1/9;grid-row:1;display:block;overflow:hidden}
-.book .sp-img img{display:block;width:100%;height:auto;transition:transform 2.4s cubic-bezier(.2,.7,.25,1)}
-.book a.spread:hover .sp-img img{transform:scale(1.02)}
-.book .sp-t{grid-column:9/13;grid-row:1;display:flex;flex-direction:column;gap:14px}
-.book .sp-n{font:400 15px/1 'Bodoni Moda',serif;letter-spacing:.1em}
-.book .sp-h{font:400 clamp(40px,4.8vw,72px)/.98 'Bodoni Moda','Noto Serif SC',serif;letter-spacing:-.02em}
-html:lang(zh-Hans) .book .sp-h{font-family:'Noto Serif SC',serif;font-weight:500;letter-spacing:.06em;font-size:clamp(40px,5.6vw,80px);line-height:1.15}
-.book .spread.flip .sp-img{grid-column:5/13}.book .spread.flip .sp-t{grid-column:1/5;text-align:right;align-items:flex-end}
-/* hang without labels */
-.book[data-ch="lens"] .hang{margin-top:9vh}
-.book .vitrine{margin-top:20vh}
+.book .eye img{display:block;height:210px;width:auto}
+.book .eye figcaption{margin:16px auto 0;max-width:32em;text-align:center;font:400 14px/1.7 var(--text);opacity:.62}
+/* irregular series wall */
+.book .reels{max-width:1200px;margin:22vh auto 0;padding:0 4vw;display:flex;flex-direction:column;gap:20vh}
+.book .reel{display:block;color:inherit;text-decoration:none}
+.book .reel.w58{width:58%}.book .reel.w40{width:40%}.book .reel.w46{width:46%}.book .reel.w34{width:34%}.book .reel.w52{width:52%}.book .reel.w38{width:38%}
+.book .reel.tall.w58,.book .reel.tall.w52,.book .reel.tall.w46{width:36%}
+.book .reel.l0{margin-left:0}.book .reel.l54{margin-left:56%}.book .reel.l20{margin-left:20%}.book .reel.l60{margin-left:62%}.book .reel.l6{margin-left:6%}.book .reel.l44{margin-left:46%}
+.book .reel-img{display:block;overflow:hidden}
+.book .reel-img img{display:block;width:100%;height:auto;transition:filter 1.2s,transform 2.4s cubic-bezier(.2,.7,.25,1)}
+.book a.reel:hover .reel-img img{transform:scale(1.02)}
+.book .reel-t{display:block;margin-top:14px;font:italic 400 17px/1.3 var(--disp);letter-spacing:.03em;opacity:.8}
+html:lang(zh-Hans) .book .reel-t{font-style:normal;letter-spacing:.14em;font-size:16px}
+/* iris in: each photograph opens like a silent-film iris as it scrolls into view */
+.book[data-ch="lens"] .bay .work>button,.book[data-ch="lens"] .reel-img,.book[data-ch="lens"] .eye-lead img{clip-path:circle(0% at 50% 50%);transition:clip-path 1.6s cubic-bezier(.3,.6,.2,1)}
+.book[data-ch="lens"] .bay.on .work>button,.book[data-ch="lens"] .reel.on .reel-img,.book[data-ch="lens"] .eye-lead.on img{clip-path:circle(75% at 50% 50%)}
+.book[data-ch="lens"] .bay.on .pb>button{transition-delay:.35s}
+@media(prefers-reduced-motion:reduce){.book[data-ch="lens"] .bay .work>button,.book[data-ch="lens"] .reel-img,.book[data-ch="lens"] .eye-lead img{clip-path:none;transition:none}}
+.book[data-ch="lens"] .hang{margin-top:8vh;gap:24vh}
+.book .vitrine{margin-top:24vh}
 @media(max-width:700px){
-  .book .mag-cover{max-width:86vw;margin-top:40px;padding:0}.book .mag-pull{margin-top:48px}
-  .book .eye{margin-top:56px}.book .eye>div{gap:6px}.book .eye img{height:auto;width:31%}
-  .book .mag-toc{margin-top:72px}
-  .book .spreads{padding:0 16px;gap:72px;margin-top:72px}
-  .book .spread,.book .spread.flip{display:flex;flex-direction:column;align-items:stretch;gap:14px}
-  .book .spread.flip .sp-t{text-align:left;align-items:flex-start}
+  .book .eye-lead{max-width:80vw;padding:0}.book .intertitle{margin-top:80px}.book .intertitle span{padding:20px 24px}
+  .book .eye{margin-top:80px}.book .eye>div{gap:6px}.book .eye img{height:auto;width:31%}
+  .book .reels{padding:0 16px;gap:90px;margin-top:110px}
+  .book .reel[class]{width:84%;margin-left:0}.book .reel:nth-child(even)[class]{margin-left:16%}.book .reel.tall[class]{width:64%}
+  .book[data-ch="lens"] .hang{gap:64px}
 }
-@media(max-width:700px){html:lang(zh-Hans) .book[data-ch="lens"] .chead h1{font-size:40px;letter-spacing:.02em}}
