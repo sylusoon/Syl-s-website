@@ -45,15 +45,18 @@
 
   // a small generated hall, shared by the music and (lightly) by the nebula instruments
   const verb = ctx.createConvolver();
-  verb.buffer = (() => {
+  if (BGM_ON) verb.buffer = (() => {
     const len = Math.round(ctx.sampleRate * 3.2), b = ctx.createBuffer(2, len, ctx.sampleRate);
     for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
     return b;
   })();
   const verbOut = ctx.createGain(); verbOut.gain.value = 0.55;
   verb.connect(verbOut).connect(master);
-  const musicVerb = ctx.createGain(); musicVerb.gain.value = 0.5; music.connect(musicVerb).connect(verb);
-  const fxVerb = ctx.createGain(); fxVerb.gain.value = 0.12; fx.connect(fxVerb).connect(verb);
+  // the reverb runs on the audio thread all the time, so it is only wired up when the background music is on
+  if (BGM_ON) {
+    const musicVerb = ctx.createGain(); musicVerb.gain.value = 0.5; music.connect(musicVerb).connect(verb);
+    const fxVerb = ctx.createGain(); fxVerb.gain.value = 0.12; fx.connect(fxVerb).connect(verb);
+  }
 
   // ---------- samples ----------
   const buffers = {};
