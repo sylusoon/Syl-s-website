@@ -206,3 +206,4 @@ html.book,html.book body{background:#000}html.book.jour,html.book.jour body{back
 .book .about-flow .jr-route{padding-top:10px}
 .book .about-flow .jr-ocean{margin-top:-30px}
 @media (max-width:700px){.book .ab-fig canvas{height:200px}}
+.book .jr-ocean .jr-sch{display:block;font-size:16px;opacity:.78}

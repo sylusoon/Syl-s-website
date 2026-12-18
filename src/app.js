@@ -79,7 +79,7 @@ function bookAbout(){
     <figure class="jr-origin dev"><canvas aria-hidden="true"></canvas><figcaption><b>${T('Inner Mongolia &amp; Beijing','内蒙古与北京')}</b><i>${T('Where it began.','起点')}</i></figcaption></figure>
     ${para(p[1])}
     <div class="jr-route">${SITE.journey.map(j=>`<div class="jr-stop ${j.side==='l'?'l':'r'}"><b>${esc(j.place)}</b><i>${esc(j.when)}</i><span>${esc(j.text)}</span></div>`).join('')}</div>
-    <figure class="jr-ocean dev"><canvas aria-hidden="true"></canvas><figcaption><b>${T('Los Angeles, California','加州 · 洛杉矶')}</b><i>${T('Now.','此刻')}</i></figcaption></figure>
+    <figure class="jr-ocean dev"><canvas aria-hidden="true"></canvas><figcaption><b>${T('Los Angeles, California','加州 · 洛杉矶')}</b><i>${T('Junior &amp; Senior','大三 &amp; 大四')}</i><span class="jr-sch">UCLA</span></figcaption></figure>
     ${p.slice(2).map((t,k)=>para(t)+[
       fig('ab-ind',T('Many industries, one toolkit','跨越行业，同一套底层能力'),T('Product strategy','产品策略'),` data-labels="${esc(ind)}"`),
       fig('ab-art',T('Music · Photography · Writing','音乐 · 摄影 · 写作'),T('Old companions','多年的玩伴')),

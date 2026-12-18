@@ -11,7 +11,7 @@ const SITE = {
     {id:'connect',label:'Connect',num:'06',subtitle:'All the waters of the world meet again.',role:'At your leisure',desktop:[58,85],mobile:[55,91],size:.72,relations:['about']}
   ],
   about:{intro:'Between reason and imagination.', paragraphs:["Born in China, I grew up between Beijing's towering steel jungle and the boundless grasslands of Inner Mongolia. The vast prairie gave me the courage to explore lateral boundaries and leap onto horseback; the city's vertical skyline sparked my curiosity to climb upward and dig deeper.", "My education began in mainland China and, across four school transfers, took me through Hong Kong, Ohio, North Carolina, and Ann Arbor before landing in California. I'm now based in Los Angeles; my future belongs to any corner of the world where opportunity calls.", "So far, my background has centered on product strategy, which I believe is where art meets commerce and inspiration takes shape. Curiosity and a hunger to learn drive me to move fast and pick up the playbooks of different industries through hands-on work. That's why my internships span consulting, fashion, luxury, digital products, consumer and retail, tech, manufacturing, media, and music. Behind all of these experiences, I can feel them honing the same core abilities: the initiative to solve problems, the decisiveness to make calls, empathy for markets and collaborators, the capacity for deep thinking, and the resilience that comes from believing I will get there.", "I love connecting with people and am convinced I can learn something from anyone. Yet solitude brings me just as much peace and joy. Music, photography, and writing have been my companions for years, and I enjoy creating professional-quality work in them as an amateur.", "Working backward from my end goal, I hope to become an entrepreneur and leave a creative, meaningful impact on the world. I treat my life as a product worth building over the long term, and I plan to set out on more adventures that give \"Sylvia Liu\" a compelling brand story, always exploring how to create both economic and social value. Starting from this very second."]},
-  journey:[{place:'Hong Kong',when:'Years to add',text:'School or company, and what I did there. To be added.',side:'r'},{place:'Ohio',when:'Years to add',text:'To be added.',side:'l'},{place:'North Carolina',when:'Years to add',text:'To be added.',side:'r'},{place:'Ann Arbor, Michigan',when:'Years to add',text:'To be added.',side:'l'}],
+  journey:[{place:'Hong Kong',when:'Freshman',text:'CUHK',side:'r'},{place:'Ohio',when:'Freshman',text:'The Ohio State University',side:'l'},{place:'North Carolina',when:'Sophomore',text:'UNC',side:'r'},{place:'Ann Arbor, Michigan',when:'Sophomore',text:'UMich',side:'l'}],
   work:[{group:'intern',slug:'tiktok',title:'TikTok US LIVE Gaming',category:'Product & growth',status:'Details forthcoming'},{group:'intern',slug:'ey-parthenon',title:'EY-Parthenon',category:'Strategy & research',status:'Case pending review'},{group:'own',slug:'venture',title:'Independent venture',category:'Entrepreneurship',status:'Case pending review'},{group:'own',slug:'other',title:'Other selected experiences',category:'Product / commerce',status:'Selection pending'}],
   // Add approved photo series: {slug,title,intro,images:[{src,alt,caption}]}. No borrowed art.
   photos:[],
@@ -35,10 +35,10 @@ const SITE_ZH={
     "我热衷于与人交流，并确信能够从任何人身上学到更多。而独处同样让我感到平静与快乐。音乐、摄影与写作是我多年的玩伴。我享受以爱好者的身份，呈现出专业水准的作品。",
     "从终极目标倒推，我希望自己最终成为一名创业者，并为这世界留下一些有创意、有意义的影响。我将人生当作一个需要用心长线经营的产品，计划踏上更多冒险，为\"Sylvia Liu\"创造足够动人的品牌故事，持续探索如何同时创造经济价值与社会价值。就从眼下这一秒开始。"]},
   journey:[
-    {place:'香港',when:'年份待补充',text:'学校或公司，以及我在那里做了什么。待补充。'},
-    {place:'俄亥俄',when:'年份待补充',text:'待补充。'},
-    {place:'北卡罗来纳',when:'年份待补充',text:'待补充。'},
-    {place:'密歇根 · 安娜堡',when:'年份待补充',text:'待补充。'}],
+    {place:'香港',when:'大一',text:'港中文'},
+    {place:'俄亥俄',when:'大一',text:'俄亥俄州立大学'},
+    {place:'北卡罗来纳',when:'大二',text:'UNC'},
+    {place:'密歇根 · 安娜堡',when:'大二',text:'UMich'}],
   work:[
     {title:'TikTok 美国直播游戏',category:'产品与增长',status:'详情即将补充'},
     {title:'EY-Parthenon 安永博智',category:'战略与研究',status:'案例待审阅'},
