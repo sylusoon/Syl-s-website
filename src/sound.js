@@ -20,6 +20,7 @@
   const DATA = window.SL_SAMPLES;
   if (!AC || !DATA) return;
 
+  const BGM_ON = false;         // background music is switched off for now; set true to bring it back
   const BGM_FILE = '';          // '' → the generated soundtrack below
   const BGM_LEVEL = 0.4;        // background music loudness, relative to the click sounds
   const BGM_FADE = 9;           // seconds to fade in
@@ -204,7 +205,7 @@
     while (bgmNext < ctx.currentTime + 1.5) { scheduleBar(bgmNext, bgmBar++); bgmNext += BAR; }
   }
   function startMusic() {
-    if (bgmStarted) return; bgmStarted = true;
+    if (bgmStarted || !BGM_ON) return; bgmStarted = true;
     const t = ctx.currentTime;
     music.gain.cancelScheduledValues(t); music.gain.setValueAtTime(0, t);
     music.gain.linearRampToValueAtTime(BGM_LEVEL, t + BGM_FADE);
