@@ -38,16 +38,17 @@ const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 const CAT_SVG=`<svg viewBox="138 144 310 746" aria-hidden="true"><path d="${document.querySelector('.mark.logo path')?.getAttribute('d')||''}"/></svg>`;
 const FIN='<i class="fin" aria-hidden="true"></i>';
 const chapterNo=id=>ROMAN[SITE.sections.findIndex(s=>s.id===id)]||'';
-const ZHN=['一','二','三','四','五','六','七','八','九','十'];
-const chLabel=id=>T('Chapter '+chapterNo(id),'第'+(ZHN[SITE.sections.findIndex(s=>s.id===id)]||'')+'章');
+const chLabel=id=>chapterNo(id);
+/* Chinese: keep each word on one line (e.g. never 加|州) */
+const seg=t=>{if(SL_LANG()!=='zh'||!window.Intl?.Segmenter)return esc(t);return [...new Intl.Segmenter('zh',{granularity:'word'}).segment(t)].map(x=>x.isWordLike&&x.segment.length>1?`<span class="nw">${esc(x.segment)}</span>`:esc(x.segment)).join('')};
 function bookNight(){let j=false;try{j=localStorage.getItem('sl-jour')==='1'}catch(e){}document.documentElement.classList.toggle('jour',j);return j}
-function chapter(id,{title,dek,body,sub}){
+function chapter(id,{title,dek,dekHtml,rc,body,sub}){
   const s=sec(id),i=SITE.sections.findIndex(x=>x.id===id),next=SITE.sections[(i+1)%SITE.sections.length],n=chapterNo(id);
   const jour=bookNight();
   main.innerHTML=`<article class="book" data-ch="${esc(id)}">
-  <div class="rh"><a class="back" href="#/">← <span>${T('Back to the stars','回到星空')}</span></a><span class="rc">${esc(s.label)}</span>
+  <div class="rh"><a class="back" href="#/">← <span>Back to Syl's Universe</span></a><span class="rc">${esc(rc||s.label)}</span>
     <span class="rr"><button class="jn" type="button" aria-label="Switch between night and day pages"><span class="${jour?'':'on'}">${T('Night','夜')}</span> · <span class="${jour?'on':''}">${T('Day','昼')}</span></button><span class="folio">${n}${sub?'.'+esc(sub):''}</span></span></div>
-  <header class="chead"><p class="cno dev">${chLabel(id)}</p><h1 class="dev">${esc(title||s.label)}</h1><p class="cdek dev">${esc(dek||s.subtitle)}</p><div class="orn dev" aria-hidden="true">⁂</div></header>
+  <header class="chead"><p class="cno dev">${chLabel(id)}</p><h1 class="dev">${esc(title||s.label)}</h1>${dekHtml||`<p class="cdek dev">${esc(dek||s.subtitle)}</p>`}<div class="orn dev" aria-hidden="true">⁂</div></header>
   <div class="cbody">${body}</div>
   <nav class="turn dev" aria-label="Next chapter"><a href="#/${esc(next.id)}"><small>${chLabel(next.id)}</small><span>${esc(next.label)} →</span></a></nav>
   </article>`;
@@ -70,21 +71,31 @@ const leaders=rows=>`<ol class="leaders dev">${rows.map(r=>`<li><a href="${esc(r
 const endcat=`<div class="fin-c dev">${FIN}</div>`;
 
 function bookAbout(){
-  const p=SITE.about.paragraphs;
-  chapter('about',{body:`<div class="col wrap">
-    <h2 class="sh dev">${T('Who I Am','我是谁')}</h2>
-    <div class="prose dev">${[p[0],p[2],p[3]].map(t=>`<p>${esc(t)}</p>`).join('')}</div>
-  </div>
-  <section class="journey" aria-label="Journey">
-    <h2 class="sh dev">${T('Journey','旅程')}</h2>
-    <p class="jr-lede dev">${esc(p[1])}</p>
-    <figure class="jr-origin dev"><canvas aria-hidden="true"></canvas><figcaption><b>${T('Inner Mongolia &amp; Beijing','内蒙古与北京')}</b><i>${T('Where it began.','起点')}</i> ${T('Grasslands taught me to look outward, the city to reach upward.','草原教我向外看，城市教我向上走。')}</figcaption></figure>
+  const p=SITE.about.paragraphs,para=(t,first)=>`<div class="col"><div class="prose ab-p dev${first?'':' plain'}"><p>${seg(t)}</p></div></div>`;
+  const fig=(cls,b,i,extra='')=>`<figure class="ab-fig ${cls} dev"><canvas aria-hidden="true"${extra}></canvas><figcaption><b>${seg(b)}</b><i>${seg(i)}</i></figcaption></figure>`;
+  const ind=T('Consulting|Fashion|Luxury|Digital products|Consumer & retail|Tech|Manufacturing|Media|Music','咨询|时尚|奢侈品|数字产品|消费零售|科技|制造|媒体|音乐');
+  const tier=(y,t,d)=>`<text x="300" y="${y}" style="transition-delay:${d}s">${t}</text>`;
+  const pyramid=`<figure class="ab-pyr dev" aria-label="${T('Core abilities','底层能力')}: High Agency, Taste, Decisiveness, Empathy, Deep Thinking, Resilience">
+    <svg viewBox="0 0 600 330" role="img" aria-hidden="true"><path class="pyr-edge" d="M300 8 L568 322 L32 322 Z"/><path class="pyr-cut" d="M206 118 H394 M142 193 H458 M83 262 H517"/><circle class="pyr-apex" cx="300" cy="8" r="3.4"/>
+    ${tier(94,'High Agency',1.2)}${tier(163,'Taste · Decisiveness',.9)}${tier(235,'Empathy · Deep Thinking',.6)}${tier(300,'Resilience',.3)}</svg></figure>`;
+  const TRACKS=['2veF4EOyA8zhcLjmlqXwzo','2jI6Z31VHzapVyPBdaTMuX','7N0spG9rT7zFYBBdhICrt8'];
+  const playlist=`<div class="ab-playlist dev" aria-label="Playlist">${TRACKS.map(id=>`<iframe title="Spotify" src="https://open.spotify.com/embed/track/${id}?utm_source=generator&amp;theme=0" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`).join('')}</div>`;
+  chapter('about',{title:T('About','关于'),rc:"Syl's Bio",dekHtml:'<span hidden></span>',body:`<section class="journey about-flow" aria-label="Sylvia Liu">
+    <figure class="ab-portrait dev"><img src="photos/portrait-960.webp" srcset="photos/portrait-960.webp 960w, photos/portrait-1440.webp 1440w" sizes="(max-width:800px) 100vw, 760px" width="1440" height="960" alt="Sylvia Liu" decoding="async"></figure>
+    <h2 class="sh ab-name dev">Sylvia Liu:</h2>
+    ${para(p[0],true)}
+    <figure class="jr-origin dev"><canvas aria-hidden="true"></canvas></figure>
+    ${para(p[1])}
     <div class="jr-route">${SITE.journey.map(j=>`<div class="jr-stop ${j.side==='l'?'l':'r'}"><b>${esc(j.place)}</b><i>${esc(j.when)}</i><span>${esc(j.text)}</span></div>`).join('')}</div>
-    <figure class="jr-ocean dev"><canvas aria-hidden="true"></canvas><figcaption><b>${T('Los Angeles, California','加州 · 洛杉矶')}</b><i>${T('Now.','此刻')}</i> ${T('Open to wherever opportunity calls.','去往任何机会召唤的地方。')}</figcaption></figure>
+    <figure class="jr-ocean dev"><canvas aria-hidden="true"></canvas><figcaption><b>${T('Los Angeles, California','加州 · 洛杉矶')}</b><i>Junior &amp; Senior</i><span class="jr-sch">UCLA</span></figcaption></figure>
+    ${p.slice(2).map((t,k)=>para(t)+[
+      `<figure class="ab-fig ab-ind dev"><canvas aria-hidden="true" data-labels="${esc(ind)}"></canvas></figure>${pyramid}`,
+      `<figure class="ab-fig ab-art dev"><canvas aria-hidden="true"></canvas><nav class="ab-links" aria-label="${T('Music, photography, writing','音乐、摄影、写作')}"><a href="#/music" aria-label="${T('Music','音乐')}"></a><a href="#/lens" aria-label="${T('Photography','摄影')}"></a><a href="#/curiosities" aria-label="${T('Writing','写作')}"></a></nav><figcaption class="ab-tri"><span>${T('Music','音乐')}</span><span>${T('Photography','摄影')}</span><span>${T('Writing','写作')}</span></figcaption></figure>`,
+      `<figure class="ab-fig ab-star dev"><div class="cprog ab-prog dev" role="status"><span class="cbar" aria-hidden="true"><i></i></span><span class="ctx">${T('Always iterating, version by version…','版本持续迭代中…')}</span></div><canvas aria-hidden="true"></canvas></figure>`][k]||'').join('')}
   </section>
   <div class="col wrap">
-    <h2 class="sh dev">${T('What Guides Me','指引我的')}</h2>
-    <div class="run dev">${T(`<p><b>Connection.</b> To build genuine relationships with people.</p><p><b>Curiosity.</b> To keep asking how the world works.</p><p><b>Courage.</b> To take thoughtful risks, even when the outcome is uncertain.${FIN}</p>`,`<p><b>连接。</b>与人建立真诚的关系。</p><p><b>好奇。</b>不断追问世界如何运转。</p><p><b>勇气。</b>即使结果未知，也敢于审慎地冒险。${FIN}</p>`)}</div>
+    <div class="run ab-notes dev">${T(`<p><b>Connection.</b> A discerning mind, an undivided heart. Build real connections with everything and everyone, as equals and with sincerity.</p><p><b>Curiosity.</b> Stay sharp, keep asking, be truly curious.</p><p><b>Courage.</b> Judge with care, decide with conviction, own the outcome with ease.${FIN}</p>`,`<p><b>Connection.</b> ${seg('智有明辨，心无分别。平等而真诚地与万物建立起真实的联系。')}</p><p><b>Curiosity.</b> ${seg('保持敏锐，持续追问，真正好奇。')}</p><p><b>Courage.</b> ${seg('审慎地判断，果断地决策，坦然地承担。')}${FIN}</p>`)}</div>
+    ${playlist}
   </div>`});
   const j=main.querySelector('.journey');const go=()=>{if(!j.isConnected)return;window.SylviaJourney?SylviaJourney.mount(j):setTimeout(go,60)};requestAnimationFrame(go);
 }
@@ -130,11 +141,11 @@ function bookCuriosities(){
 function bookConnect(){
   const rows=[{a:T('Email','邮箱'),b:SITE.email,href:'mailto:'+SITE.email},{a:'LinkedIn',b:'linkedin.com/in/sylvialiu030',href:SITE.linkedin,ext:1}];
   if(SITE.instagram)rows.push({a:'Instagram',b:'@'+SITE.instagram,href:`https://www.instagram.com/${encodeURIComponent(SITE.instagram)}/`,ext:1});
-  chapter('connect',{dek:T('All the waters of the world meet again.','全世界的水都会重逢。'),body:`<div class="col"><div class="prose plain dev"><p>${T('If our paths resonate, I’d love to hear from you.','如果我们的方向彼此共鸣，很期待收到你的消息。')}</p></div>${leaders(rows)}${endcat}</div>`});
+  chapter('connect',{title:T('All the waters of the world meet again.','全世界的水都会重逢。'),dekHtml:'<span hidden></span>',body:`<div class="col">${leaders(rows)}${endcat}</div>`});
 }
 function bookNotFound(){
   bookNight();
-  main.innerHTML=`<article class="book perdu"><div class="pcat">${CAT_SVG}</div><p class="cno">CDIV</p><h1>${T('This frame didn’t develop.','这一帧没有显影。')}</h1><p class="cdek">${T('The page you were looking for has wandered off — like a cat.','你要找的页面，像猫一样溜走了。')}</p><a class="pback" href="#/">← ${T('Back to the stars','回到星空')}</a></article>`;
+  main.innerHTML=`<article class="book perdu"><div class="pcat">${CAT_SVG}</div><p class="cno">CDIV</p><h1>${T('This frame didn’t develop.','这一帧没有显影。')}</h1><p class="cdek">${T('The page you were looking for has wandered off — like a cat.','你要找的页面，像猫一样溜走了。')}</p><a class="pback" href="#/">← Back to Syl's Universe</a></article>`;
 }
 
 const NAVZ={'#/work':'工作','#/music':'音乐','#/lens':'镜头','#/connect':'联系'};
@@ -202,3 +213,11 @@ route(false);
 
 /* darkroom exposure timer: time spent on the site, shown like an enlarger timer */
 (()=>{const t0=Date.now(),pad=n=>String(n).padStart(2,'0');setInterval(()=>{const el=document.querySelector('.exposure time');if(!el)return;const s=Math.floor((Date.now()-t0)/1000);el.textContent=`${pad(Math.floor(s/3600))}:${pad(Math.floor(s/60)%60)}:${pad(s%60)}`},1000)})();
+
+/* Connect page: a water ripple wherever you click */
+addEventListener('pointerdown',e=>{
+  if(e.button!==0||!/^#\/?connect\b/.test(location.hash)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(e.target instanceof Element&&e.target.closest('a,button,.lang-switch'))return;
+  const r=document.createElement('span');r.className='ripple';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';
+  r.innerHTML='<i></i><i></i><i></i>';document.body.appendChild(r);setTimeout(()=>r.remove(),2600);
+},{passive:true});

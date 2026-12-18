@@ -46,6 +46,76 @@ function ocean(cv){
   }
 }
 
+/* Product strategy: many industries orbiting one core, each with its own icon */
+const ICONS=[
+  'M3 21h18M6 21v-7M11 21V9M16 21V4M20 8l-4-4-4 4', // consulting
+  'M12 7.5a2.2 2.2 0 1 1 2.2-2.2M12 7.5v1.8L3 16.5h18l-9-7.2', // fashion
+  'M7 4h10l4 5-9 12L3 9zM3 9h18M9.5 4 8 9l4 12M14.5 4 16 9l-4 12', // luxury
+  'M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5zM11 18.5h2', // digital products
+  'M5 8h14l-1.2 13H6.2zM9 8V6.5a3 3 0 0 1 6 0V8', // consumer & retail
+  'M7 7h10v10H7zM10 10h4v4h-4zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4', // tech
+  'M2.5 21V11l6 3.5V11l6 3.5V6h4l1 15zM2.5 21h19', // manufacturing
+  'M3 4.5h18v12H3zM10 7.8v5.4l4.6-2.7zM8 20.5h8', // media
+  'M9 18V5.5l11-2.2V16M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM20 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z' // music
+].map(d=>typeof Path2D!=='undefined'?new Path2D(d):null);
+function industries(cv){
+  const g=fit(cv),labels=(cv.dataset.labels||'').split('|').filter(Boolean),n=labels.length||1,font=getComputedStyle(cv).fontFamily;
+  const fs=g.W<500?11:13,IS=g.W<500?15:18;g.x.font=`${fs}px ${font}`;const half=Math.max(...labels.map(l=>g.x.measureText(l).width))/2;
+  return t=>{const {x,W,H}=g,c=ink(cv);x.clearRect(0,0,W,H);const cx=W/2,cy=H/2,rx=Math.min(330,W/2-Math.max(half,IS/2)-6),ry=H*.3;
+    x.strokeStyle=`rgba(${c},.14)`;x.lineWidth=.6;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);x.stroke();
+    const act=Math.floor(t/1.6)%n,ph=(t%1.6)/1.6;x.font=`${fs}px ${font}`;x.textAlign='center';x.textBaseline='middle';
+    const pts=labels.map((l,i)=>{const a=i/n*Math.PI*2+t*.06-Math.PI/2;return {l,i,a,px:cx+Math.cos(a)*rx,py:cy+Math.sin(a)*ry,on:i===act}});
+    for(const q of pts){x.strokeStyle=`rgba(${c},${q.on?.45:.12})`;x.lineWidth=.6;x.beginPath();x.moveTo(cx,cy);x.lineTo(q.px,q.py);x.stroke();
+      if(q.on){const k=Math.sin(Math.PI*ph),dx=cx+(q.px-cx)*ph,dy=cy+(q.py-cy)*ph;x.fillStyle=`rgba(${c},${.8*k})`;x.beginPath();x.arc(dx,dy,1.8,0,7);x.fill()}}
+    for(const q of pts){const r=IS*.72;x.save();x.globalCompositeOperation='destination-out';x.beginPath();x.arc(q.px,q.py,r,0,7);x.fill();x.restore();
+      x.strokeStyle=`rgba(${c},${q.on?.6:.2})`;x.lineWidth=.6;x.beginPath();x.arc(q.px,q.py,r,0,7);x.stroke();
+      const ic=ICONS[q.i%ICONS.length];if(ic){x.save();x.translate(q.px-IS/2,q.py-IS/2);x.scale(IS/24,IS/24);x.lineWidth=1.3;x.lineJoin='round';x.lineCap='round';x.strokeStyle=`rgba(${c},${q.on?1:.6})`;x.stroke(ic);x.restore()}
+      x.fillStyle=`rgba(${c},${q.on?.95:.5})`;x.fillText(q.l,q.px,q.py+(Math.sin(q.a)<0?-1:1)*(r+fs*.9))}
+    const pulse=.5+.5*Math.sin(t*1.4);x.strokeStyle=`rgba(${c},${.25+.3*pulse})`;x.beginPath();x.arc(cx,cy,9+pulse*5,0,7);x.stroke();
+    x.fillStyle=`rgba(${c},.9)`;x.beginPath();x.arc(cx,cy,3.2,0,7);x.fill()}
+}
+
+/* Companions: a sound wave, a lens opening, a line of handwriting */
+function companions(cv){
+  const g=fit(cv);
+  return t=>{const {x,W,H}=g,c=ink(cv);x.clearRect(0,0,W,H);const w=W/3,cy=H/2;x.lineWidth=.8;
+    // music
+    for(let i=0;i<23;i++){const px=w*.15+i*(w*.7/22),e=Math.sin(Math.PI*i/22),h=6+e*(H*.32)*(.35+.65*Math.abs(Math.sin(t*2.1+i*.55)*Math.sin(t*.7+i*.21)));
+      x.strokeStyle=`rgba(${c},${.25+.5*e})`;x.beginPath();x.moveTo(px,cy-h/2);x.lineTo(px,cy+h/2);x.stroke()}
+    // photography: aperture
+    const ax=w*1.5,R=Math.min(w*.3,H*.36),open=.45+.4*(.5+.5*Math.sin(t*.8));x.strokeStyle=`rgba(${c},.5)`;x.beginPath();x.arc(ax,cy,R,0,7);x.stroke();
+    for(let k=0;k<7;k++){const a=k/7*Math.PI*2+t*.15,bx=ax+Math.cos(a)*R,by=cy+Math.sin(a)*R,ia=a+Math.PI*.5+ (1-open)*.9;
+      x.strokeStyle=`rgba(${c},.38)`;x.beginPath();x.moveTo(bx,by);x.lineTo(ax+Math.cos(ia)*R*open*.95,cy+Math.sin(ia)*R*open*.95);x.stroke()}
+    x.strokeStyle=`rgba(${c},.65)`;x.beginPath();x.arc(ax,cy,R*open*.6,0,7);x.stroke();
+    // writing
+    const sx=w*2.12,ex=w*2.88,cyc=4.5,p=Math.min(1,(t%cyc)/(cyc*.8)),fade=t%cyc>cyc*.88?1-(t%cyc-cyc*.88)/(cyc*.12):1;
+    x.strokeStyle=`rgba(${c},${.75*fade})`;x.lineWidth=1;x.beginPath();
+    for(let s=0;s<=p*160;s++){const u=s/160,px=sx+(ex-sx)*u+6*Math.sin(u*Math.PI*14),py=cy+8*Math.sin(u*Math.PI*14+1)*(.6+.4*Math.sin(u*9))-3*Math.cos(u*Math.PI*7);s?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+    x.strokeStyle=`rgba(${c},.2)`;x.lineWidth=.6;x.beginPath();x.moveTo(sx,cy+18);x.lineTo(ex,cy+18);x.stroke()}
+}
+
+/* North star: a rippling path that rises and falls, climbing toward a fixed point */
+function northstar(cv){
+  const g=fit(cv);let R=rnd(11);const dust=[...Array(60)].map(()=>({x:R(),y:R()*.8,s:R()*6.28,r:.4+R()*.8}));
+  return t=>{const {x,W,H}=g,c=ink(cv);x.clearRect(0,0,W,H);
+    for(const d of dust){x.fillStyle=`rgba(${c},${.1+.25*(.5+.5*Math.sin(t*.9+d.s))})`;x.fillRect(d.x*W,d.y*H,d.r,d.r)}
+    const sx=W*.86,sy=H*.18,tw=.6+.4*Math.sin(t*2.2);x.strokeStyle=`rgba(${c},${.5+.4*tw})`;x.lineWidth=.8;x.beginPath();
+    for(let k=0;k<4;k++){const a=k*Math.PI/4,l=(k%2?6:13)*(.8+.3*tw);x.moveTo(sx-Math.cos(a)*l,sy-Math.sin(a)*l);x.lineTo(sx+Math.cos(a)*l,sy+Math.sin(a)*l)}x.stroke();
+    x.fillStyle=`rgba(${c},.95)`;x.beginPath();x.arc(sx,sy,2,0,7);x.fill();
+    // a rising trend with waves on it: big swells early on, calming as it nears the star
+    const x0=W*.04,y0=H*.8,x1=sx-16,y1=sy+14;
+    const P=(u,off=0,ph=0)=>{const amp=(H*.11)*Math.pow(1-u,1.1)+2,wv=Math.sin(u*Math.PI*6.5-t*.9+ph)+.35*Math.sin(u*Math.PI*15+t*.6+ph*1.7);
+      return [x0+(x1-x0)*u,y0+(y1-y0)*(u*u*(3-2*u))+amp*wv+off]};
+    const line=(to,off,ph,al,lw)=>{x.strokeStyle=`rgba(${c},${al})`;x.lineWidth=lw;x.beginPath();for(let i=0;i<=to*180;i++){const [px,py]=P(i/180,off,ph);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()};
+    // echoes, like ripples spreading from the main line
+    [[-14,.5,.07],[-7,.25,.12],[7,-.25,.12],[14,-.5,.07]].forEach(([o,ph,al])=>line(1,o,ph,al,.6));
+    x.setLineDash([2,6]);line(1,0,0,.2,.7);x.setLineDash([]);
+    const prog=(t%10)/10;line(prog,0,0,.75,1.2);
+    const [hx,hy]=P(prog);x.fillStyle=`rgba(${c},.14)`;x.beginPath();x.arc(hx,hy,8,0,7);x.fill();x.fillStyle=`rgba(${c},1)`;x.beginPath();x.arc(hx,hy,2.4,0,7);x.fill();
+    x.strokeStyle=`rgba(${c},.3)`;x.lineWidth=.6;x.beginPath();x.moveTo(0,H-1.5);x.lineTo(W,H-1.5);x.stroke()}
+}
+const ARTS={'ab-ind':industries,'ab-art':companions,'ab-star':northstar};
+
 function mount(root){
   const cvO=root.querySelector('.jr-origin canvas'),cvS=root.querySelector('.jr-ocean canvas'),route=root.querySelector('.jr-route'),stops=[...root.querySelectorAll('.jr-stop')];
   const svg=document.createElementNS(NS,'svg');svg.classList.add('jr-svg');svg.setAttribute('aria-hidden','true');route.prepend(svg);
@@ -65,12 +135,13 @@ function mount(root){
     const q=line.getPointAtLength(Math.max(.01,L));head.setAttribute('cx',q.x);head.setAttribute('cy',q.y);glow.setAttribute('cx',q.x);glow.setAttribute('cy',q.y);
     const pins=svg.querySelectorAll('.jr-pin');stops.forEach((s,i)=>{const lit=q.y>=s.offsetTop+8||p>=1;s.classList.toggle('lit',lit);pins[i]?.classList.toggle('lit',lit)})}
   let dO=cvO?origin(cvO):null,dS=cvS?ocean(cvS):null,raf=0,vis=new Set();
-  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)));[cvO,cvS].forEach(c=>c&&io.observe(c));
-  const t0=performance.now();function tick(now){if(!root.isConnected){cleanup();return}const t=(now-t0)/1000;if(vis.has(cvO))dO(t);if(vis.has(cvS))dS(t);raf=requestAnimationFrame(tick)}
-  function resize(){if(cvO)dO=origin(cvO);if(cvS)dS=ocean(cvS);layout();if(reduce()){dO&&dO(3);dS&&dS(3)}}
+  const extra=[...root.querySelectorAll('.ab-fig canvas')];let dX=extra.map(cv=>ARTS[[...cv.parentNode.classList].find(k=>ARTS[k])](cv));
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)));[cvO,cvS,...extra].forEach(c=>c&&io.observe(c));
+  const t0=performance.now();function tick(now){if(!root.isConnected){cleanup();return}const t=(now-t0)/1000;if(vis.has(cvO))dO(t);if(vis.has(cvS))dS(t);extra.forEach((cv,i)=>vis.has(cv)&&dX[i](t));raf=requestAnimationFrame(tick)}
+  function resize(){if(cvO)dO=origin(cvO);if(cvS)dS=ocean(cvS);dX=extra.map(cv=>ARTS[[...cv.parentNode.classList].find(k=>ARTS[k])](cv));layout();if(reduce()){dO&&dO(3);dS&&dS(3);dX.forEach(d=>d(3))}}
   function cleanup(){cancelAnimationFrame(raf);io.disconnect();removeEventListener('scroll',scroll);removeEventListener('resize',resize)}
   addEventListener('scroll',scroll,{passive:true});addEventListener('resize',resize);
-  requestAnimationFrame(()=>{layout();if(reduce()){dO&&dO(3);dS&&dS(3)}else raf=requestAnimationFrame(tick)});
+  requestAnimationFrame(()=>{layout();if(reduce()){dO&&dO(3);dS&&dS(3);dX.forEach(d=>d(3))}else raf=requestAnimationFrame(tick)});
   if(document.fonts)document.fonts.ready.then(()=>root.isConnected&&layout());
 }
 window.SylviaJourney={mount};
