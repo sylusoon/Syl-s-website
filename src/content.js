@@ -267,7 +267,6 @@ const SITE = {
     {n:'28',w:2400,h:1741,alt:'Studio portrait with an old television and a camcorder'},
     {n:'25',w:2400,h:1600,alt:'Studio portrait with an old television and a camcorder'},
     {n:'17',w:2000,h:1430,alt:'Studio portrait with an old television and a camcorder'},
-      {n:'31',w:1500,h:2000,alt:'Studio portrait with an old television and a camcorder'},
     {n:'23',w:1500,h:2000,alt:'Studio portrait with an old television and a camcorder'}
 ]},
   {slug:'sex-and-the-city',date:'',place:'',placeZh:'',tags:['fashion'],cover:1,title:'Sex and the City',titleZh:'欲望都市',dek:'',dekZh:'',intro:'',introZh:'',gear:'',images:[
