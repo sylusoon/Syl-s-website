@@ -27,7 +27,20 @@ const SITE = {
     {n:'08',zh:'“所有人的社区安全”和“为 Jacky 讨公道”的标语在人群上方升起。',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 125',w:960,h:640,alt:"Signs reading “Community safety for all” and “Justice for Jacky” rise over the crowd."},
     {n:'09',zh:'美国国旗之间的一块“停止仇恨亚裔”标语。',x:'X-T5 · 24mm · f/5.6 · 1/500 · ISO 160',w:960,h:640,alt:"A “Stop Asian hate” sign among American flags."},
     {n:'10',zh:'一只举向天空的拳头，远处是市政厅。',x:'X-T5 · 24mm · f/5.6 · 1/950 · ISO 160',w:960,h:640,alt:"A raised fist against the sky, City Hall in the distance."},
-    {n:'11',zh:'市政厅附近，一块关于仁慈与残忍的手写标语。',x:'X-T5 · 25mm · f/5.6 · 1/420 · ISO 160',w:960,h:640,alt:"A handwritten sign about mercy and cruelty, held up near City Hall."}]}],
+    {n:'11',zh:'市政厅附近，一块关于仁慈与残忍的手写标语。',x:'X-T5 · 25mm · f/5.6 · 1/420 · ISO 160',w:960,h:640,alt:"A handwritten sign about mercy and cruelty, held up near City Hall."}]},
+  {slug:'garden',date:'2.23.2025',place:'',placeZh:'',tags:['portrait'],cover:5,title:'Aloeswood Incense: The First Brazier',titleZh:'第一炉香',dek:'Portraits · 2.23.2025',dekZh:'人像 · 2.23.2025',intro:'Portraits I took of a friend in a qipao, in a Chinese garden. Mostly black and white, with a few frames in color at the end.',introZh:'我给朋友拍的一组人像，她穿着旗袍，在一座中式园林里。大部分是黑白，最后几张是彩色。',gear:'Ricoh GR II · Fujifilm X-T5',images:[
+    {n:'01',zh:"她穿着黑色旗袍站在圆形月洞门旁，地上落着花格窗的影子。",x:'',w:670,h:960,alt:"Full length, she stands in a black qipao beside a round moon gate, latticed shadows on the floor."},
+    {n:'02',zh:"她坐在亭子里，越过栏杆望向光里。",x:'',w:960,h:635,alt:"Seated in a pavilion, she looks out past the railing into the light."},
+    {n:'03',zh:"她倚着栏杆托着下巴，两侧是深色的柱子。",x:'',w:960,h:720,alt:"She leans on the railing, chin on her hand, framed by dark pillars."},
+    {n:'04',zh:"同一个位置，她的目光转向镜头。",x:'',w:960,h:720,alt:"The same seat, her gaze turned toward the camera."},
+    {n:'05',zh:"竹帘下，她一只手搭在窗框上，身后是湖和亭台。",x:'',w:960,h:761,alt:"Under a bamboo blind, one arm raised against the frame, the lake and pavilions behind."},
+    {n:'06',zh:"近景，她一只手扶着鬓角，侧光落在脸上。",x:'',w:640,h:960,alt:"Close, a hand at her temple, side light on her face."},
+    {n:'07',zh:"她在月洞门里的全身，脚下是花格的影子。",x:'',w:617,h:960,alt:"Full length in the moon gate, shadows of the lattice at her feet."},
+    {n:'08',zh:"在枝叶间的侧脸，抬头望着。",x:'',w:603,h:960,alt:"In profile among the leaves, looking up."},
+    {n:'09',zh:"彩色：她在浅色窗边侧过身，前景是叶子。",x:'X-T5 · 83mm · f/22 · 1/125 · ISO 12800',w:960,h:890,alt:"Color: she turns away beside a pale window, leaves in the foreground."},
+    {n:'10',zh:"彩色：她靠在亭子里，手扶着头发，光从树间透过来。",x:'GR II · 28mm · f/2.8 · 1/80 · ISO 100',w:720,h:960,alt:"Color: leaning in the pavilion, a hand in her hair, light through the trees."},
+    {n:'11',zh:"彩色：她半身在柏树的阴影里，抬眼看向光。",x:'',w:640,h:960,alt:"Color: half in shade among the cypress, eyes lifted to the light."},
+    {n:'12',zh:"彩色：柏树荫下的侧脸，一道光划过脸上。",x:'',w:640,h:960,alt:"Color: profile in the cypress shade, a line of light across her face."}]}],
   soula:{footnote:'Ways of seeing. Ways of singing.',headline:'210,000',metric:'Social media audience in one year.',sections:[{title:'Growth & leadership',text:'The story behind the growth, creative decisions and team-building is to be added.'},{title:'Creative work',text:'Selected performances and recordings will appear here once approved.'},{title:'Community & partnerships',text:'Stories of collaboration and shared creation, to be added.'}]}
 };
 window.SITE = SITE;

@@ -321,6 +321,7 @@ html.jour .ripple i{border-color:rgba(40,50,60,.4)}
 .book .bay.left .work.tall>button{grid-column:2/7}.book .bay.left .work.tall~.wl,.book .bay.left .tall .wl{grid-column:8/12}
 .book .bay.right .work.tall>button{grid-column:7/12}.book .bay.right .tall .wl{grid-column:3/6}
 .book .bay.small .work.tall>button{grid-column:8/11}
+.book .bay.wide .work.tall>button{grid-column:4/10}.book .bay.wide .tall .wl{grid-column:4/9}
 .book .bay.pair{align-items:start}
 .book .bay.pair .pa>button{grid-column:1/7;grid-row:1}.book .bay.pair .pa .wl{grid-column:1/6;grid-row:2;margin-top:16px}
 .book .bay.pair .pb>button{grid-column:8/-1;grid-row:1;margin-top:22vh}.book .bay.pair .pb .wl{grid-column:8/-1;grid-row:2;margin-top:16px}
