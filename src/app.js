@@ -95,7 +95,7 @@ function bookAbout(){
       `<figure class="ab-fig ab-star dev"><div class="cprog ab-prog dev" role="status"><span class="cbar" aria-hidden="true"><i></i></span><span class="ctx">${T('Always iterating, version by version…','版本持续迭代中…')}</span></div><canvas aria-hidden="true"></canvas></figure>`][k]||'').join('')}
   </section>
   <div class="col wrap">
-    <div class="run ab-notes dev">${T(`<p><b>Connection.</b> A discerning mind, an undivided heart. Build real connections with everything and everyone, as equals and with sincerity.</p><p><b>Curiosity.</b> Stay sharp, keep asking, be truly curious.</p><p><b>Courage.</b> Judge with care, decide with conviction, own the outcome with ease.${FIN}</p>`,`<p><b>Connection.</b> ${seg('智有明辨，心无分别。平等而真诚地与万物建立起真实的联系。')}</p><p><b>Curiosity.</b> ${seg('保持敏锐，持续追问，真正好奇。')}</p><p><b>Courage.</b> ${seg('审慎地判断，果断地决策，坦然地承担。')}${FIN}</p>`)}</div>
+    <div class="run ab-notes dev">${T(`<p><b>Connection.</b> A discerning mind, an undivided heart. Build real connections with everything and everyone, as equals and with sincerity.</p><p><b>Curiosity.</b> Stay sharp, keep asking, be truly curious.</p><p><b>Courage.</b> Judge with care, decide with conviction, own the outcome with ease.${FIN}</p><p class="ab-sfx">Sound on this page: the morin khuur, a Mongolian bowed string instrument.</p>`,`<p><b>Connection.</b> ${seg('智有明辨，心无分别。平等而真诚地与万物建立起真实的联系。')}</p><p><b>Curiosity.</b> ${seg('保持敏锐，持续追问，真正好奇。')}</p><p><b>Courage.</b> ${seg('审慎地判断，果断地决策，坦然地承担。')}${FIN}</p><p class="ab-sfx">${seg('该页面音效为蒙族弦乐器马头琴。')}</p>`)}</div>
   </div>`});
   const j=main.querySelector('.journey');const go=()=>{if(!j.isConnected)return;window.SylviaJourney?SylviaJourney.mount(j):setTimeout(go,60)};requestAnimationFrame(go);
 }
