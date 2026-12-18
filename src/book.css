@@ -282,26 +282,6 @@ html.jour .ripple i{border-color:rgba(40,50,60,.4)}
 .book{--film:#17140f;--edge:#d29a45;--lbl:'EB Garamond',Garamond,'Noto Serif SC',serif}
 .book .sback{display:inline-block;margin-bottom:26px;color:inherit;text-decoration:none;font:italic 400 16px/1 var(--lbl);opacity:.7;border-bottom:.5px solid transparent}
 .book .sback:hover{opacity:1;border-bottom-color:currentColor}
-/* lobby */
-.book .lobby{max-width:1180px;margin:72px auto 0;padding:0 4vw}
-.book .rooms-f{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;margin:0 0 64px;font:italic 400 17px/1 var(--lbl)}
-.book .rooms-f button{background:none;border:0;padding:6px 0;color:inherit;font:inherit;cursor:pointer;opacity:.45;border-bottom:.5px solid transparent}
-.book .rooms-f button[aria-pressed="true"]{opacity:1;border-bottom-color:currentColor}
-.book .room{display:grid;grid-template-columns:7fr 4fr;gap:5vw;align-items:end;color:inherit;text-decoration:none;margin:0 0 15vh}
-.book .room.flip{grid-template-columns:4fr 7fr}.book .room.flip .room-img{order:2}.book .room.flip .room-l{text-align:right}
-.book .room[hidden]{display:none}
-.book .room-img{display:block;overflow:hidden}
-.book .room-img img{display:block;width:100%;height:auto;transition:transform 2.4s cubic-bezier(.2,.7,.25,1)}
-.book a.room:hover .room-img img,.book a.room:focus-visible .room-img img{transform:scale(1.025)}
-.book .room-l{display:flex;flex-direction:column;gap:14px;padding-bottom:4px}
-.book .room-t{font:400 clamp(34px,4.2vw,56px)/1.02 var(--disp)}
-.book .room-d{font:400 16px/1.55 var(--lbl);opacity:.72}
-.book .room-go{font:italic 400 17px/1 var(--lbl);align-self:flex-start;border-bottom:.5px solid currentColor;padding-bottom:3px}
-.book .room.flip .room-go{align-self:flex-end}
-.book .room-next{text-align:center;font:italic 400 17px/1.4 var(--lbl);opacity:.45;margin:0 0 20px}
-/* wall text */
-.book .walltext{margin-top:6px}
-.book .tomb{margin:26px 0 0;font:400 15px/1.6 var(--lbl);opacity:.72;text-indent:0}
 /* the hang */
 .book .hang{max-width:1280px;margin:13vh auto 0;padding:0 4vw;display:flex;flex-direction:column;gap:20vh}
 .book .bay{display:grid;grid-template-columns:repeat(12,1fr);column-gap:2vw;align-items:end}
@@ -370,11 +350,54 @@ dialog.lv::backdrop{background:#000}
   .lv .lv-hud{height:96px;grid-template-columns:1fr auto;grid-template-rows:auto auto;row-gap:6px;padding:0 18px}.lv .lv-c{grid-column:2;grid-row:1}.lv .lv-x{grid-column:1/-1;text-align:left}
 }
 @media(prefers-reduced-motion:reduce){.book .room-img img,.lv img{transition:none}}
-/* the photographer, small: the wink under the title, three diptychs with a caption under the intro */
-.book .eye-lead{margin:0 auto 44px;max-width:420px;padding:0 20px}
-.book .eye-lead img{display:block;width:100%;height:auto}
-.book .eye{margin:44px 0 0}
-.book .eye>div{display:flex;justify-content:center;gap:12px}
-.book .eye img{display:block;height:240px;width:auto}
-.book .eye figcaption{margin:12px auto 0;max-width:34em;padding:0 20px;text-align:center;font:italic 400 14px/1.4 'EB Garamond',Garamond,'Noto Serif SC',serif;opacity:.6}
-@media(max-width:700px){.book .eye-lead{max-width:80vw;padding:0}.book .eye>div{gap:6px}.book .eye img{height:auto;width:31%}}
+/* Through My Lens as a vintage fashion magazine: always on paper, Didone mastheads, a contents page, feature spreads */
+html.mag,html.mag.jour{--bp:#ece5d6;--bi:#1a1611}
+html.mag.book,html.mag.book body{background:#ece5d6}
+html.mag body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.32;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+html.mag .jn{visibility:hidden}
+.book[data-ch="lens"]{--didone:'Bodoni Moda','Noto Serif SC',serif}
+.book[data-ch="lens"] .chead h1{font:400 clamp(46px,8.4vw,118px)/.92 var(--didone);letter-spacing:-.02em;font-optical-sizing:auto;max-width:12ch;margin-left:auto;margin-right:auto}
+html:lang(zh-Hans) .book[data-ch="lens"] .chead h1{font-family:'Noto Serif SC',var(--disp);font-weight:500;letter-spacing:.04em;max-width:none}
+.book[data-ch="lens"] .chead .cdek{font:italic 400 clamp(20px,2.2vw,28px)/1.2 var(--didone);margin-top:16px}
+.book[data-ch="lens"] .chead .cno{font:500 12px/1 var(--didone);letter-spacing:.5em}
+.book[data-ch="lens"] .orn{display:none}
+.book[data-ch="lens"] .chead{border-bottom:2px solid var(--bi);padding-bottom:30px;max-width:1120px;margin-left:auto;margin-right:auto;position:relative}
+.book[data-ch="lens"] .chead::after{content:"";position:absolute;left:0;right:0;bottom:-7px;border-bottom:.5px solid var(--bi)}
+/* cover, pull line, contributor photos */
+.book .mag-cover{margin:64px auto 0;max-width:520px;padding:0 20px}
+.book .mag-cover img{display:block;width:100%;height:auto;filter:contrast(1.04) saturate(.9);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.book .mag-pull{margin:72px auto 0;max-width:16em;padding:0 20px;text-align:center;font:italic 400 clamp(30px,4.4vw,58px)/1.12 var(--didone);letter-spacing:-.01em}
+html:lang(zh-Hans) .book .mag-pull{font:400 clamp(26px,3.6vw,44px)/1.4 'Noto Serif SC',var(--disp);letter-spacing:.12em;max-width:none}
+.book .eye{margin:84px auto 0;max-width:760px;padding:0 20px}
+.book .eye>div{display:flex;justify-content:center;gap:10px}
+.book .eye img{display:block;height:230px;width:auto;filter:saturate(.9)}
+.book .eye figcaption{margin:16px auto 0;max-width:32em;text-align:center;font:italic 400 15px/1.6 'EB Garamond',Garamond,'Noto Serif SC',serif;opacity:.75}
+/* contents */
+.book .mag-toc{max-width:760px;margin:110px auto 0;padding:0 20px;border-top:2px solid var(--bi)}
+.book .mag-toc a{display:flex;align-items:baseline;gap:22px;padding:18px 0;border-bottom:.5px solid var(--bi);color:inherit;text-decoration:none}
+.book .mag-toc span{font:400 14px/1 var(--didone,'Bodoni Moda',serif);letter-spacing:.08em;min-width:3.4em}
+.book .mag-toc b{font:400 clamp(24px,3vw,36px)/1.1 'Bodoni Moda','Noto Serif SC',serif;transition:letter-spacing .6s}
+.book .mag-toc a:hover b{letter-spacing:.02em}
+/* feature spreads */
+.book .spreads{max-width:1200px;margin:120px auto 0;padding:0 4vw;display:flex;flex-direction:column;gap:16vh}
+.book .spread{display:grid;grid-template-columns:repeat(12,1fr);column-gap:2vw;align-items:center;color:inherit;text-decoration:none}
+.book .sp-img{grid-column:1/9;grid-row:1;display:block;overflow:hidden}
+.book .sp-img img{display:block;width:100%;height:auto;transition:transform 2.4s cubic-bezier(.2,.7,.25,1)}
+.book a.spread:hover .sp-img img{transform:scale(1.02)}
+.book .sp-t{grid-column:9/13;grid-row:1;display:flex;flex-direction:column;gap:14px}
+.book .sp-n{font:400 15px/1 'Bodoni Moda',serif;letter-spacing:.1em}
+.book .sp-h{font:400 clamp(40px,4.8vw,72px)/.98 'Bodoni Moda','Noto Serif SC',serif;letter-spacing:-.02em}
+html:lang(zh-Hans) .book .sp-h{font-family:'Noto Serif SC',serif;font-weight:500;letter-spacing:.06em;font-size:clamp(40px,5.6vw,80px);line-height:1.15}
+.book .spread.flip .sp-img{grid-column:5/13}.book .spread.flip .sp-t{grid-column:1/5;text-align:right;align-items:flex-end}
+/* hang without labels */
+.book[data-ch="lens"] .hang{margin-top:9vh}
+.book .vitrine{margin-top:20vh}
+@media(max-width:700px){
+  .book .mag-cover{max-width:86vw;margin-top:40px;padding:0}.book .mag-pull{margin-top:48px}
+  .book .eye{margin-top:56px}.book .eye>div{gap:6px}.book .eye img{height:auto;width:31%}
+  .book .mag-toc{margin-top:72px}
+  .book .spreads{padding:0 16px;gap:72px;margin-top:72px}
+  .book .spread,.book .spread.flip{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  .book .spread.flip .sp-t{text-align:left;align-items:flex-start}
+}
+@media(max-width:700px){html:lang(zh-Hans) .book[data-ch="lens"] .chead h1{font-size:40px;letter-spacing:.02em}}
