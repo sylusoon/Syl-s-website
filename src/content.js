@@ -35,10 +35,10 @@ const SITE_ZH={
     "我热衷于与人交流，并确信能够从任何人身上学到更多。而独处同样让我感到平静与快乐。音乐、摄影与写作是我多年的玩伴。我享受以爱好者的身份，呈现出专业水准的作品。",
     "从终极目标倒推，我希望自己最终成为一名创业者，并为这世界留下一些有创意、有意义的影响。我将人生当作一个需要用心长线经营的产品，计划踏上更多冒险，为\"Sylvia Liu\"创造足够动人的品牌故事，持续探索如何同时创造经济价值与社会价值。就从眼下这一秒开始。"]},
   journey:[
-    {place:'香港',when:'大一',text:'港中文'},
-    {place:'俄亥俄',when:'大一',text:'俄亥俄州立大学'},
-    {place:'北卡罗来纳',when:'大二',text:'UNC'},
-    {place:'密歇根 · 安娜堡',when:'大二',text:'UMich'}],
+    {place:'香港',when:'Freshman',text:'CUHK'},
+    {place:'俄亥俄',when:'Freshman',text:'The Ohio State University'},
+    {place:'北卡罗来纳',when:'Sophomore',text:'UNC'},
+    {place:'密歇根 · 安娜堡',when:'Sophomore',text:'UMich'}],
   work:[
     {title:'TikTok 美国直播游戏',category:'产品与增长',status:'详情即将补充'},
     {title:'EY-Parthenon 安永博智',category:'战略与研究',status:'案例待审阅'},
