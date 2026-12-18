@@ -94,7 +94,7 @@ function companions(cv){
     x.strokeStyle=`rgba(${c},.2)`;x.lineWidth=.6;x.beginPath();x.moveTo(sx,cy+18);x.lineTo(ex,cy+18);x.stroke()}
 }
 
-/* North star: a long path climbing toward a fixed point */
+/* North star: a rippling path that rises and falls, climbing toward a fixed point */
 function northstar(cv){
   const g=fit(cv);let R=rnd(11);const dust=[...Array(60)].map(()=>({x:R(),y:R()*.8,s:R()*6.28,r:.4+R()*.8}));
   return t=>{const {x,W,H}=g,c=ink(cv);x.clearRect(0,0,W,H);
@@ -102,9 +102,15 @@ function northstar(cv){
     const sx=W*.86,sy=H*.18,tw=.6+.4*Math.sin(t*2.2);x.strokeStyle=`rgba(${c},${.5+.4*tw})`;x.lineWidth=.8;x.beginPath();
     for(let k=0;k<4;k++){const a=k*Math.PI/4,l=(k%2?6:13)*(.8+.3*tw);x.moveTo(sx-Math.cos(a)*l,sy-Math.sin(a)*l);x.lineTo(sx+Math.cos(a)*l,sy+Math.sin(a)*l)}x.stroke();
     x.fillStyle=`rgba(${c},.95)`;x.beginPath();x.arc(sx,sy,2,0,7);x.fill();
-    const P=u=>[W*.06+u*(sx-W*.06-18),H-8-(H-8-sy-18)*Math.pow(u,1.8)+10*Math.sin(u*Math.PI*3)*(1-u)];
-    x.strokeStyle=`rgba(${c},.18)`;x.setLineDash([2,6]);x.beginPath();for(let i=0;i<=100;i++){const [px,py]=P(i/100);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.setLineDash([]);
-    const prog=(t%9)/9;x.strokeStyle=`rgba(${c},.7)`;x.lineWidth=1.1;x.beginPath();for(let i=0;i<=prog*100;i++){const [px,py]=P(i/100);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+    // a rising trend with waves on it: big swells early on, calming as it nears the star
+    const x0=W*.04,y0=H*.8,x1=sx-16,y1=sy+14;
+    const P=(u,off=0,ph=0)=>{const amp=(H*.11)*Math.pow(1-u,1.1)+2,wv=Math.sin(u*Math.PI*6.5-t*.9+ph)+.35*Math.sin(u*Math.PI*15+t*.6+ph*1.7);
+      return [x0+(x1-x0)*u,y0+(y1-y0)*(u*u*(3-2*u))+amp*wv+off]};
+    const line=(to,off,ph,al,lw)=>{x.strokeStyle=`rgba(${c},${al})`;x.lineWidth=lw;x.beginPath();for(let i=0;i<=to*180;i++){const [px,py]=P(i/180,off,ph);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()};
+    // echoes, like ripples spreading from the main line
+    [[-14,.5,.07],[-7,.25,.12],[7,-.25,.12],[14,-.5,.07]].forEach(([o,ph,al])=>line(1,o,ph,al,.6));
+    x.setLineDash([2,6]);line(1,0,0,.2,.7);x.setLineDash([]);
+    const prog=(t%10)/10;line(prog,0,0,.75,1.2);
     const [hx,hy]=P(prog);x.fillStyle=`rgba(${c},.14)`;x.beginPath();x.arc(hx,hy,8,0,7);x.fill();x.fillStyle=`rgba(${c},1)`;x.beginPath();x.arc(hx,hy,2.4,0,7);x.fill();
     x.strokeStyle=`rgba(${c},.3)`;x.lineWidth=.6;x.beginPath();x.moveTo(0,H-1.5);x.lineTo(W,H-1.5);x.stroke()}
 }

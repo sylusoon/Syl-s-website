@@ -239,3 +239,13 @@ html.book,html.book body{background:#000}html.book.jour,html.book.jour body{back
 .book .ab-portraits{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 40px}
 .book .ab-portraits img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:3px}
 @media (max-width:700px){.book .ab-portraits{grid-template-columns:1fr;gap:10px}}
+/* About, round 5 */
+.book .ab-portrait{margin:0 auto 34px;max-width:760px}
+.book .ab-portrait img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:3px}
+.book .about-flow > .ab-portrait + .ab-name{margin-top:0}
+.book .ab-tri{display:grid;grid-template-columns:repeat(3,1fr);margin:6px 0 0;max-width:none;text-align:center}
+.book .ab-tri span{font:400 12px/1.2 var(--text);letter-spacing:.32em;text-transform:uppercase;color:#76767c;padding-left:.32em}
+html:lang(zh-Hans) .book .ab-tri span{letter-spacing:.5em;font-size:13px}
+.book .ab-star{margin-bottom:30px}
+.book .ab-star canvas{height:280px}
+.book .run p{text-wrap:pretty}
