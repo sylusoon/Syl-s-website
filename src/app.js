@@ -161,7 +161,7 @@ function bookLens(slug){
     <figure class="eye dev"><div>${[['sofa','Two photographs of Sylvia on a leather sofa, camera in hand'],['skyline2','Two photographs of Sylvia above a city skyline, camera in hand'],['villa2','Two photographs of Sylvia in a colonnade, camera in hand']].map(([k,a])=>ME(k,a,'(max-width:700px) 31vw, 320px')).join('')}</div><figcaption>${T('I would rather take the picture than be in it.<br>I like observing, composing and capturing more than showing myself. In 70% of the photos my friends take of me, I am holding at least one camera.','比起被拍摄，我更喜欢做拍摄者。<br>喜欢观测、构建与捕获，胜过展示自我。在朋友的镜头下，70%的影像中我都握着至少一部相机。')}</figcaption></figure>
     <div class="clusters" aria-label="${T('Series','系列')}">${clusters}</div>${loose}${endcat}
     <nav class="bars" aria-label="${T('Sections','板块')}">${marks.map(([id,l])=>`<button type="button" data-go="${id}" aria-label="${esc(l)}"><i></i></button>`).join('')}</nav>${lo?lensDialog(lo):''}`});
-  if(lo)lensViewer(lo);
+  if(lo){lensViewer(lo);lensRows()}
   lensBars();
   if(intro)lensShutter();
 }
@@ -211,6 +211,15 @@ function lensCluster(x,r){
 }
 function lensDialog(x){return `<dialog class="lv" aria-label="${T('Photograph viewer','照片查看器')}"><div class="lv-f"><img alt=""></div><button class="lv-p" data-prev aria-label="${T('Previous','上一张')}"><span>‹</span></button><button class="lv-n" data-next aria-label="${T('Next','下一张')}"><span>›</span></button><div class="lv-hud"><span class="lv-t">${esc(T(x.title,x.titleZh))}</span><span class="lv-c"></span><span class="lv-x"></span></div><button class="lv-close" data-close aria-label="${T('Close','关闭')}">×</button></dialog>`}
 /* Outline on the left edge, like a document's: one short bar per section, the one in view is lit. */
+/* Untitled wall: rows run the full width; each row holds the same count and its prints share one height. */
+function lensRows(){
+  const box=main.querySelector('.loose');if(!box)return;const items=[...box.querySelectorAll('.lp')];let last=0;
+  const lay=()=>{if(!box.isConnected){removeEventListener('resize',lay);return}
+    const w=box.clientWidth,per=w<520?2:w<900?3:w<1300?4:w<1800?5:6;if(per===last)return;last=per;
+    const rows=Math.ceil(items.length/per),base=Math.floor(items.length/rows),extra=items.length%rows;let k=0;
+    box.replaceChildren(...Array.from({length:rows},(_,r)=>{const d=document.createElement('div');d.className='lrow';d.append(...items.slice(k,k+=base+(r<extra?1:0)));return d}))};
+  addEventListener('resize',lay);lay();
+}
 function lensBars(){
   const bars=[...main.querySelectorAll('.bars [data-go]')],secs=bars.map(b=>document.getElementById(b.dataset.go)),nav=main.querySelector('.bars');if(!nav)return;
   const sm=matchMedia('(prefers-reduced-motion: reduce)').matches;
