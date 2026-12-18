@@ -82,6 +82,7 @@ function bookAbout(){
   const spotify=`<div class="col"><div class="ab-spotify dev"><iframe title="Spotify" src="https://open.spotify.com/embed/track/2veF4EOyA8zhcLjmlqXwzo?utm_source=generator&amp;theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div></div>`;
   chapter('about',{title:T('About','关于'),rc:"Syl's Bio",dekHtml:`<div class="cprog dev" role="status"><span class="cbar" aria-hidden="true"><i></i></span><span class="ctx">${T('Always iterating, version by version…','版本持续迭代中…')}</span></div>`,body:`<section class="journey about-flow" aria-label="Sylvia Liu">
     <h2 class="sh ab-name dev">Sylvia Liu:</h2>
+    <figure class="ab-portraits dev"><img src="photos/sylvia-1-960.webp" srcset="photos/sylvia-1-960.webp 960w, photos/sylvia-1.webp 1440w" sizes="(max-width:700px) 100vw, 490px" width="1440" height="960" alt="Sylvia Liu" loading="lazy" decoding="async"><img src="photos/sylvia-2-960.webp" srcset="photos/sylvia-2-960.webp 960w, photos/sylvia-2.webp 1440w" sizes="(max-width:700px) 100vw, 490px" width="1440" height="960" alt="Sylvia Liu" loading="lazy" decoding="async"></figure>
     ${para(p[0],true)}
     <figure class="jr-origin dev"><canvas aria-hidden="true"></canvas><figcaption><b>${T('Inner Mongolia &amp; Beijing','内蒙古与北京')}</b><i>${T('Where it began.','起点')}</i></figcaption></figure>
     ${spotify}

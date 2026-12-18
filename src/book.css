@@ -236,3 +236,6 @@ html.book,html.book body{background:#000}html.book.jour,html.book.jour body{back
 .book .ab-links a{display:block;border-radius:12px;cursor:pointer;transition:background .4s}
 .book .ab-links a:hover,.book .ab-links a:focus-visible{background:rgba(127,127,127,.08)}
 @media (max-width:700px){.book .ab-links{height:200px}}
+.book .ab-portraits{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 40px}
+.book .ab-portraits img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:3px}
+@media (max-width:700px){.book .ab-portraits{grid-template-columns:1fr;gap:10px}}
