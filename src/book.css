@@ -195,3 +195,17 @@ html.book,html.book body{background:#000}html.book.jour,html.book.jour body{back
 .node .lh{opacity:0;filter:blur(4px);font:500 .82em ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:.02em}
 .node:is(:hover,:focus-visible,.active) .lt:has(.lh) .ln{opacity:0;filter:blur(4px)}
 .node:is(:hover,:focus-visible,.active) .lh{opacity:1;filter:none;letter-spacing:.22em}
+/* Through My Lens: series covers and contact sheet */
+.book .plates .cover{display:block;aspect-ratio:4/5;overflow:hidden;border:.5px solid var(--bi)}
+.book .plates .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease,ease),filter .9s}
+.book .plates .cover:hover img,.book .plates .cover:focus-visible img{transform:scale(1.03)}
+.book .plates figcaption a{color:inherit;text-decoration:none;border-bottom:.5px solid currentColor}
+.book .plates figcaption small{display:block;margin-top:4px;letter-spacing:.04em;text-transform:none;opacity:.7}
+.book .sback{display:inline-block;margin-bottom:22px;color:inherit;text-decoration:none;font-size:.82em;letter-spacing:.08em;opacity:.8}
+.book .sback:hover{opacity:1}
+.book .gear{margin:18px 0 0;text-align:center;font-style:italic;font-size:.82em;opacity:.7}
+.book .sheet{max-width:1120px;margin:34px auto 0;padding:0 20px;columns:2;column-gap:14px}
+.book .sheet figure{margin:0 0 14px;break-inside:avoid}
+.book .sheet button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.book .sheet img{display:block;width:100%;height:auto}
+@media(max-width:640px){.book .sheet{columns:1;padding:0 12px}}
