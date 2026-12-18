@@ -46,6 +46,56 @@ function ocean(cv){
   }
 }
 
+/* Product strategy: many industries orbiting one core */
+function industries(cv){
+  const g=fit(cv),labels=(cv.dataset.labels||'').split('|').filter(Boolean),n=labels.length||1,font=getComputedStyle(cv).fontFamily;
+  return t=>{const {x,W,H}=g,c=ink(cv);x.clearRect(0,0,W,H);const cx=W/2,cy=H/2,rx=Math.min(W*.42,330),ry=H*.36;
+    x.strokeStyle=`rgba(${c},.14)`;x.lineWidth=.6;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);x.stroke();
+    const act=Math.floor(t/1.6)%n,ph=(t%1.6)/1.6;x.font=`${W<500?11:13}px ${font}`;x.textAlign='center';x.textBaseline='middle';
+    labels.forEach((l,i)=>{const a=i/n*Math.PI*2+t*.06-Math.PI/2,px=cx+Math.cos(a)*rx,py=cy+Math.sin(a)*ry,on=i===act;
+      x.strokeStyle=`rgba(${c},${on?.45:.12})`;x.lineWidth=.6;x.beginPath();x.moveTo(cx,cy);x.lineTo(px,py);x.stroke();
+      if(on){const q=Math.sin(Math.PI*ph),dx=cx+(px-cx)*ph,dy=cy+(py-cy)*ph;x.fillStyle=`rgba(${c},${.8*q})`;x.beginPath();x.arc(dx,dy,1.8,0,7);x.fill()}
+      x.fillStyle=`rgba(${c},${on?.95:.5})`;x.beginPath();x.arc(px,py,on?2.6:1.8,0,7);x.fill();
+      x.fillText(l,px,py+(Math.sin(a)<0?-14:14))});
+    const pulse=.5+.5*Math.sin(t*1.4);x.strokeStyle=`rgba(${c},${.25+.3*pulse})`;x.beginPath();x.arc(cx,cy,9+pulse*5,0,7);x.stroke();
+    x.fillStyle=`rgba(${c},.9)`;x.beginPath();x.arc(cx,cy,3.2,0,7);x.fill()}
+}
+
+/* Companions: a sound wave, a lens opening, a line of handwriting */
+function companions(cv){
+  const g=fit(cv);
+  return t=>{const {x,W,H}=g,c=ink(cv);x.clearRect(0,0,W,H);const w=W/3,cy=H/2;x.lineWidth=.8;
+    // music
+    for(let i=0;i<23;i++){const px=w*.15+i*(w*.7/22),e=Math.sin(Math.PI*i/22),h=6+e*(H*.32)*(.35+.65*Math.abs(Math.sin(t*2.1+i*.55)*Math.sin(t*.7+i*.21)));
+      x.strokeStyle=`rgba(${c},${.25+.5*e})`;x.beginPath();x.moveTo(px,cy-h/2);x.lineTo(px,cy+h/2);x.stroke()}
+    // photography: aperture
+    const ax=w*1.5,R=Math.min(w*.3,H*.36),open=.45+.4*(.5+.5*Math.sin(t*.8));x.strokeStyle=`rgba(${c},.5)`;x.beginPath();x.arc(ax,cy,R,0,7);x.stroke();
+    for(let k=0;k<7;k++){const a=k/7*Math.PI*2+t*.15,bx=ax+Math.cos(a)*R,by=cy+Math.sin(a)*R,ia=a+Math.PI*.5+ (1-open)*.9;
+      x.strokeStyle=`rgba(${c},.38)`;x.beginPath();x.moveTo(bx,by);x.lineTo(ax+Math.cos(ia)*R*open*.95,cy+Math.sin(ia)*R*open*.95);x.stroke()}
+    x.strokeStyle=`rgba(${c},.65)`;x.beginPath();x.arc(ax,cy,R*open*.6,0,7);x.stroke();
+    // writing
+    const sx=w*2.12,ex=w*2.88,cyc=4.5,p=Math.min(1,(t%cyc)/(cyc*.8)),fade=t%cyc>cyc*.88?1-(t%cyc-cyc*.88)/(cyc*.12):1;
+    x.strokeStyle=`rgba(${c},${.75*fade})`;x.lineWidth=1;x.beginPath();
+    for(let s=0;s<=p*160;s++){const u=s/160,px=sx+(ex-sx)*u+6*Math.sin(u*Math.PI*14),py=cy+8*Math.sin(u*Math.PI*14+1)*(.6+.4*Math.sin(u*9))-3*Math.cos(u*Math.PI*7);s?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+    x.strokeStyle=`rgba(${c},.2)`;x.lineWidth=.6;x.beginPath();x.moveTo(sx,cy+18);x.lineTo(ex,cy+18);x.stroke()}
+}
+
+/* North star: a long path climbing toward a fixed point */
+function northstar(cv){
+  const g=fit(cv);let R=rnd(11);const dust=[...Array(60)].map(()=>({x:R(),y:R()*.8,s:R()*6.28,r:.4+R()*.8}));
+  return t=>{const {x,W,H}=g,c=ink(cv);x.clearRect(0,0,W,H);
+    for(const d of dust){x.fillStyle=`rgba(${c},${.1+.25*(.5+.5*Math.sin(t*.9+d.s))})`;x.fillRect(d.x*W,d.y*H,d.r,d.r)}
+    const sx=W*.86,sy=H*.18,tw=.6+.4*Math.sin(t*2.2);x.strokeStyle=`rgba(${c},${.5+.4*tw})`;x.lineWidth=.8;x.beginPath();
+    for(let k=0;k<4;k++){const a=k*Math.PI/4,l=(k%2?6:13)*(.8+.3*tw);x.moveTo(sx-Math.cos(a)*l,sy-Math.sin(a)*l);x.lineTo(sx+Math.cos(a)*l,sy+Math.sin(a)*l)}x.stroke();
+    x.fillStyle=`rgba(${c},.95)`;x.beginPath();x.arc(sx,sy,2,0,7);x.fill();
+    const P=u=>[W*.06+u*(sx-W*.06-18),H-8-(H-8-sy-18)*Math.pow(u,1.8)+10*Math.sin(u*Math.PI*3)*(1-u)];
+    x.strokeStyle=`rgba(${c},.18)`;x.setLineDash([2,6]);x.beginPath();for(let i=0;i<=100;i++){const [px,py]=P(i/100);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.setLineDash([]);
+    const prog=(t%9)/9;x.strokeStyle=`rgba(${c},.7)`;x.lineWidth=1.1;x.beginPath();for(let i=0;i<=prog*100;i++){const [px,py]=P(i/100);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+    const [hx,hy]=P(prog);x.fillStyle=`rgba(${c},.14)`;x.beginPath();x.arc(hx,hy,8,0,7);x.fill();x.fillStyle=`rgba(${c},1)`;x.beginPath();x.arc(hx,hy,2.4,0,7);x.fill();
+    x.strokeStyle=`rgba(${c},.3)`;x.lineWidth=.6;x.beginPath();x.moveTo(0,H-1.5);x.lineTo(W,H-1.5);x.stroke()}
+}
+const ARTS={'ab-ind':industries,'ab-art':companions,'ab-star':northstar};
+
 function mount(root){
   const cvO=root.querySelector('.jr-origin canvas'),cvS=root.querySelector('.jr-ocean canvas'),route=root.querySelector('.jr-route'),stops=[...root.querySelectorAll('.jr-stop')];
   const svg=document.createElementNS(NS,'svg');svg.classList.add('jr-svg');svg.setAttribute('aria-hidden','true');route.prepend(svg);
@@ -65,12 +115,13 @@ function mount(root){
     const q=line.getPointAtLength(Math.max(.01,L));head.setAttribute('cx',q.x);head.setAttribute('cy',q.y);glow.setAttribute('cx',q.x);glow.setAttribute('cy',q.y);
     const pins=svg.querySelectorAll('.jr-pin');stops.forEach((s,i)=>{const lit=q.y>=s.offsetTop+8||p>=1;s.classList.toggle('lit',lit);pins[i]?.classList.toggle('lit',lit)})}
   let dO=cvO?origin(cvO):null,dS=cvS?ocean(cvS):null,raf=0,vis=new Set();
-  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)));[cvO,cvS].forEach(c=>c&&io.observe(c));
-  const t0=performance.now();function tick(now){if(!root.isConnected){cleanup();return}const t=(now-t0)/1000;if(vis.has(cvO))dO(t);if(vis.has(cvS))dS(t);raf=requestAnimationFrame(tick)}
-  function resize(){if(cvO)dO=origin(cvO);if(cvS)dS=ocean(cvS);layout();if(reduce()){dO&&dO(3);dS&&dS(3)}}
+  const extra=[...root.querySelectorAll('.ab-fig canvas')];let dX=extra.map(cv=>ARTS[[...cv.parentNode.classList].find(k=>ARTS[k])](cv));
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)));[cvO,cvS,...extra].forEach(c=>c&&io.observe(c));
+  const t0=performance.now();function tick(now){if(!root.isConnected){cleanup();return}const t=(now-t0)/1000;if(vis.has(cvO))dO(t);if(vis.has(cvS))dS(t);extra.forEach((cv,i)=>vis.has(cv)&&dX[i](t));raf=requestAnimationFrame(tick)}
+  function resize(){if(cvO)dO=origin(cvO);if(cvS)dS=ocean(cvS);dX=extra.map(cv=>ARTS[[...cv.parentNode.classList].find(k=>ARTS[k])](cv));layout();if(reduce()){dO&&dO(3);dS&&dS(3);dX.forEach(d=>d(3))}}
   function cleanup(){cancelAnimationFrame(raf);io.disconnect();removeEventListener('scroll',scroll);removeEventListener('resize',resize)}
   addEventListener('scroll',scroll,{passive:true});addEventListener('resize',resize);
-  requestAnimationFrame(()=>{layout();if(reduce()){dO&&dO(3);dS&&dS(3)}else raf=requestAnimationFrame(tick)});
+  requestAnimationFrame(()=>{layout();if(reduce()){dO&&dO(3);dS&&dS(3);dX.forEach(d=>d(3))}else raf=requestAnimationFrame(tick)});
   if(document.fonts)document.fonts.ready.then(()=>root.isConnected&&layout());
 }
 window.SylviaJourney={mount};

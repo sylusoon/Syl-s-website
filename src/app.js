@@ -39,8 +39,7 @@ const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 const CAT_SVG=`<svg viewBox="138 144 310 746" aria-hidden="true"><path d="${document.querySelector('.mark.logo path')?.getAttribute('d')||''}"/></svg>`;
 const FIN='<i class="fin" aria-hidden="true"></i>';
 const chapterNo=id=>ROMAN[SITE.sections.findIndex(s=>s.id===id)]||'';
-const ZHN=['一','二','三','四','五','六','七','八','九','十'];
-const chLabel=id=>T('Chapter '+chapterNo(id),'第'+(ZHN[SITE.sections.findIndex(s=>s.id===id)]||'')+'章');
+const chLabel=id=>chapterNo(id);
 function bookNight(){let j=false;try{j=localStorage.getItem('sl-jour')==='1'}catch(e){}document.documentElement.classList.toggle('jour',j);return j}
 function chapter(id,{title,dek,body,sub}){
   const s=sec(id),i=SITE.sections.findIndex(x=>x.id===id),next=SITE.sections[(i+1)%SITE.sections.length],n=chapterNo(id);
@@ -71,17 +70,20 @@ const leaders=rows=>`<ol class="leaders dev">${rows.map(r=>`<li><a href="${esc(r
 const endcat=`<div class="fin-c dev">${FIN}</div>`;
 
 function bookAbout(){
-  const p=SITE.about.paragraphs;
-  chapter('about',{body:`<div class="col wrap">
+  const p=SITE.about.paragraphs,para=(t,first)=>`<div class="col"><div class="prose ab-p dev${first?'':' plain'}"><p>${esc(t)}</p></div></div>`;
+  const fig=(cls,b,i,extra='')=>`<figure class="ab-fig ${cls} dev"><canvas aria-hidden="true"${extra}></canvas><figcaption><b>${b}</b><i>${i}</i></figcaption></figure>`;
+  const ind=T('Consulting|Fashion|Luxury|Digital products|Consumer & retail|Tech|Manufacturing|Media|Music','咨询|时尚|奢侈品|数字产品|消费零售|科技|制造|媒体|音乐');
+  chapter('about',{body:`<section class="journey about-flow" aria-label="${T('Who I Am','我是谁')}">
     <h2 class="sh dev">${T('Who I Am','我是谁')}</h2>
-    <div class="prose dev">${[p[0],...p.slice(2)].map(t=>`<p>${esc(t)}</p>`).join('')}</div>
-  </div>
-  <section class="journey" aria-label="Journey">
-    <h2 class="sh dev">${T('Journey','旅程')}</h2>
-    <p class="jr-lede dev">${esc(p[1])}</p>
-    <figure class="jr-origin dev"><canvas aria-hidden="true"></canvas><figcaption><b>${T('Inner Mongolia &amp; Beijing','内蒙古与北京')}</b><i>${T('Where it began.','起点')}</i> ${T('Grasslands taught me to look outward, the city to reach upward.','草原教我向外看，城市教我向上走。')}</figcaption></figure>
+    ${para(p[0],true)}
+    <figure class="jr-origin dev"><canvas aria-hidden="true"></canvas><figcaption><b>${T('Inner Mongolia &amp; Beijing','内蒙古与北京')}</b><i>${T('Where it began.','起点')}</i></figcaption></figure>
+    ${para(p[1])}
     <div class="jr-route">${SITE.journey.map(j=>`<div class="jr-stop ${j.side==='l'?'l':'r'}"><b>${esc(j.place)}</b><i>${esc(j.when)}</i><span>${esc(j.text)}</span></div>`).join('')}</div>
-    <figure class="jr-ocean dev"><canvas aria-hidden="true"></canvas><figcaption><b>${T('Los Angeles, California','加州 · 洛杉矶')}</b><i>${T('Now.','此刻')}</i> ${T('Open to wherever opportunity calls.','去往任何机会召唤的地方。')}</figcaption></figure>
+    <figure class="jr-ocean dev"><canvas aria-hidden="true"></canvas><figcaption><b>${T('Los Angeles, California','加州 · 洛杉矶')}</b><i>${T('Now.','此刻')}</i></figcaption></figure>
+    ${p.slice(2).map((t,k)=>para(t)+[
+      fig('ab-ind',T('Many industries, one toolkit','跨越行业，同一套底层能力'),T('Product strategy','产品策略'),` data-labels="${esc(ind)}"`),
+      fig('ab-art',T('Music · Photography · Writing','音乐 · 摄影 · 写作'),T('Old companions','多年的玩伴')),
+      fig('ab-star',T('Life as a long-term product','人生，一款长线经营的产品'),T('Starting now','从此刻开始'))][k]||'').join('')}
   </section>
   <div class="col wrap">
     <h2 class="sh dev">${T('What Guides Me','指引我的')}</h2>
