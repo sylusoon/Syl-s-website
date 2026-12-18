@@ -112,7 +112,7 @@ function bookMusic(){
 }
 function bookLens(slug){
   if(slug||SITE.photos.length)return showLens(slug);   // real photo series keep the gallery and lightbox
-  chapter('lens',{body:`<div class="col"><div class="prose plain dev"><p>${T('Photographic series will appear here, in their original tonality and composition.','摄影系列将以原有的影调与构图在这里呈现。')}</p></div>
+  chapter('lens',{dek:"See u in Syl's lens",body:`<div class="col"><div class="prose plain dev"><p>${T('I shoot both film and digital. The lens is my other eye. I brought eight cameras with me to LA. I love fashion photography, and I love humanist street photography just as much.','我既做胶片也做digital摄影。镜头是我的另外一只眼睛。我带了8个相机来LA。我喜欢时尚摄影，也喜欢人文扫街。')}</p><p>${T('When I go out without a camera, I blink. That is the brain’s own CMOS and shutter, keeping every precious memory in my heart for as long as it can.','没带相机出门时，我会眨眨眼睛，这是人脑的cmos和快门，尽可能地让一切珍贵的记忆留在我的心中。')}</p></div>
     <div class="plates dev">${['i','ii','iii'].map(r=>`<figure><div>${T('Coming soon','即将呈现')}</div><figcaption>${T('Plate','图版')} ${r}</figcaption></figure>`).join('')}</div>${endcat}</div>`});
 }
 function bookCuriosities(){
