@@ -265,7 +265,10 @@ const SITE = {
     {n:'20',w:1595,h:2400,alt:'Studio portrait with an old television and a camcorder'},
     {n:'26',w:1600,h:2400,alt:'Studio portrait with an old television and a camcorder'},
     {n:'28',w:2400,h:1741,alt:'Studio portrait with an old television and a camcorder'},
-    {n:'25',w:2400,h:1600,alt:'Studio portrait with an old television and a camcorder'}]},
+    {n:'25',w:2400,h:1600,alt:'Studio portrait with an old television and a camcorder'},
+    {n:'24',w:2000,h:1500,alt:'Studio portrait with an old television and a camcorder'},
+    {n:'01',w:2000,h:1599,alt:'Studio portrait with an old television and a camcorder'},
+    {n:'23',w:1500,h:2000,alt:'Studio portrait with an old television and a camcorder'}]},
   {slug:'sex-and-the-city',date:'',place:'',placeZh:'',tags:['fashion'],cover:1,title:'Sex and the City',titleZh:'欲望都市',dek:'',dekZh:'',intro:'',introZh:'',gear:'',images:[
     {n:'01',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'},
     {n:'02',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'},
