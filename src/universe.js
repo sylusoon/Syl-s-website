@@ -684,12 +684,23 @@ import * as THREE from 'three';
   // ---------- frame loop ----------
   let dirty = true, last = performance.now(), running = true, fadeIn = 0;
   const lerp = THREE.MathUtils.lerp;
+  let slow = 1 / 60, lastDrop = performance.now();
   function frame(now) {
     if (!running) return;
     requestAnimationFrame(frame);
     const tNow = performance.now();
-    const dt = THREE.MathUtils.clamp((tNow - last) / 1000, 0, 0.05);
+    const raw = (tNow - last) / 1000;
+    const dt = THREE.MathUtils.clamp(raw, 0, 0.05);
     last = tNow;
+    // if this machine can't keep up (slower than ~40 fps for two seconds), render at a lower resolution
+    if (raw < 0.25 && !motionOff) {
+      slow = slow * 0.97 + raw * 0.03;
+      if (slow > 0.025 && tNow - lastDrop > 2000 && renderer.getPixelRatio() > 1) {
+        renderer.setPixelRatio(Math.max(1, renderer.getPixelRatio() - 0.5));
+        uniforms.uPixel.value = renderer.getPixelRatio();
+        lastDrop = tNow; slow = 1 / 60; resize();
+      }
+    }
     const animate = !motionOff;
     if (!animate && !dirty && !tween) return;
     dirty = false;

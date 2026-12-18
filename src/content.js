@@ -10,8 +10,8 @@ const SITE = {
     {id:'curiosities',label:'Curiosities',num:'05',subtitle:'Still unfolding.',role:'Uncharted',desktop:[20,24],mobile:[22,17],size:.79,relations:['about','lens'],status:'placeholder'},
     {id:'connect',label:'Connect',num:'06',subtitle:'All the waters of the world meet again.',role:'At your leisure',desktop:[58,85],mobile:[55,91],size:.72,relations:['about']}
   ],
-  about:{intro:'Between reason and imagination.', paragraphs:["Born in China and raised between Beijing’s towering steel forests and Inner Mongolia’s boundless grasslands. The vast horizons of the prairie taught me to explore outward, while the city’s vertical landscape inspired me to reach upward.","My journey has taken me from mainland China to Hong Kong, Ohio, North Carolina, Ann Arbor, and California. Currently based in Los Angeles, I remain open to wherever opportunity calls.","I began with marketing, exploring the intersection of art and commerce. Over time, I came to realize that a major need not define a career, and that the role of marketing in commercial decisions varies across industries. I continue to seek work that brings analytical rigor and creative imagination together.","I value genuine human connection, curiosity about the world, and the courage to take thoughtful risks. Working backward from my ultimate goal, I hope to leave a creative and meaningful impact on the world."]},
-  journey:[{place:'Hong Kong',when:'Years to add',text:'School or company, and what I did there. To be added.',side:'r'},{place:'Ohio',when:'Years to add',text:'To be added.',side:'l'},{place:'North Carolina',when:'Years to add',text:'To be added.',side:'r'},{place:'Ann Arbor, Michigan',when:'Years to add',text:'To be added.',side:'l'}],
+  about:{intro:'Between reason and imagination.', paragraphs:["Born in China, I grew up between Beijing's towering steel jungle and the boundless grasslands of Inner Mongolia. The vast open plains gave me the courage to explore lateral boundaries and leap onto horseback; the city's vertical skyline sparked my curiosity to climb upward and dig deeper.", "My education began in mainland China. Four transfers, each with a perfect GPA, took me through Hong Kong, Ohio, North Carolina, and Ann Arbor before landing in California. I'm currently based in Los Angeles, and my future belongs to any corner of the world where opportunity calls.", "So far, my background has centered on product strategy, which I believe is where art meets commerce and inspiration takes shape. Curiosity and a hunger to learn drive me to move fast and pick up the playbooks of different industries through hands-on work. That's why my internships span consulting, fashion, luxury, digital products, consumer and retail, tech, manufacturing, media, and music. Behind all of these experiences, I can feel them honing the same core abilities: the initiative to solve problems, the decisiveness to make calls, empathy for markets and collaborators, the capacity for deep thinking, and the resilience that comes from believing I will get there.", "I love connecting with people and am convinced I can learn something from anyone. Yet solitude brings me just as much peace and joy. Music, photography, and writing have been my companions for years, and I enjoy creating professional-quality work in them as an amateur.", "Working backward from my end goal, I hope to do all I can to leave a meaningful mark on the world through creating. I treat my life as a product worth building over the long term, and I plan to set out on more adventures that give \"Sylvia Liu\" a compelling brand story, always exploring how to create both economic and social value. Starting from this very second."]},
+  journey:[{place:'Hong Kong',when:'Freshman',text:'CUHK',side:'r'},{place:'Ohio',when:'Freshman',text:'OSU',side:'l'},{place:'North Carolina',when:'Sophomore',text:'UNC',side:'r'},{place:'Ann Arbor, Michigan',when:'Sophomore',text:'UMich',side:'l'}],
   work:[{group:'intern',slug:'tiktok',title:'TikTok US LIVE Gaming',category:'Product & growth',status:'Details forthcoming'},{group:'intern',slug:'ey-parthenon',title:'EY-Parthenon',category:'Strategy & research',status:'Case pending review'},{group:'own',slug:'venture',title:'Independent venture',category:'Entrepreneurship',status:'Case pending review'},{group:'own',slug:'other',title:'Other selected experiences',category:'Product / commerce',status:'Selection pending'}],
   // Photo series, newest roll first. Images live in photos/lens/<slug>/NN-960.webp and NN-2000.webp.
   // {slug,date,place,placeZh,tags:[street|fashion|film|digital|portrait|travel],cover,title,titleZh,dek,dekZh,intro,introZh,gear,images:[{n,x:'exposure',w,h,alt}]}. No borrowed art.
@@ -41,15 +41,16 @@ const SITE_ZH={
     {label:'好奇',subtitle:'仍在展开。',role:'未知之境'},
     {label:'联系方式',subtitle:'全世界的水都会重逢。',role:'随时静候'}],
   about:{intro:'在理性与想象之间。',paragraphs:[
-    '生于中国，成长在北京林立的钢铁森林与内蒙古辽阔的草原之间。草原无边的地平线教会我向外探索，城市垂直的天际线则让我想要向上生长。',
-    '我的旅程从中国大陆出发，途经香港、俄亥俄、北卡罗来纳、安娜堡，一路来到加州。如今我住在洛杉矶，也愿意去往任何机会召唤的地方。',
-    '我从市场营销起步，探索艺术与商业的交汇处。渐渐地我意识到，专业并不定义一个人的职业，而市场营销在商业决策中的分量也因行业而异。我一直在寻找能把分析的严谨与创意的想象结合起来的工作。',
-    '我珍视真诚的人际连接、对世界的好奇，以及审慎冒险的勇气。从最终的目标倒推回来，我希望为这个世界留下有创造力、也有意义的影响。']},
+    "生在中国，在北京高耸的钢铁丛林与内蒙古无垠的草原之间长大。原野的天地宽广，天然地滋养了我探索横向边界、敢于跃上马背的勇气；城市的垂直天际线，则点燃了我纵向攀登、纵深求索的好奇心。",
+    "求学之路始于中国内地。四次满绩转学，途经香港、俄亥俄、北卡罗来纳、安娜堡，最终来到加州。目前定居于洛杉矶，未来则属于世界上任何一个机遇召唤的角落。",
+    "此前，我的背景侧重于产品策略——我相信此处是艺术与商业交汇的灵感交点。好奇心与求知欲驱使着我争分夺秒地快速行动，以从实践中学习不同行业的方法论。因此，我的实习经历横跨咨询、时尚、奢侈品、数字产品、消费零售、科技、制造、媒体及音乐行业。而在一切经历的背后，我能够感知到，它们都在锤炼同一套底层能力：主动解决问题的能动性，果断决策的魄力，对市场与协作者的共情，深度思考的能力，以及坚信自己终将抵达的韧性。",
+    "热衷与人交流，并确信能够从任何人身上学到更多。而独处同样让我感到平静与快乐。音乐、摄影与写作是我多年的玩伴。我享受以爱好者的身份，呈现出专业水准的作品。",
+    "从终极目标倒推，我希望尽我所能地以创造的方式为这世界留下一些有意义的影响。将人生当作一个需要用心长线经营的产品，计划踏上更多冒险，为\"Sylvia Liu\"创造足够动人的品牌故事，持续探索如何同时创造经济价值与社会价值。从眼下这一秒开始。"]},
   journey:[
-    {place:'香港',when:'年份待补充',text:'学校或公司，以及我在那里做了什么。待补充。'},
-    {place:'俄亥俄',when:'年份待补充',text:'待补充。'},
-    {place:'北卡罗来纳',when:'年份待补充',text:'待补充。'},
-    {place:'密歇根 · 安娜堡',when:'年份待补充',text:'待补充。'}],
+    {place:'香港',when:'Freshman',text:'CUHK'},
+    {place:'俄亥俄',when:'Freshman',text:'OSU'},
+    {place:'北卡罗来纳',when:'Sophomore',text:'UNC'},
+    {place:'密歇根 · 安娜堡',when:'Sophomore',text:'UMich'}],
   work:[
     {title:'TikTok 美国直播游戏',category:'产品与增长',status:'详情即将补充'},
     {title:'EY-Parthenon 安永博智',category:'战略与研究',status:'案例待审阅'},

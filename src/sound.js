@@ -45,15 +45,18 @@
 
   // a small generated hall, shared by the music and (lightly) by the nebula instruments
   const verb = ctx.createConvolver();
-  verb.buffer = (() => {
+  if (BGM_ON) verb.buffer = (() => {
     const len = Math.round(ctx.sampleRate * 3.2), b = ctx.createBuffer(2, len, ctx.sampleRate);
     for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
     return b;
   })();
   const verbOut = ctx.createGain(); verbOut.gain.value = 0.55;
   verb.connect(verbOut).connect(master);
-  const musicVerb = ctx.createGain(); musicVerb.gain.value = 0.5; music.connect(musicVerb).connect(verb);
-  const fxVerb = ctx.createGain(); fxVerb.gain.value = 0.12; fx.connect(fxVerb).connect(verb);
+  // the reverb runs on the audio thread all the time, so it is only wired up when the background music is on
+  if (BGM_ON) {
+    const musicVerb = ctx.createGain(); musicVerb.gain.value = 0.5; music.connect(musicVerb).connect(verb);
+    const fxVerb = ctx.createGain(); fxVerb.gain.value = 0.12; fx.connect(fxVerb).connect(verb);
+  }
 
   // ---------- samples ----------
   const buffers = {};
@@ -112,7 +115,7 @@
   }
   function glass(f, vel, t) {       // glass harmonica: a slow, pure swell that shimmers
     const g = ctx.createGain(), trem = ctx.createOscillator(), td = ctx.createGain();
-    trem.frequency.value = 5.2; td.gain.value = 0.18; trem.connect(td).connect(g.gain);
+    trem.frequency.value = 4.4; td.gain.setValueAtTime(0.035, t); td.gain.linearRampToValueAtTime(0, t + 1.4); trem.connect(td).connect(g.gain);   // a faint shimmer that settles, not a wobble
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 0.28); g.gain.setTargetAtTime(0, t + 0.9, 0.45);
     g.connect(fx);
     [[1, 0.42], [2, 0.1], [3.01, 0.04]].forEach(([r, l]) => {
@@ -245,7 +248,8 @@
     wake();
     const node = el && el.closest('.node[data-id]');
     const felis = el && el.closest('.felis-hit');
-    const id = node ? node.dataset.id : felis ? 'felis' : null;
+    const page = (location.hash.match(/^#\/?([^/]+)/) || [])[1];   // inside a chapter, clicks play that chapter's own instrument
+    const id = node ? node.dataset.id : felis ? 'felis' : (page && NEBULA[page] ? page : null);
     ready.then(() => {
       if (id && NEBULA[id]) { loadExtras(); Promise.resolve(loading[INSTR[id]]).then(() => nebula(id, 0.95, true)); }
       else piano(e.clientX / innerWidth, 0.9);
