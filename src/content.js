@@ -14,19 +14,20 @@ const SITE = {
   journey:[{place:'Hong Kong',when:'Freshman',text:'CUHK',side:'r'},{place:'Ohio',when:'Freshman',text:'OSU',side:'l'},{place:'North Carolina',when:'Sophomore',text:'UNC',side:'r'},{place:'Ann Arbor, Michigan',when:'Sophomore',text:'UMich',side:'l'}],
   work:[{group:'intern',slug:'tiktok',title:'TikTok US LIVE Gaming',category:'Product & growth',status:'Details forthcoming'},{group:'intern',slug:'ey-parthenon',title:'EY-Parthenon',category:'Strategy & research',status:'Case pending review'},{group:'own',slug:'venture',title:'Independent venture',category:'Entrepreneurship',status:'Case pending review'},{group:'own',slug:'other',title:'Other selected experiences',category:'Product / commerce',status:'Selection pending'}],
   // Photo series, newest roll first. Images live in photos/lens/<slug>/NN-960.webp and NN-2000.webp.
-  // {slug,date,place,placeZh,tags:[street|fashion|film|digital|portrait|travel],cover,title,titleZh,dek,dekZh,intro,introZh,gear,images:[{n,x:'exposure',w,h,alt}]}. No borrowed art.
+  // {slug,date,place,placeZh,tags:[street|fashion|film|digital|portrait|travel],cover,title,titleZh,dek,dekZh,intro,introZh,gear,images:[{n,zh:'中文标签',x:'exposure',w,h,alt}]}.
+  // Optional hang:['hero','right','left','pair','small','wide',...] sets how each photo is hung on the series page. No borrowed art.
   photos:[{slug:'la-march',date:'12.12.2026',place:'Los Angeles',placeZh:'洛杉矶',tags:['street','digital'],cover:2,title:'We Are All Jacky',titleZh:'我们都是 Jacky',dek:'Street photography · Los Angeles · 12.12.2026',dekZh:'扫街 · 洛杉矶 · 12.12.2026',intro:'On 12.12.2026 I joined the march in Los Angeles for Jacky Liang, and photographed the street as it moved.',introZh:'12.12.2026，我参与了洛杉矶为 Jacky Liang 发起的游行，一路走，一路扫街。',gear:'Ricoh GR IV · Fujifilm X-T5',images:[
-    {n:'01',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 250',w:960,h:640,alt:"Marchers pressed together with signs raised, a small child carried at the front."},
-    {n:'02',x:'GR IV · 28mm · f/2.8 · 1/1250 · ISO 320',w:960,h:640,alt:"Demonstrators line a ledge with signs reading “United against Asian violence” and “We need holistic solutions, not racist scapegoating.”"},
-    {n:'03',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 125',w:960,h:640,alt:"A man lifts a sign over the crowd: “We are Jacky. No violence.”"},
-    {n:'04',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 125',w:640,h:960,alt:"A man in red holds a sign: “Hold criminals accountable. We deserve safe communities.”"},
-    {n:'05',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 125',w:960,h:640,alt:"A crowd under a clear sky, signs reading “We are all Jacky” and “Asian lives matter.”"},
-    {n:'06',x:'GR IV · 28mm · f/2.8 · 1/1250 · ISO 320',w:960,h:640,alt:"A man holds a sign high among the trees and towers downtown."},
-    {n:'07',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 100',w:960,h:640,alt:"An American flag flies over the crowd, Los Angeles City Hall behind it."},
-    {n:'08',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 125',w:960,h:640,alt:"Signs reading “Community safety for all” and “Justice for Jacky” rise over the crowd."},
-    {n:'09',x:'X-T5 · 24mm · f/5.6 · 1/500 · ISO 160',w:960,h:640,alt:"A “Stop Asian hate” sign among American flags."},
-    {n:'10',x:'X-T5 · 24mm · f/5.6 · 1/950 · ISO 160',w:960,h:640,alt:"A raised fist against the sky, City Hall in the distance."},
-    {n:'11',x:'X-T5 · 25mm · f/5.6 · 1/420 · ISO 160',w:960,h:640,alt:"A handwritten sign about mercy and cruelty, held up near City Hall."}]}],
+    {n:'01',zh:'游行的人群挤在一起，标语高举，最前面有个被抱着的孩子。',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 250',w:960,h:640,alt:"Marchers pressed together with signs raised, a small child carried at the front."},
+    {n:'02',zh:'示威者站成一排，标语写着“团结反对针对亚裔的暴力”和“我们需要全面的解决方案，而不是种族主义的替罪羊”。',x:'GR IV · 28mm · f/2.8 · 1/1250 · ISO 320',w:960,h:640,alt:"Demonstrators line a ledge with signs reading “United against Asian violence” and “We need holistic solutions, not racist scapegoating.”"},
+    {n:'03',zh:'一个男人把标语举过人群：“我们都是 Jacky，拒绝暴力。”',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 125',w:960,h:640,alt:"A man lifts a sign over the crowd: “We are Jacky. No violence.”"},
+    {n:'04',zh:'穿红衣服的男人拿着标语：“让罪犯承担责任，我们应该拥有安全的社区。”',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 125',w:640,h:960,alt:"A man in red holds a sign: “Hold criminals accountable. We deserve safe communities.”"},
+    {n:'05',zh:'晴空下的人群，标语写着“我们都是 Jacky”和“亚裔的命也是命”。',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 125',w:960,h:640,alt:"A crowd under a clear sky, signs reading “We are all Jacky” and “Asian lives matter.”"},
+    {n:'06',zh:'一个男人在市中心的树和高楼之间高举标语。',x:'GR IV · 28mm · f/2.8 · 1/1250 · ISO 320',w:960,h:640,alt:"A man holds a sign high among the trees and towers downtown."},
+    {n:'07',zh:'美国国旗在人群上方飘扬，后面是洛杉矶市政厅。',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 100',w:960,h:640,alt:"An American flag flies over the crowd, Los Angeles City Hall behind it."},
+    {n:'08',zh:'“所有人的社区安全”和“为 Jacky 讨公道”的标语在人群上方升起。',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 125',w:960,h:640,alt:"Signs reading “Community safety for all” and “Justice for Jacky” rise over the crowd."},
+    {n:'09',zh:'美国国旗之间的一块“停止仇恨亚裔”标语。',x:'X-T5 · 24mm · f/5.6 · 1/500 · ISO 160',w:960,h:640,alt:"A “Stop Asian hate” sign among American flags."},
+    {n:'10',zh:'一只举向天空的拳头，远处是市政厅。',x:'X-T5 · 24mm · f/5.6 · 1/950 · ISO 160',w:960,h:640,alt:"A raised fist against the sky, City Hall in the distance."},
+    {n:'11',zh:'市政厅附近，一块关于仁慈与残忍的手写标语。',x:'X-T5 · 25mm · f/5.6 · 1/420 · ISO 160',w:960,h:640,alt:"A handwritten sign about mercy and cruelty, held up near City Hall."}]}],
   soula:{footnote:'Ways of seeing. Ways of singing.',headline:'210,000',metric:'Social media audience in one year.',sections:[{title:'Growth & leadership',text:'The story behind the growth, creative decisions and team-building is to be added.'},{title:'Creative work',text:'Selected performances and recordings will appear here once approved.'},{title:'Community & partnerships',text:'Stories of collaboration and shared creation, to be added.'}]}
 };
 window.SITE = SITE;
