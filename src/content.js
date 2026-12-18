@@ -13,19 +13,20 @@ const SITE = {
   about:{intro:'Between reason and imagination.', paragraphs:["Born in China and raised between Beijing’s towering steel forests and Inner Mongolia’s boundless grasslands. The vast horizons of the prairie taught me to explore outward, while the city’s vertical landscape inspired me to reach upward.","My journey has taken me from mainland China to Hong Kong, Ohio, North Carolina, Ann Arbor, and California. Currently based in Los Angeles, I remain open to wherever opportunity calls.","I began with marketing, exploring the intersection of art and commerce. Over time, I came to realize that a major need not define a career, and that the role of marketing in commercial decisions varies across industries. I continue to seek work that brings analytical rigor and creative imagination together.","I value genuine human connection, curiosity about the world, and the courage to take thoughtful risks. Working backward from my ultimate goal, I hope to leave a creative and meaningful impact on the world."]},
   journey:[{place:'Hong Kong',when:'Years to add',text:'School or company, and what I did there. To be added.',side:'r'},{place:'Ohio',when:'Years to add',text:'To be added.',side:'l'},{place:'North Carolina',when:'Years to add',text:'To be added.',side:'r'},{place:'Ann Arbor, Michigan',when:'Years to add',text:'To be added.',side:'l'}],
   work:[{group:'intern',slug:'tiktok',title:'TikTok US LIVE Gaming',category:'Product & growth',status:'Details forthcoming'},{group:'intern',slug:'ey-parthenon',title:'EY-Parthenon',category:'Strategy & research',status:'Case pending review'},{group:'own',slug:'venture',title:'Independent venture',category:'Entrepreneurship',status:'Case pending review'},{group:'own',slug:'other',title:'Other selected experiences',category:'Product / commerce',status:'Selection pending'}],
-  // Add approved photo series: {slug,title,intro,images:[{src,alt,caption}]}. No borrowed art.
-  photos:[{slug:'la-march',cover:2,title:'We Are All Jacky',titleZh:'我们都是 Jacky',dek:'Street photography · Los Angeles · 12.12.2026',dekZh:'扫街 · 洛杉矶 · 12.12.2026',intro:'On 12.12.2026 I joined the march in Los Angeles for Jacky Liang, and photographed the street as it moved.',introZh:'12.12.2026，我参与了洛杉矶为 Jacky Liang 发起的游行，一路走，一路扫街。',gear:'Ricoh GR IV · Fujifilm X-T5',images:[
-    {n:'01',w:960,h:640,alt:"Marchers pressed together with signs raised, a small child carried at the front."},
-    {n:'02',w:960,h:640,alt:"Demonstrators line a ledge with signs reading “United against Asian violence” and “We need holistic solutions, not racist scapegoating.”"},
-    {n:'03',w:960,h:640,alt:"A man lifts a sign over the crowd: “We are Jacky. No violence.”"},
-    {n:'04',w:640,h:960,alt:"A man in red holds a sign: “Hold criminals accountable. We deserve safe communities.”"},
-    {n:'05',w:960,h:640,alt:"A crowd under a clear sky, signs reading “We are all Jacky” and “Asian lives matter.”"},
-    {n:'06',w:960,h:640,alt:"A man holds a sign high among the trees and towers downtown."},
-    {n:'07',w:960,h:640,alt:"An American flag flies over the crowd, Los Angeles City Hall behind it."},
-    {n:'08',w:960,h:640,alt:"Signs reading “Community safety for all” and “Justice for Jacky” rise over the crowd."},
-    {n:'09',w:960,h:640,alt:"A “Stop Asian hate” sign among American flags."},
-    {n:'10',w:960,h:640,alt:"A raised fist against the sky, City Hall in the distance."},
-    {n:'11',w:960,h:640,alt:"A handwritten sign about mercy and cruelty, held up near City Hall."}]}],
+  // Photo series, newest roll first. Images live in photos/lens/<slug>/NN-960.webp and NN-2000.webp.
+  // {slug,date,place,placeZh,tags:[street|fashion|film|digital|portrait|travel],cover,title,titleZh,dek,dekZh,intro,introZh,gear,images:[{n,x:'exposure',w,h,alt}]}. No borrowed art.
+  photos:[{slug:'la-march',date:'12.12.2026',place:'Los Angeles',placeZh:'洛杉矶',tags:['street','digital'],cover:2,title:'We Are All Jacky',titleZh:'我们都是 Jacky',dek:'Street photography · Los Angeles · 12.12.2026',dekZh:'扫街 · 洛杉矶 · 12.12.2026',intro:'On 12.12.2026 I joined the march in Los Angeles for Jacky Liang, and photographed the street as it moved.',introZh:'12.12.2026，我参与了洛杉矶为 Jacky Liang 发起的游行，一路走，一路扫街。',gear:'Ricoh GR IV · Fujifilm X-T5',images:[
+    {n:'01',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 250',w:960,h:640,alt:"Marchers pressed together with signs raised, a small child carried at the front."},
+    {n:'02',x:'GR IV · 28mm · f/2.8 · 1/1250 · ISO 320',w:960,h:640,alt:"Demonstrators line a ledge with signs reading “United against Asian violence” and “We need holistic solutions, not racist scapegoating.”"},
+    {n:'03',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 125',w:960,h:640,alt:"A man lifts a sign over the crowd: “We are Jacky. No violence.”"},
+    {n:'04',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 125',w:640,h:960,alt:"A man in red holds a sign: “Hold criminals accountable. We deserve safe communities.”"},
+    {n:'05',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 125',w:960,h:640,alt:"A crowd under a clear sky, signs reading “We are all Jacky” and “Asian lives matter.”"},
+    {n:'06',x:'GR IV · 28mm · f/2.8 · 1/1250 · ISO 320',w:960,h:640,alt:"A man holds a sign high among the trees and towers downtown."},
+    {n:'07',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 100',w:960,h:640,alt:"An American flag flies over the crowd, Los Angeles City Hall behind it."},
+    {n:'08',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 125',w:960,h:640,alt:"Signs reading “Community safety for all” and “Justice for Jacky” rise over the crowd."},
+    {n:'09',x:'X-T5 · 24mm · f/5.6 · 1/500 · ISO 160',w:960,h:640,alt:"A “Stop Asian hate” sign among American flags."},
+    {n:'10',x:'X-T5 · 24mm · f/5.6 · 1/950 · ISO 160',w:960,h:640,alt:"A raised fist against the sky, City Hall in the distance."},
+    {n:'11',x:'X-T5 · 25mm · f/5.6 · 1/420 · ISO 160',w:960,h:640,alt:"A handwritten sign about mercy and cruelty, held up near City Hall."}]}],
   soula:{footnote:'Ways of seeing. Ways of singing.',headline:'210,000',metric:'Social media audience in one year.',sections:[{title:'Growth & leadership',text:'The story behind the growth, creative decisions and team-building is to be added.'},{title:'Creative work',text:'Selected performances and recordings will appear here once approved.'},{title:'Community & partnerships',text:'Stories of collaboration and shared creation, to be added.'}]}
 };
 window.SITE = SITE;
