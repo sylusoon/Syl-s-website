@@ -375,5 +375,5 @@ dialog.lv::backdrop{background:#000}
 .book .eye{margin:44px 0 0}
 .book .eye>div{display:flex;justify-content:center;gap:12px}
 .book .eye img{display:block;height:240px;width:auto}
-.book .eye figcaption{margin-top:12px;text-align:center;font:italic 400 14px/1.4 'EB Garamond',Garamond,'Noto Serif SC',serif;opacity:.6}
+.book .eye figcaption{margin:12px auto 0;max-width:34em;padding:0 20px;text-align:center;font:italic 400 14px/1.4 'EB Garamond',Garamond,'Noto Serif SC',serif;opacity:.6}
 @media(max-width:700px){.book .eye-lead{max-width:80vw;padding:0}.book .eye>div{gap:6px}.book .eye img{height:auto;width:31%}}
