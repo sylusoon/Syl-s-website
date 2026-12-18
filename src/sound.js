@@ -112,7 +112,7 @@
   }
   function glass(f, vel, t) {       // glass harmonica: a slow, pure swell that shimmers
     const g = ctx.createGain(), trem = ctx.createOscillator(), td = ctx.createGain();
-    trem.frequency.value = 5.2; td.gain.value = 0.18; trem.connect(td).connect(g.gain);
+    trem.frequency.value = 4.4; td.gain.setValueAtTime(0.035, t); td.gain.linearRampToValueAtTime(0, t + 1.4); trem.connect(td).connect(g.gain);   // a faint shimmer that settles, not a wobble
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 0.28); g.gain.setTargetAtTime(0, t + 0.9, 0.45);
     g.connect(fx);
     [[1, 0.42], [2, 0.1], [3.01, 0.04]].forEach(([r, l]) => {

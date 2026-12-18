@@ -204,3 +204,11 @@ route(false);
 
 /* darkroom exposure timer: time spent on the site, shown like an enlarger timer */
 (()=>{const t0=Date.now(),pad=n=>String(n).padStart(2,'0');setInterval(()=>{const el=document.querySelector('.exposure time');if(!el)return;const s=Math.floor((Date.now()-t0)/1000);el.textContent=`${pad(Math.floor(s/3600))}:${pad(Math.floor(s/60)%60)}:${pad(s%60)}`},1000)})();
+
+/* Connect page: a water ripple wherever you click */
+addEventListener('pointerdown',e=>{
+  if(e.button!==0||!/^#\/?connect\b/.test(location.hash)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(e.target instanceof Element&&e.target.closest('a,button,.lang-switch'))return;
+  const r=document.createElement('span');r.className='ripple';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';
+  r.innerHTML='<i></i><i></i><i></i>';document.body.appendChild(r);setTimeout(()=>r.remove(),2600);
+},{passive:true});
