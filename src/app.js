@@ -40,14 +40,16 @@ const CAT_SVG=`<svg viewBox="138 144 310 746" aria-hidden="true"><path d="${docu
 const FIN='<i class="fin" aria-hidden="true"></i>';
 const chapterNo=id=>ROMAN[SITE.sections.findIndex(s=>s.id===id)]||'';
 const chLabel=id=>chapterNo(id);
+/* Chinese: keep each word on one line (e.g. never 加|州) */
+const seg=t=>{if(SL_LANG()!=='zh'||!window.Intl?.Segmenter)return esc(t);return [...new Intl.Segmenter('zh',{granularity:'word'}).segment(t)].map(x=>x.isWordLike&&x.segment.length>1?`<span class="nw">${esc(x.segment)}</span>`:esc(x.segment)).join('')};
 function bookNight(){let j=false;try{j=localStorage.getItem('sl-jour')==='1'}catch(e){}document.documentElement.classList.toggle('jour',j);return j}
-function chapter(id,{title,dek,body,sub}){
+function chapter(id,{title,dek,dekHtml,rc,body,sub}){
   const s=sec(id),i=SITE.sections.findIndex(x=>x.id===id),next=SITE.sections[(i+1)%SITE.sections.length],n=chapterNo(id);
   const jour=bookNight();
   main.innerHTML=`<article class="book" data-ch="${esc(id)}">
-  <div class="rh"><a class="back" href="#/">← <span>${T('Back to the stars','回到星空')}</span></a><span class="rc">${esc(s.label)}</span>
+  <div class="rh"><a class="back" href="#/">← <span>Back to Syl's Universe</span></a><span class="rc">${esc(rc||s.label)}</span>
     <span class="rr"><button class="jn" type="button" aria-label="Switch between night and day pages"><span class="${jour?'':'on'}">${T('Night','夜')}</span> · <span class="${jour?'on':''}">${T('Day','昼')}</span></button><span class="folio">${n}${sub?'.'+esc(sub):''}</span></span></div>
-  <header class="chead"><p class="cno dev">${chLabel(id)}</p><h1 class="dev">${esc(title||s.label)}</h1><p class="cdek dev">${esc(dek||s.subtitle)}</p><div class="orn dev" aria-hidden="true">⁂</div></header>
+  <header class="chead"><p class="cno dev">${chLabel(id)}</p><h1 class="dev">${esc(title||s.label)}</h1>${dekHtml||`<p class="cdek dev">${esc(dek||s.subtitle)}</p>`}<div class="orn dev" aria-hidden="true">⁂</div></header>
   <div class="cbody">${body}</div>
   <nav class="turn dev" aria-label="Next chapter"><a href="#/${esc(next.id)}"><small>${chLabel(next.id)}</small><span>${esc(next.label)} →</span></a></nav>
   </article>`;
@@ -70,18 +72,24 @@ const leaders=rows=>`<ol class="leaders dev">${rows.map(r=>`<li><a href="${esc(r
 const endcat=`<div class="fin-c dev">${FIN}</div>`;
 
 function bookAbout(){
-  const p=SITE.about.paragraphs,para=(t,first)=>`<div class="col"><div class="prose ab-p dev${first?'':' plain'}"><p>${esc(t)}</p></div></div>`;
-  const fig=(cls,b,i,extra='')=>`<figure class="ab-fig ${cls} dev"><canvas aria-hidden="true"${extra}></canvas><figcaption><b>${b}</b><i>${i}</i></figcaption></figure>`;
+  const p=SITE.about.paragraphs,para=(t,first)=>`<div class="col"><div class="prose ab-p dev${first?'':' plain'}"><p>${seg(t)}</p></div></div>`;
+  const fig=(cls,b,i,extra='')=>`<figure class="ab-fig ${cls} dev"><canvas aria-hidden="true"${extra}></canvas><figcaption><b>${seg(b)}</b><i>${seg(i)}</i></figcaption></figure>`;
   const ind=T('Consulting|Fashion|Luxury|Digital products|Consumer & retail|Tech|Manufacturing|Media|Music','咨询|时尚|奢侈品|数字产品|消费零售|科技|制造|媒体|音乐');
-  chapter('about',{body:`<section class="journey about-flow" aria-label="${T('Who I Am','我是谁')}">
-    <h2 class="sh dev">${T('Who I Am','我是谁')}</h2>
+  const tier=(y,t,d)=>`<text x="300" y="${y}" style="transition-delay:${d}s">${t}</text>`;
+  const pyramid=`<figure class="ab-pyr dev" aria-label="${T('Core abilities','底层能力')}: High Agency, Taste, Decisiveness, Empathy, Deep Thinking, Resilience">
+    <svg viewBox="0 0 600 330" role="img" aria-hidden="true"><path class="pyr-edge" d="M300 8 L568 322 L32 322 Z"/><path class="pyr-cut" d="M206 118 H394 M142 193 H458 M83 262 H517"/><circle class="pyr-apex" cx="300" cy="8" r="3.4"/>
+    ${tier(94,'High Agency',1.2)}${tier(163,'Taste · Decisiveness',.9)}${tier(235,'Empathy · Deep Thinking',.6)}${tier(300,'Resilience',.3)}</svg></figure>`;
+  const spotify=`<div class="col"><div class="ab-spotify dev"><iframe title="Spotify" src="https://open.spotify.com/embed/track/2veF4EOyA8zhcLjmlqXwzo?utm_source=generator&amp;theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div></div>`;
+  chapter('about',{title:T('About','关于'),rc:"Syl's Bio",dekHtml:`<div class="cprog dev" role="status"><span class="cbar" aria-hidden="true"><i></i></span><span class="ctx">${T('Always iterating, version by version…','版本持续迭代中…')}</span></div>`,body:`<section class="journey about-flow" aria-label="Sylvia Liu">
+    <h2 class="sh ab-name dev">Sylvia Liu:</h2>
     ${para(p[0],true)}
     <figure class="jr-origin dev"><canvas aria-hidden="true"></canvas><figcaption><b>${T('Inner Mongolia &amp; Beijing','内蒙古与北京')}</b><i>${T('Where it began.','起点')}</i></figcaption></figure>
+    ${spotify}
     ${para(p[1])}
     <div class="jr-route">${SITE.journey.map(j=>`<div class="jr-stop ${j.side==='l'?'l':'r'}"><b>${esc(j.place)}</b><i>${esc(j.when)}</i><span>${esc(j.text)}</span></div>`).join('')}</div>
     <figure class="jr-ocean dev"><canvas aria-hidden="true"></canvas><figcaption><b>${T('Los Angeles, California','加州 · 洛杉矶')}</b><i>Junior &amp; Senior</i><span class="jr-sch">UCLA</span></figcaption></figure>
     ${p.slice(2).map((t,k)=>para(t)+[
-      fig('ab-ind',T('Many industries, one toolkit','跨越行业，同一套底层能力'),T('Product strategy','产品策略'),` data-labels="${esc(ind)}"`),
+      `<figure class="ab-fig ab-ind dev"><canvas aria-hidden="true" data-labels="${esc(ind)}"></canvas></figure>${pyramid}`,
       fig('ab-art',T('Music · Photography · Writing','音乐 · 摄影 · 写作'),T('Old companions','多年的玩伴')),
       fig('ab-star',T('Life as a long-term product','人生，一款长线经营的产品'),T('Starting now','从此刻开始'))][k]||'').join('')}
   </section>
@@ -127,7 +135,7 @@ function bookConnect(){
 }
 function bookNotFound(){
   bookNight();
-  main.innerHTML=`<article class="book perdu"><div class="pcat">${CAT_SVG}</div><p class="cno">CDIV</p><h1>${T('This frame didn’t develop.','这一帧没有显影。')}</h1><p class="cdek">${T('The page you were looking for has wandered off — like a cat.','你要找的页面，像猫一样溜走了。')}</p><a class="pback" href="#/">← ${T('Back to the stars','回到星空')}</a></article>`;
+  main.innerHTML=`<article class="book perdu"><div class="pcat">${CAT_SVG}</div><p class="cno">CDIV</p><h1>${T('This frame didn’t develop.','这一帧没有显影。')}</h1><p class="cdek">${T('The page you were looking for has wandered off — like a cat.','你要找的页面，像猫一样溜走了。')}</p><a class="pback" href="#/">← Back to Syl's Universe</a></article>`;
 }
 
 const NAVZ={'#/work':'工作','#/music':'音乐','#/lens':'镜头','#/connect':'联系'};

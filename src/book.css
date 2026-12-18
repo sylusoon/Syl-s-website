@@ -207,3 +207,28 @@ html.book,html.book body{background:#000}html.book.jour,html.book.jour body{back
 .book .about-flow .jr-ocean{margin-top:-30px}
 @media (max-width:700px){.book .ab-fig canvas{height:200px}}
 .book .jr-ocean .jr-sch{display:block;font-size:16px;opacity:.78}
+/* About, round 3 */
+.book .cprog{display:flex;flex-direction:column;align-items:center;gap:9px;margin:2px auto 0}
+.book .cprog .cbar{display:block;width:150px;height:2px;background:currentColor;opacity:.16;position:relative;overflow:hidden;border-radius:2px}
+.book .cprog .cbar i{position:absolute;inset:0 auto 0 0;width:68%;background:currentColor;opacity:1;animation:cprog 4.5s cubic-bezier(.4,0,.2,1) infinite}
+.book .cprog .cbar{opacity:1;background:rgba(127,127,127,.22)}
+.book .cprog .cbar i{background:rgba(140,140,145,.85)}
+.book .cprog .ctx{font:italic 400 15px/1.3 var(--disp);letter-spacing:.04em;color:#7a7a80}
+@keyframes cprog{0%{width:12%}70%{width:72%}100%{width:72%}}
+@media (prefers-reduced-motion:reduce){.book .cprog .cbar i{animation:none;width:72%}}
+.book .ab-name{text-transform:none;letter-spacing:.08em;font-size:15px}
+.book .prose p{hyphens:manual;-webkit-hyphens:manual}
+.book .nw{white-space:nowrap}
+.book .ab-spotify{margin:0 0 46px}
+.book .ab-spotify iframe{display:block;border:0;border-radius:12px}
+.book .ab-ind{margin-bottom:10px}
+.book .ab-ind canvas{height:300px}
+.book .ab-pyr{margin:0 auto 56px;max-width:560px}
+.book .ab-pyr svg{display:block;width:100%;height:auto;overflow:visible}
+.book .ab-pyr .pyr-edge{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1}
+.book .ab-pyr .pyr-cut{fill:none;stroke:currentColor;stroke-opacity:.2;stroke-width:1;stroke-dasharray:2 5}
+.book .ab-pyr .pyr-apex{fill:currentColor}
+.book .ab-pyr text{fill:currentColor;text-anchor:middle;font:400 21px var(--disp);letter-spacing:.03em;opacity:0;transition:opacity 1.2s}
+.book .ab-pyr.on text{opacity:.92}
+.book .ab-pyr text:first-of-type{font-style:italic;font-size:23px}
+@media (max-width:700px){.book .ab-ind canvas{height:260px}.book .ab-pyr text,.book .ab-pyr text:first-of-type{font-size:24px}}

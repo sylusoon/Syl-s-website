@@ -245,7 +245,8 @@
     wake();
     const node = el && el.closest('.node[data-id]');
     const felis = el && el.closest('.felis-hit');
-    const id = node ? node.dataset.id : felis ? 'felis' : null;
+    const page = (location.hash.match(/^#\/?([^/]+)/) || [])[1];   // inside a chapter, clicks play that chapter's own instrument
+    const id = node ? node.dataset.id : felis ? 'felis' : (page && NEBULA[page] ? page : null);
     ready.then(() => {
       if (id && NEBULA[id]) { loadExtras(); Promise.resolve(loading[INSTR[id]]).then(() => nebula(id, 0.95, true)); }
       else piano(e.clientX / innerWidth, 0.9);
