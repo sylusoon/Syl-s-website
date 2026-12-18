@@ -277,16 +277,14 @@ const SITE = {
     {n:'04',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'},
     {n:'05',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'},
     {n:'06',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'},
-    {n:'07',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'},
     {n:'08',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'},
-    {n:'09',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'},
     {n:'10',w:1800,h:2400,alt:'Fashion portrait on a palm-lined shopping street'},
     {n:'11',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'},
     {n:'12',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'},
     {n:'13',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'},
     {n:'14',w:1800,h:2400,alt:'Fashion portrait on a palm-lined shopping street'},
-    {n:'15',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'},
-    {n:'16',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'}]},
+    {n:'15',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'}
+]},
   {slug:'covert',date:'',place:'',placeZh:'',tags:['fashion'],cover:7,title:'COVERT',titleZh:'COVERT',dek:'',dekZh:'',intro:'',introZh:'',gear:'',images:[
     {n:'01',w:2400,h:1800,alt:'Fashion portrait in navy against a concrete wall'},
     {n:'02',w:2400,h:1800,alt:'Fashion portrait in navy against a concrete wall'},
