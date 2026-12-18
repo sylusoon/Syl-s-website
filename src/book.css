@@ -249,3 +249,10 @@ html:lang(zh-Hans) .book .ab-tri span{letter-spacing:.5em;font-size:13px}
 .book .ab-star{margin-bottom:30px}
 .book .ab-star canvas{height:280px}
 .book .run p{text-wrap:pretty}
+/* About, round 6 */
+.book .ab-portrait{max-width:340px;margin-bottom:26px}
+.book .ab-prog{margin-top:4px}
+.book .ab-prog .ctx{font-size:13px}
+.book .ab-notes{margin-top:10px;padding-top:16px;border-top:1px solid rgba(127,127,127,.22);max-width:30em}
+.book .ab-notes p{font-size:13px;line-height:1.7;color:#7a7a80;margin:0 0 6px;text-indent:0}
+.book .ab-notes p b{font-weight:500;color:#8e8e94;letter-spacing:.04em}
