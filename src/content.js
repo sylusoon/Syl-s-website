@@ -254,7 +254,7 @@ const SITE = {
     {n:'11',zh:"彩色：她半身在柏树的阴影里，抬眼看向光。",x:'',w:640,h:960,alt:"Color: half in shade among the cypress, eyes lifted to the light."},
     {n:'12',zh:"彩色：柏树荫下的侧脸，一道光划过脸上。",x:'',w:640,h:960,alt:"Color: profile in the cypress shade, a line of light across her face."}]},
   {slug:'ctrl-alt-me',date:'2.8.2026',place:'',placeZh:'',tags:['portrait','studio'],cover:6,title:'#CTRL+ALT+ME',titleZh:'#CTRL+ALT+ME',dek:'Studio · 2.8.2026',dekZh:'棚拍 · 2.8.2026',intro:'',introZh:'',gear:'',images:[
-    {n:'38',w:1721,h:2400,alt:'Studio portrait with an old television and a camcorder'},
+      {n:'32',w:2000,h:1500,alt:'Studio portrait with an old television and a camcorder'},
     {n:'27',w:2400,h:2308,alt:'Studio portrait with an old television and a camcorder'},
     {n:'33',w:2400,h:1600,alt:'Studio portrait with an old television and a camcorder'},
     {n:'35',w:2400,h:1760,alt:'Studio portrait with an old television and a camcorder'},
@@ -267,8 +267,9 @@ const SITE = {
     {n:'28',w:2400,h:1741,alt:'Studio portrait with an old television and a camcorder'},
     {n:'25',w:2400,h:1600,alt:'Studio portrait with an old television and a camcorder'},
     {n:'17',w:2000,h:1430,alt:'Studio portrait with an old television and a camcorder'},
-    {n:'01',w:2000,h:1599,alt:'Studio portrait with an old television and a camcorder'},
-    {n:'23',w:1500,h:2000,alt:'Studio portrait with an old television and a camcorder'}]},
+      {n:'31',w:1500,h:2000,alt:'Studio portrait with an old television and a camcorder'},
+    {n:'23',w:1500,h:2000,alt:'Studio portrait with an old television and a camcorder'}
+]},
   {slug:'sex-and-the-city',date:'',place:'',placeZh:'',tags:['fashion'],cover:1,title:'Sex and the City',titleZh:'欲望都市',dek:'',dekZh:'',intro:'',introZh:'',gear:'',images:[
     {n:'01',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'},
     {n:'02',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'},
