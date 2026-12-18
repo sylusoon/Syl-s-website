@@ -74,7 +74,7 @@ function bookAbout(){
   const p=SITE.about.paragraphs;
   chapter('about',{body:`<div class="col wrap">
     <h2 class="sh dev">${T('Who I Am','我是谁')}</h2>
-    <div class="prose dev">${[p[0],p[2],p[3]].map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+    <div class="prose dev">${[p[0],...p.slice(2)].map(t=>`<p>${esc(t)}</p>`).join('')}</div>
   </div>
   <section class="journey" aria-label="Journey">
     <h2 class="sh dev">${T('Journey','旅程')}</h2>
