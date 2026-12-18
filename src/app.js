@@ -147,12 +147,61 @@ function bookLens(slug){
       <dialog class="lv" aria-label="${T('Photograph viewer','照片查看器')}"><div class="lv-f"><img alt=""></div><button class="lv-p" data-prev aria-label="${T('Previous','上一张')}"><span>‹</span></button><button class="lv-n" data-next aria-label="${T('Next','下一张')}"><span>›</span></button><div class="lv-hud"><span class="lv-t">${esc(T(x.title,x.titleZh))}</span><span class="lv-c"></span><span class="lv-x"></span></div><button class="lv-close" data-close aria-label="${T('Close','关闭')}">×</button></dialog>`});
     lensViewer(x);return;
   }
-  const P=SITE.photos,SLOT=[['w58','l0'],['w40','l54'],['w46','l20'],['w34','l60'],['w52','l6'],['w38','l44']];
-  const frames=P.map((x,r)=>{const c=x.images[x.cover||0],[w,l]=SLOT[r%SLOT.length];return `<a class="reel ${w} ${l}${c.h>c.w?' tall':''} dev" href="#/lens/${esc(x.slug)}"><span class="reel-img">${lensImg(x,c,'(max-width:700px) 100vw, 640px',0)}</span><span class="reel-t">${esc(T(x.title,x.titleZh))}</span></a>`}).join('');
+  const P=SITE.photos;
+  const clusters=P.map((x,r)=>{const L=lensCluster(x,r),n=x.images.length,href=`#/lens/${esc(x.slug)}`;
+    const prints=L.items.map(o=>{const im=x.images[o.i];return `<a class="print" href="${href}" tabindex="-1" style="--x:${o.d.x}%;--y:${o.d.y}%;--w:${o.d.w}%;--mx:${o.m.x}%;--my:${o.m.y}%;--mw:${o.m.w}%;--dl:${o.dl}s">${lensImg(x,im,'(max-width:700px) 40vw, 220px',0)}</a>`}).join('');
+    const meta=[x.date,x.place].filter(Boolean).join(' · ');
+    return `<section class="cluster dev" style="--ar:${L.d.ar};--mar:${L.m.ar};--cy:${L.d.cy}%;--mcy:${L.m.cy}%">${prints}<a class="c-label" href="${href}"><span class="c-t">${esc(T(x.title,x.titleZh))}</span>${meta?`<span class="c-m">${esc(meta)}</span>`:''}<span class="c-n">${T(n+' photographs',n+' 张')}</span></a></section>`}).join('');
+  const intro=!lensSeen;lensSeen=true;
   chapter('lens',{title:T('My Intimate Other Eye','我亲密的另一只眼睛'),dek:"See u in Syl's lens",body:`<figure class="eye-lead dev">${ME('wink',T('Sylvia winking behind a compact film camera','Sylvia 举着胶片相机眨眼'),'(max-width:700px) 80vw, 420px')}</figure>
     <p class="intertitle dev"><span>${T('Press the shutter, or blink.','按下快门，或眨眨眼睛。')}</span></p>
-    <figure class="eye dev"><div>${[['sofa','Two photographs of Sylvia on a leather sofa, camera in hand'],['skyline2','Two photographs of Sylvia above a city skyline, camera in hand'],['villa2','Two photographs of Sylvia in a colonnade, camera in hand']].map(([k,a])=>ME(k,a,'200px')).join('')}</div><figcaption>${T('I would rather take the picture than be in it. I like observing, composing and capturing more than showing myself. In 70% of the photos my friends take of me, I am holding at least one camera.','比起被拍摄，我更喜欢做拍摄者。喜欢观测、构建与捕获，胜过展示自我。在朋友的镜头下，70%的影像中我都握着至少一部相机。')}</figcaption></figure>
-    <section class="reels" aria-label="${T('Series','系列')}">${frames}</section>${endcat}`});
+    <figure class="eye dev"><div>${[['sofa','Two photographs of Sylvia on a leather sofa, camera in hand'],['skyline2','Two photographs of Sylvia above a city skyline, camera in hand'],['villa2','Two photographs of Sylvia in a colonnade, camera in hand']].map(([k,a])=>ME(k,a,'(max-width:700px) 31vw, 320px')).join('')}</div><figcaption>${T('I would rather take the picture than be in it.<br>I like observing, composing and capturing more than showing myself. In 70% of the photos my friends take of me, I am holding at least one camera.','比起被拍摄，我更喜欢做拍摄者。<br>喜欢观测、构建与捕获，胜过展示自我。在朋友的镜头下，70%的影像中我都握着至少一部相机。')}</figcaption></figure>
+    <div class="clusters" aria-label="${T('Series','系列')}">${clusters}</div>${endcat}`});
+  if(intro)lensShutter();
+}
+/* The camera wakes: a sensor frame lights, a readout line sweeps it, the shutter curtains part,
+   and only then does the page develop, slowly. Plays once per visit. */
+var lensSeen=false;
+function lensShutter(){
+  const art=main.querySelector('.book');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  art.classList.add('hold');
+  const o=document.createElement('div');o.className='cmos';o.setAttribute('aria-hidden','true');
+  o.innerHTML='<i class="cu t"></i><i class="cu b"></i><b class="sensor"><s></s></b>';
+  document.body.appendChild(o);
+  o.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add('go')));
+  setTimeout(()=>{art.classList.remove('hold');art.classList.add('unfold')},2300);
+  setTimeout(()=>o.remove(),3400);
+}
+/* Each series hangs like prints pinned to a gallery wall: mixed orientations, all square to the wall,
+   packed loosely around the title card. Layout is seeded by the series so it never shuffles. */
+function lensCluster(x,r){
+  const imgs=x.images.slice(0,14);
+  let seed=[...x.slug].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7+r);
+  const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
+  function pack(o){
+    const placed=[],c={x:50-o.cw/2,y:-o.ch/2,w:o.cw,h:o.ch};
+    const hit=(a,b)=>a.x<b.x+b.w+o.g&&b.x<a.x+a.w+o.g&&a.y<b.y+b.h+o.g&&b.y<a.y+a.h+o.g;
+    imgs.forEach((im,i)=>{
+      const tall=im.h>im.w,w=tall?o.pw[0]+rnd()*o.pw[1]:o.lw[0]+rnd()*o.lw[1],h=w*im.h/im.w;
+      let best=null,bs=1e9;
+      for(let k=0;k<900;k++){
+        const b={x:rnd()*(100-w),y:(rnd()-.5)*o.span-h/2,w,h};
+        if(hit(b,c)||placed.some(p=>hit(b,p)))continue;
+        const dx=(b.x+w/2-50)/o.sx,dy=(b.y+h/2)/o.sy,s=Math.hypot(dx,dy)+rnd()*o.j;
+        if(s<bs){bs=s;best=b}
+      }
+      if(best)placed.push({...best,i});
+    });
+    const all=[...placed,c],y0=Math.min(...all.map(p=>p.y)),y1=Math.max(...all.map(p=>p.y+p.h)),H=y1-y0;
+    return {ar:(100/H).toFixed(4),cy:((-y0)/H*100).toFixed(2),
+      items:placed.map(p=>({i:p.i,x:p.x.toFixed(2),y:((p.y-y0)/H*100).toFixed(2),w:p.w.toFixed(2),cx:p.x+p.w/2-50,cy:p.y+p.h/2}))};
+  }
+  const d=pack({cw:22,ch:12,g:1.9,pw:[11,4],lw:[17,6],span:110,sx:1.3,sy:1,j:3});
+  const m=pack({cw:60,ch:26,g:3,pw:[29,7],lw:[42,10],span:400,sx:1.8,sy:1,j:6});
+  const mi=new Map(m.items.map(p=>[p.i,p]));
+  const items=d.items.filter(p=>mi.has(p.i)).map(p=>({i:p.i,d:p,m:mi.get(p.i),dl:(.15+Math.hypot(p.cx,p.cy*1.4)/40).toFixed(2)}));
+  return {d,m,items};
 }
 function lensViewer(x){
   const d=main.querySelector('.lv'),img=d.querySelector('img'),N=x.images.length;let i=0,trigger,sx=null;

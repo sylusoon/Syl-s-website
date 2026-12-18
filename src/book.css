@@ -357,32 +357,56 @@ dialog.lv::backdrop{background:#000}
 .book .intertitle{margin:16vh auto 0;max-width:30em;padding:0 20px;text-align:center}
 .book .intertitle span{display:inline-block;padding:26px 44px;border:.5px solid var(--bi);outline:.5px solid var(--bi);outline-offset:5px;font:italic 400 clamp(22px,2.6vw,32px)/1.4 var(--disp);letter-spacing:.04em}
 html:lang(zh-Hans) .book .intertitle span{font-style:normal;letter-spacing:.2em;font-size:clamp(19px,2.1vw,26px)}
-.book .eye{margin:16vh auto 0;max-width:720px;padding:0 20px}
+.book .eye{margin:16vh auto 0;max-width:1040px;padding:0 20px}
 .book .eye>div{display:flex;justify-content:center;gap:10px}
-.book .eye img{display:block;height:210px;width:auto}
+.book .eye img{display:block;height:clamp(220px,24vw,330px);width:auto}
 .book .eye figcaption{margin:16px auto 0;max-width:32em;text-align:center;font:400 14px/1.7 var(--text);opacity:.62}
-/* irregular series wall */
-.book .reels{max-width:1200px;margin:22vh auto 0;padding:0 4vw;display:flex;flex-direction:column;gap:20vh}
-.book .reel{display:block;color:inherit;text-decoration:none}
-.book .reel.w58{width:58%}.book .reel.w40{width:40%}.book .reel.w46{width:46%}.book .reel.w34{width:34%}.book .reel.w52{width:52%}.book .reel.w38{width:38%}
-.book .reel.tall.w58,.book .reel.tall.w52,.book .reel.tall.w46{width:36%}
-.book .reel.l0{margin-left:0}.book .reel.l54{margin-left:56%}.book .reel.l20{margin-left:20%}.book .reel.l60{margin-left:62%}.book .reel.l6{margin-left:6%}.book .reel.l44{margin-left:46%}
-.book .reel-img{display:block;overflow:hidden}
-.book .reel-img img{display:block;width:100%;height:auto;transition:filter 1.2s,transform 2.4s cubic-bezier(.2,.7,.25,1)}
-.book a.reel:hover .reel-img img{transform:scale(1.02)}
-.book .reel-t{display:block;margin-top:14px;font:italic 400 17px/1.3 var(--disp);letter-spacing:.03em;opacity:.8}
-html:lang(zh-Hans) .book .reel-t{font-style:normal;letter-spacing:.14em;font-size:16px}
+/* series as gallery-wall clusters: prints square to the wall, packed around a title card */
+.book .clusters{max-width:1180px;margin:26vh auto 0;padding:0 4vw;display:flex;flex-direction:column;gap:30vh}
+.book .cluster{position:relative;aspect-ratio:var(--ar);filter:none}
+.book .cluster.dev{opacity:1;filter:none}
+.book .print{position:absolute;left:var(--x);top:var(--y);width:var(--w);display:block;opacity:0;transform:scale(.94);transition:opacity 1.6s cubic-bezier(.2,.7,.2,1) var(--dl),transform 2s cubic-bezier(.2,.7,.2,1) var(--dl),filter 1.2s}
+.book .print img{display:block;width:100%;height:auto;box-shadow:0 1px 0 rgba(127,127,127,.15)}
+.book .cluster.on .print{opacity:1;transform:none}
+.book .print:hover{z-index:2}
+.book .clusters:has(.print:hover) .print:not(:hover){filter:grayscale(1) brightness(.6)}
+html.jour .book .clusters:has(.print:hover) .print:not(:hover){filter:grayscale(1) brightness(1.1) opacity(.55)}
+.book .c-label{position:absolute;left:50%;top:var(--cy);transform:translate(-50%,-50%);width:22%;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:inherit;text-decoration:none;opacity:0;transition:opacity 1.6s ease .1s}
+.book .cluster.on .c-label{opacity:1}
+@media(prefers-reduced-motion:reduce){.book .print,.book .c-label{opacity:1;transform:none;transition:none}.book .c-label{transform:translate(-50%,-50%)}}
+.book .c-t{font:italic 400 clamp(18px,1.7vw,23px)/1.3 var(--disp);letter-spacing:.03em}
+html:lang(zh-Hans) .book .c-t{font-style:normal;letter-spacing:.18em}
+.book .c-m,.book .c-n{font:400 11px/1.4 var(--text);letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.book a.c-label:hover .c-t{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:.5px}
+/* the camera wakes: sensor, readout, curtains, then the page develops */
+.cmos{position:fixed;inset:0;z-index:2147483000;pointer-events:none}
+.cmos .cu{position:absolute;left:0;right:0;height:50.5%;background:#000;transition:transform 1s cubic-bezier(.7,0,.2,1) 1.25s}
+.cmos .cu.t{top:0}.cmos .cu.b{bottom:0}
+.cmos.go .cu.t{transform:translateY(-101%)}.cmos.go .cu.b{transform:translateY(101%)}
+.cmos .sensor{position:absolute;left:50%;top:50%;width:min(36vw,330px);aspect-ratio:3/2;transform:translate(-50%,-50%);border:.5px solid rgba(255,255,255,.55);opacity:0;overflow:hidden;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px);transition:opacity .45s ease .05s}
+.cmos.go .sensor{opacity:1;animation:sensorOff .35s ease 1.2s forwards}
+.cmos .sensor s{position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.9);box-shadow:0 0 12px 2px rgba(255,255,255,.35);transform:translateY(-2px)}
+.cmos.go .sensor s{animation:readout .7s cubic-bezier(.5,0,.5,1) .45s forwards}
+@keyframes readout{to{transform:translateY(calc(min(24vw,220px) + 2px))}}
+@keyframes sensorOff{to{opacity:0}}
+.book.hold .dev,.book.hold .dev.on{opacity:0!important;filter:blur(7px)}
+.book[data-ch="lens"].unfold .dev{transition-duration:2.4s,2.6s}
+.book[data-ch="lens"].unfold .chead .cno{transition-delay:.1s}.book[data-ch="lens"].unfold .chead h1{transition-delay:.5s}
+.book[data-ch="lens"].unfold .chead .cdek{transition-delay:1s}.book[data-ch="lens"].unfold .chead .orn{transition-delay:1.4s}
+.book[data-ch="lens"].unfold .eye-lead{transition-delay:1.7s}
 /* iris in: each photograph opens like a silent-film iris as it scrolls into view */
-.book[data-ch="lens"] .bay .work>button,.book[data-ch="lens"] .reel-img,.book[data-ch="lens"] .eye-lead img{clip-path:circle(0% at 50% 50%);transition:clip-path 1.6s cubic-bezier(.3,.6,.2,1)}
-.book[data-ch="lens"] .bay.on .work>button,.book[data-ch="lens"] .reel.on .reel-img,.book[data-ch="lens"] .eye-lead.on img{clip-path:circle(75% at 50% 50%)}
+.book[data-ch="lens"] .bay .work>button,.book[data-ch="lens"] .eye-lead img{clip-path:circle(0% at 50% 50%);transition:clip-path 1.6s cubic-bezier(.3,.6,.2,1)}
+.book[data-ch="lens"] .bay.on .work>button,.book[data-ch="lens"] .eye-lead.on img{clip-path:circle(75% at 50% 50%)}
 .book[data-ch="lens"] .bay.on .pb>button{transition-delay:.35s}
-@media(prefers-reduced-motion:reduce){.book[data-ch="lens"] .bay .work>button,.book[data-ch="lens"] .reel-img,.book[data-ch="lens"] .eye-lead img{clip-path:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.book[data-ch="lens"] .bay .work>button,.book[data-ch="lens"] .eye-lead img{clip-path:none;transition:none}}
 .book[data-ch="lens"] .hang{margin-top:8vh;gap:24vh}
 .book .vitrine{margin-top:24vh}
 @media(max-width:700px){
   .book .eye-lead{max-width:80vw;padding:0}.book .intertitle{margin-top:80px}.book .intertitle span{padding:20px 24px}
   .book .eye{margin-top:80px}.book .eye>div{gap:6px}.book .eye img{height:auto;width:31%}
-  .book .reels{padding:0 16px;gap:90px;margin-top:110px}
-  .book .reel[class]{width:84%;margin-left:0}.book .reel:nth-child(even)[class]{margin-left:16%}.book .reel.tall[class]{width:64%}
+  .book .clusters{padding:0 14px;gap:120px;margin-top:120px}
+  .book .cluster{aspect-ratio:var(--mar)}.book .print{left:var(--mx);top:var(--my);width:var(--mw)}
+  .book .c-label{top:var(--mcy);width:60%}
   .book[data-ch="lens"] .hang{gap:64px}
 }
