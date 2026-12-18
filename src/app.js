@@ -79,13 +79,13 @@ function bookAbout(){
   const pyramid=`<figure class="ab-pyr dev" aria-label="${T('Core abilities','底层能力')}: High Agency, Taste, Decisiveness, Empathy, Deep Thinking, Resilience">
     <svg viewBox="0 0 600 330" role="img" aria-hidden="true"><path class="pyr-edge" d="M300 8 L568 322 L32 322 Z"/><path class="pyr-cut" d="M206 118 H394 M142 193 H458 M83 262 H517"/><circle class="pyr-apex" cx="300" cy="8" r="3.4"/>
     ${tier(94,'High Agency',1.2)}${tier(163,'Taste · Decisiveness',.9)}${tier(235,'Empathy · Deep Thinking',.6)}${tier(300,'Resilience',.3)}</svg></figure>`;
-  const spotify=`<div class="col"><div class="ab-spotify dev"><iframe title="Spotify" src="https://open.spotify.com/embed/track/2veF4EOyA8zhcLjmlqXwzo?utm_source=generator&amp;theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div></div>`;
+  const TRACKS=['2veF4EOyA8zhcLjmlqXwzo','2jI6Z31VHzapVyPBdaTMuX'];
+  const playlist=`<div class="ab-playlist dev"><p class="ab-pl-h">${T('Playlist for this page','本页推荐歌单')}</p>${TRACKS.map(id=>`<iframe title="Spotify" src="https://open.spotify.com/embed/track/${id}?utm_source=generator&amp;theme=0" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`).join('')}</div>`;
   chapter('about',{title:T('About','关于'),rc:"Syl's Bio",dekHtml:'<span hidden></span>',body:`<section class="journey about-flow" aria-label="Sylvia Liu">
     <figure class="ab-portrait dev"><img src="photos/portrait-960.webp" srcset="photos/portrait-960.webp 960w, photos/portrait-1440.webp 1440w" sizes="(max-width:800px) 100vw, 760px" width="1440" height="960" alt="Sylvia Liu" decoding="async"></figure>
     <h2 class="sh ab-name dev">Sylvia Liu:</h2>
     ${para(p[0],true)}
     <figure class="jr-origin dev"><canvas aria-hidden="true"></canvas></figure>
-    ${spotify}
     ${para(p[1])}
     <div class="jr-route">${SITE.journey.map(j=>`<div class="jr-stop ${j.side==='l'?'l':'r'}"><b>${esc(j.place)}</b><i>${esc(j.when)}</i><span>${esc(j.text)}</span></div>`).join('')}</div>
     <figure class="jr-ocean dev"><canvas aria-hidden="true"></canvas><figcaption><b>${T('Los Angeles, California','加州 · 洛杉矶')}</b><i>Junior &amp; Senior</i><span class="jr-sch">UCLA</span></figcaption></figure>
@@ -95,7 +95,8 @@ function bookAbout(){
       `<figure class="ab-fig ab-star dev"><div class="cprog ab-prog dev" role="status"><span class="cbar" aria-hidden="true"><i></i></span><span class="ctx">${T('Always iterating, version by version…','版本持续迭代中…')}</span></div><canvas aria-hidden="true"></canvas></figure>`][k]||'').join('')}
   </section>
   <div class="col wrap">
-    <div class="run ab-notes dev">${T(`<p><b>Connection.</b> A discerning mind, an undivided heart. Build real connections with everything and everyone, as equals and with sincerity.</p><p><b>Curiosity.</b> Stay sharp, keep asking, be truly curious.</p><p><b>Courage.</b> Judge with care, decide with conviction, own the outcome with ease.${FIN}</p><p class="ab-sfx">Sound on this page: the morin khuur, a Mongolian bowed string instrument.</p>`,`<p><b>Connection.</b> ${seg('智有明辨，心无分别。平等而真诚地与万物建立起真实的联系。')}</p><p><b>Curiosity.</b> ${seg('保持敏锐，持续追问，真正好奇。')}</p><p><b>Courage.</b> ${seg('审慎地判断，果断地决策，坦然地承担。')}${FIN}</p><p class="ab-sfx">${seg('该页面音效为蒙族弦乐器马头琴。')}</p>`)}</div>
+    <div class="run ab-notes dev">${T(`<p><b>Connection.</b> A discerning mind, an undivided heart. Build real connections with everything and everyone, as equals and with sincerity.</p><p><b>Curiosity.</b> Stay sharp, keep asking, be truly curious.</p><p><b>Courage.</b> Judge with care, decide with conviction, own the outcome with ease.${FIN}</p>`,`<p><b>Connection.</b> ${seg('智有明辨，心无分别。平等而真诚地与万物建立起真实的联系。')}</p><p><b>Curiosity.</b> ${seg('保持敏锐，持续追问，真正好奇。')}</p><p><b>Courage.</b> ${seg('审慎地判断，果断地决策，坦然地承担。')}${FIN}</p>`)}</div>
+    ${playlist}
   </div>`});
   const j=main.querySelector('.journey');const go=()=>{if(!j.isConnected)return;window.SylviaJourney?SylviaJourney.mount(j):setTimeout(go,60)};requestAnimationFrame(go);
 }

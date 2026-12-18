@@ -266,3 +266,6 @@ html:lang(zh-Hans) .book .ab-tri span{letter-spacing:.5em;font-size:13px}
 @media (prefers-reduced-motion:reduce){.book .ab-prog .cbar i{transition:none;width:78%}.book .ab-prog .cbar::after{animation:none;display:none}}
 .book .ab-notes p{font-size:11.5px;line-height:1.75;margin-bottom:4px}
 .book .ab-notes p.ab-sfx{margin-top:22px;font-size:10.5px;font-style:italic;color:#5f5f65;letter-spacing:.03em}
+.book .ab-playlist{max-width:30em;margin:28px 0 0}
+.book .ab-playlist .ab-pl-h{margin:0 0 10px;font:400 11px/1.4 var(--text);letter-spacing:.24em;text-transform:uppercase;color:#6d6d73}
+.book .ab-playlist iframe{display:block;border:0;border-radius:12px;margin:0 0 8px;height:80px}
