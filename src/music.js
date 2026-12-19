@@ -43,7 +43,7 @@
     const done=C.done.map(d=>`<li><div class="mu-dh"><b>${seg(T(d[0],d[1]))}</b><i>${esc(T(d[2],d[3]))}</i></div><p>${seg(T(d[4],d[5]))}</p></li>`).join('');
     const art=C.art.map(a=>`<p><b>${seg(T(a[0],a[1]))}</b> ${seg(T(a[2],a[3]))}</p>`).join('');
     const plats=C.platforms.map(p=>{const n=esc(T(p[0],p[1]));return p[2]?`<a href="${esc(p[2])}" target="_blank" rel="noopener noreferrer">${n}</a>`:`<span>${n}</span>`}).join(' <span class="mu-sep" aria-hidden="true">/</span> ');
-    chapter('music',{title:T('The salt, the punctuation and the vitamins of my life','我生活的盐、标点和维他命'),dek:T('Even a workaholic has to play music 030','工作狂也要玩音乐030'),body:`${window.SylTaste?SylTaste.markup():''}<div class="col mu">
+    chapter('music',{title:T('The salt, the punctuation and the vitamins of my life','我生活的盐、标点和维他命'),dek:T('Even a workaholic has to play music :D','工作狂也要玩音乐 :D'),body:`${window.SylTaste?SylTaste.markup():''}<div class="col mu">
       <p class="mu-epi dev">${S(L(C.epi))}</p>
       ${photo('photos/music/stage.webp',1080,695,T('SouLA A Cappella on stage, arms raised, under the SouLA logo','SouLA A Cappella 在舞台上举手谢幕，背后是 SouLA 标志'),L(C.stageCap),'wide')}
       <h2 class="sh dev">SouLA A Cappella</h2>
