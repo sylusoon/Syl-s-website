@@ -459,3 +459,5 @@ html:lang(zh-Hans) .cmos .cm-line{font-style:normal;letter-spacing:.24em;font-si
   .book .eye-cap{flex:1 1 100%;text-align:center}
   .book .clusters{gap:90px;margin-top:90px}
 }
+.book .lens-statement h4{margin:1.6em 0 .6em;font:italic 400 15px/1.4 var(--disp);letter-spacing:.03em}
+.book .lens-statement h4:first-child{margin-top:0}
