@@ -140,6 +140,9 @@ function lensHang(x){
 }
 function bookLens(slug){
   const ME=(k,a,sz)=>`<img loading="lazy" decoding="async" src="photos/lens/me/${k}-640.webp" srcset="photos/lens/me/${k}-640.webp 640w, photos/lens/me/${k}-1400.webp 1400w" sizes="${sz}" alt="${a}">`;
+  if(slug==='obscura'){
+    chapter('lens',{title:'Obscura',dek:T('Artist statement · 2027 WACsmash','创作理念 · 2027 WACsmash'),back:['#/lens',T('Through My Lens','摄影')],body:`<article class="lens-read dev">${SITE.lensStatement||''}</article><p class="lens-back dev"><a href="#/lens">← ${T('Back to the photographs','回到摄影')}</a></p>${endcat}`});return;
+  }
   if(slug){
     const x=SITE.photos.find(s=>s.slug===slug);if(!x)return bookNotFound();
     chapter('lens',{title:T(x.title,x.titleZh),dekHtml:' ',sub:SITE.photos.indexOf(x)+1,back:['#/lens',T('Through My Lens','摄影')],body:`<div class="hang">${lensHang(x)}</div>
@@ -156,20 +159,21 @@ function bookLens(slug){
   const loose=lo?`<section class="loose" id="s-loose" aria-label="${T('Untitled','无题')}">${lo.images.map((im,i)=>`<button type="button" class="lp dev" data-photo="${i}" style="--ar:${(im.w/im.h).toFixed(3)}">${lensImg(lo,im,'(max-width:700px) 50vw, 400px')}</button>`).join('')}</section>`:'';
   const marks=[...P.map(x=>['s-'+x.slug,T(x.title,x.titleZh)]),...(lo?[['s-loose',T('Untitled','无题')]]:[])];
   const intro=!lensSeen;lensSeen=true;
-  chapter('lens',{title:T('My Intimate Other Eye','我亲密的另一只眼睛'),dek:"See u in Syl's lens",body:`<div class="lens-intro dev">${T(`<p>The lens has always been my closest friend. I sometimes leave home without a handbag, a coat, even a credit card, but never without at least one camera. I shoot digital more often, yet I love film more: developing and scanning a roll feels like opening a private tin of canned memories. I am the nostalgic type, devoted to things vintage and old-school. Fashion portraits and event photography are my side quests; street photography is how I carefully observe the world and engage with it. In January 2027, as a Virtual Artist, I will show my photographs for the first time at UCLA’s <a href="https://www.instagram.com/wacsmash" target="_blank" rel="noopener">2027 WACsmash</a> exhibition “Obscura”. If you are curious, you can read my artist statement <button type="button" class="lens-more" aria-expanded="false">here</button>. I don’t think it will be the last time. I believe anyone who wants to express something and keeps making work is already a creator.</p>`,`<p>镜头一直是我最亲密的朋友。出门时我偶尔忘记带手袋，外套，甚至信用卡，但不会忘记携带至少一部相机。我较频繁地使用数码，但更加喜欢胶片，冲扫时如同启封一听私密的记忆罐头——我是很念旧的类型，执着于复古和老派的东西。时尚人像与活动摄影是我的支线副业，人文扫街是我谨慎地观察世界并与之交互的方式。2027年1月，我会以 Virtual Artist 的身份在 UCLA 的 <a href="https://www.instagram.com/wacsmash" target="_blank" rel="noopener">2027 WACsmash</a> 展览“Obscura”上进行我的第一次摄影作品展出尝试，如果你感兴趣可以在<button type="button" class="lens-more" aria-expanded="false">此处</button>看到我的创作理念，我想这不会是最后一次。我相信所有拥有表达意愿并坚持输出的人都已经是一位创作者。</p>`)}<div class="lens-statement" hidden>${SITE.lensStatement||''}</div></div>
-    <div class="eye-row dev"><figure class="eye-lead">${ME('wink',T('Sylvia winking behind a compact film camera','Sylvia 举着胶片相机眨眼'),'(max-width:700px) 40vw, 260px')}</figure>
+  chapter('lens',{title:T('My Intimate Other Eye','我亲密的另一只眼睛'),dek:"See u in Syl's lens",body:`<div class="eye-row dev"><figure class="eye-lead">${ME('wink',T('Sylvia winking behind a compact film camera','Sylvia 举着胶片相机眨眼'),'(max-width:700px) 40vw, 260px')}</figure>
+    <div class="lens-intro">${T(`<p>The lens has always been my closest friend. I sometimes leave home without a handbag, a coat, even a credit card, but never without at least one camera. I shoot digital more often, yet I love film more: developing and scanning a roll feels like opening a private tin of canned memories. I am the nostalgic type, devoted to things vintage and old-school. Fashion portraits and event photography are my side quests; street photography is how I carefully observe the world and engage with it. In January 2027, as a Virtual Artist, I will show my photographs for the first time at UCLA’s <a href="https://www.instagram.com/wacsmash" target="_blank" rel="noopener">2027 WACsmash</a> exhibition “Obscura”. If you are curious, you can read my artist statement <a class="lens-more" href="#/lens/obscura">here</a>. I don’t think it will be the last time. I believe anyone who wants to express something and keeps making work is already a creator.</p>`,`<p>镜头一直是我最亲密的朋友。出门时我偶尔忘记带手袋，外套，甚至信用卡，但不会忘记携带至少一部相机。我较频繁地使用数码，但更加喜欢胶片，冲扫时如同启封一听私密的记忆罐头——我是很念旧的类型，执着于复古和老派的东西。时尚人像与活动摄影是我的支线副业，人文扫街是我谨慎地观察世界并与之交互的方式。2027年1月，我会以 Virtual Artist 的身份在 UCLA 的 <a href="https://www.instagram.com/wacsmash" target="_blank" rel="noopener">2027 WACsmash</a> 展览“Obscura”上进行我的第一次摄影作品展出尝试，如果你感兴趣可以在<a class="lens-more" href="#/lens/obscura">此处</a>看到我的创作理念，我想这不会是最后一次。我相信所有拥有表达意愿并坚持输出的人都已经是一位创作者。</p>`)}</div>
     <figure class="eye"><div>${[['sofa','Two photographs of Sylvia on a leather sofa, camera in hand'],['skyline2','Two photographs of Sylvia above a city skyline, camera in hand'],['villa2','Two photographs of Sylvia in a colonnade, camera in hand']].map(([k,a])=>ME(k,a,'(max-width:700px) 31vw, 260px')).join('')}</div></figure>
     <p class="eye-cap">${T('I am more at home taking the picture than being in it.<br>I like observing, composing and capturing.<br>In 70% of the photos my friends take of me, I am holding at least one camera.','比起被拍摄，我更习惯做拍摄者。<br>喜欢观测、构建与捕获。<br>在朋友的镜头下，70%的影像中我都握着至少一部相机。')}</p></div>
     <div class="clusters" aria-label="${T('Series','系列')}">${clusters}</div>${loose}<div class="ab-playlist lens-pl dev" aria-label="Playlist">${LENS_TRACKS.map(id=>`<iframe title="Spotify" src="https://open.spotify.com/embed/track/${id}?utm_source=generator&amp;theme=0" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`).join('')}</div>${endcat}
     <nav class="bars" aria-label="${T('Sections','板块')}">${marks.map(([id,l])=>`<button type="button" data-go="${id}" aria-label="${esc(l)}"><i></i></button>`).join('')}</nav>${lo?lensDialog(lo):''}`});
   if(lo){lensViewer(lo);lensRows()}
   lensBars();
-  const mb=main.querySelector('.lens-more'),st=main.querySelector('.lens-statement');if(mb&&st){if(!st.textContent.trim())mb.replaceWith(mb.textContent);else mb.onclick=()=>{const o=st.hidden;st.hidden=!o;mb.setAttribute('aria-expanded',o)}}
+  const mb=main.querySelector('.lens-more');if(mb)mb.onclick=()=>{lensY=scrollY};
+  if(lensY!=null){const y=lensY;lensY=null;requestAnimationFrame(()=>scrollTo(0,y))}
   if(intro)lensShutter();
 }
 /* The camera wakes: a sensor frame lights, a readout line sweeps it, the shutter curtains part,
    and only then does the page develop, slowly. Plays once per visit. */
-var lensSeen=false;
+var lensSeen=false,lensY=null;
 const LENS_TRACKS=['0jJMtodsNsGaQQZsn4PD8n','0tGWcbplNiSkw8RxhMPuMJ','15MUF6KnRsUQcvD43tZUVx'];
 function lensShutter(){
   const art=main.querySelector('.book');
@@ -185,7 +189,7 @@ function lensShutter(){
 /* Each series hangs like prints pinned to a gallery wall: mixed orientations, all square to the wall,
    packed loosely around the title card. Layout is seeded by the series so it never shuffles. */
 function lensCluster(x,r){
-  const imgs=x.images.slice(0,14);
+  const imgs=x.images.slice(0,9);
   let seed=[...x.slug].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7+r);
   const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
   function pack(o){
@@ -206,8 +210,8 @@ function lensCluster(x,r){
     return {ar:(100/H).toFixed(4),cy:((-y0)/H*100).toFixed(2),
       items:placed.map(p=>({i:p.i,x:p.x.toFixed(2),y:((p.y-y0)/H*100).toFixed(2),w:p.w.toFixed(2),cx:p.x+p.w/2-50,cy:p.y+p.h/2}))};
   }
-  const d=pack({cw:19,ch:9,g:1.3,pw:[7.5,2.5],lw:[12,3.5],span:46,sx:2.8,sy:1,j:2});
-  const m=pack({cw:60,ch:26,g:3,pw:[29,7],lw:[42,10],span:400,sx:1.8,sy:1,j:6});
+  const d=pack({cw:46,ch:27,g:2.6,pw:[18,4],lw:[26,6],span:120,sx:1,sy:1,j:3});
+  const m=d;
   const mi=new Map(m.items.map(p=>[p.i,p]));
   const items=d.items.filter(p=>mi.has(p.i)).map(p=>({i:p.i,d:p,m:mi.get(p.i),dl:(.15+Math.hypot(p.cx,p.cy*1.4)/40).toFixed(2)}));
   return {d,m,items};

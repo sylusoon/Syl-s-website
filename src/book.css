@@ -461,3 +461,32 @@ html:lang(zh-Hans) .cmos .cm-line{font-style:normal;letter-spacing:.24em;font-si
 }
 .book .lens-statement h4{margin:1.6em 0 .6em;font:italic 400 15px/1.4 var(--disp);letter-spacing:.03em}
 .book .lens-statement h4:first-child{margin-top:0}
+
+/* intro as one line: wink | words | diptychs | caption */
+.book .eye-row{max-width:1480px;margin:10vh auto 0;padding:0 3vw;align-items:center;gap:clamp(14px,1.8vw,28px)}
+.book .eye-row .lens-intro{flex:1 1 22em;max-width:30em;margin:0;padding:0;font:400 12px/1.85 var(--text)}
+html:lang(zh-Hans) .book .eye-row .lens-intro{font-size:12.5px}
+.book .eye-row .eye-lead img,.book .eye-row .eye img{height:clamp(140px,13vw,210px)}
+.book .eye-cap{flex:0 1 12em;font-size:11.5px}
+/* series: several compact clusters per row */
+.book .clusters{max-width:1480px;display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:7vh 3vw;margin-top:14vh;padding:0 3vw}
+.book .c-label{width:44%;gap:5px}
+.book .c-t{font-size:clamp(14px,1.15vw,17px)}
+.book .c-m,.book .c-n{font-size:9.5px;letter-spacing:.16em}
+/* statement reading page */
+.book .lens-read{max-width:36em;margin:0 auto;padding:0 20px;font:400 15px/1.95 var(--text)}
+.book .lens-read h4{margin:2.4em 0 .8em;font:italic 400 19px/1.4 var(--disp);letter-spacing:.02em}
+.book .lens-read h4:first-child{margin-top:0}
+.book .lens-read p{margin:0 0 1.1em}
+.book .lens-back{max-width:36em;margin:48px auto 0;padding:0 20px;font:400 12px/1.4 var(--text);letter-spacing:.2em;text-transform:uppercase}
+.book .lens-back a{color:inherit;text-decoration:none;border-bottom:.5px solid currentColor}
+.book a.lens-more{color:inherit}
+@media(max-width:900px){
+  .book .eye-row .lens-intro{flex:1 1 100%;max-width:none;order:-1;font-size:13px}
+  .book .eye-row .eye-lead{flex:1 1 100%;display:flex;justify-content:center}
+  .book .eye-cap{flex:1 1 100%;max-width:none}
+  .book .clusters{grid-template-columns:1fr 1fr;gap:56px 16px;padding:0 14px}
+  .book .cluster{aspect-ratio:var(--ar)}.book .print{left:var(--x);top:var(--y);width:var(--w)}
+  .book .c-label{top:var(--cy);width:46%}
+}
+@media(max-width:560px){.book .clusters{grid-template-columns:1fr}}
