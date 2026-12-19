@@ -301,7 +301,7 @@ const SITE = {
     {n:'26',w:2000,h:1500,alt:'Fashion portrait in navy against a concrete wall'},
     {n:'16',w:2000,h:1500,alt:'Fashion portrait in navy against a concrete wall'}
 ]},
-  {slug:'red-studio',date:'',place:'',placeZh:'',tags:['portrait','studio'],cover:0,title:'mouthpiece',titleZh:'mouthpiece',dek:'',dekZh:'',intro:'',introZh:'',gear:'',images:[
+  {slug:'red-studio',date:'',place:'',placeZh:'',tags:['portrait','studio'],cover:0,title:'Mouthpiece',titleZh:'Mouthpiece',dek:'',dekZh:'',intro:'',introZh:'',gear:'',images:[
     {n:'01',w:1333,h:2000,alt:'Studio portrait against a red backdrop'},
     {n:'02',w:1305,h:2000,alt:'Studio portrait against a red backdrop'},
     {n:'03',w:2000,h:1316,alt:'Studio portrait against a red backdrop'},
