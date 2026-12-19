@@ -228,7 +228,7 @@ const SITE = {
     {n:'208',w:2400,h:1599,alt:'Looking up through a dark opening'},
     {n:'209',w:2400,h:1600,alt:'Night lights through rain'},
     {n:'210',w:2400,h:1600,alt:'A light behind a wire fence'}]},
-  photos:[{slug:'la-march',date:'12.12.2026',place:'Los Angeles',placeZh:'洛杉矶',tags:['street','digital'],cover:2,title:'We Are All Jacky',titleZh:'我们都是 Jacky',dek:'Street photography · Los Angeles · 12.12.2026',dekZh:'扫街 · 洛杉矶 · 12.12.2026',intro:'On 12.12.2026 I joined the march in Los Angeles for Jacky Liang, and photographed the street as it moved.',introZh:'12.12.2026，我参与了洛杉矶为 Jacky Liang 发起的游行，一路走，一路扫街。',gear:'Ricoh GR IV · Fujifilm X-T5',images:[
+  photos:[{slug:'la-march',date:'12.12.2026',place:'Los Angeles',placeZh:'洛杉矶',tags:['street','digital'],cover:2,title:'We Are All Jacky',titleZh:'We Are All Jacky',dek:'Street photography · Los Angeles · 12.12.2026',dekZh:'扫街 · 洛杉矶 · 12.12.2026',intro:'On 12.12.2026 I joined the march in Los Angeles for Jacky Liang, and photographed the street as it moved.',introZh:'12.12.2026，我参与了洛杉矶为 Jacky Liang 发起的游行，一路走，一路扫街。',gear:'Ricoh GR IV · Fujifilm X-T5',images:[
     {n:'01',zh:'游行的人群挤在一起，标语高举，最前面有个被抱着的孩子。',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 250',w:960,h:640,alt:"Marchers pressed together with signs raised, a small child carried at the front."},
     {n:'02',zh:'示威者站成一排，标语写着“团结反对针对亚裔的暴力”和“我们需要全面的解决方案，而不是种族主义的替罪羊”。',x:'GR IV · 28mm · f/2.8 · 1/1250 · ISO 320',w:960,h:640,alt:"Demonstrators line a ledge with signs reading “United against Asian violence” and “We need holistic solutions, not racist scapegoating.”"},
     {n:'03',zh:'一个男人把标语举过人群：“我们都是 Jacky，拒绝暴力。”',x:'GR IV · 28mm · f/2.8 · 1/2500 · ISO 125',w:960,h:640,alt:"A man lifts a sign over the crowd: “We are Jacky. No violence.”"},
@@ -269,7 +269,7 @@ const SITE = {
     {n:'17',w:2000,h:1430,alt:'Studio portrait with an old television and a camcorder'},
     {n:'23',w:1500,h:2000,alt:'Studio portrait with an old television and a camcorder'}
 ]},
-  {slug:'sex-and-the-city',date:'',place:'',placeZh:'',tags:['fashion'],cover:1,title:'Sex and the City',titleZh:'欲望都市',dek:'',dekZh:'',intro:'',introZh:'',gear:'',images:[
+  {slug:'sex-and-the-city',date:'',place:'',placeZh:'',tags:['fashion'],cover:1,title:'Sex and the City',titleZh:'Sex and the City',dek:'',dekZh:'',intro:'',introZh:'',gear:'',images:[
     {n:'01',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'},
     {n:'02',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'},
     {n:'03',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'},
@@ -303,7 +303,24 @@ const SITE = {
     {n:'16',w:2400,h:1800,alt:'Fashion portrait in navy against a concrete wall'},
     {n:'17',w:1800,h:2400,alt:'Fashion portrait in navy against a concrete wall'},
     {n:'18',w:2400,h:1800,alt:'Fashion portrait in navy against a concrete wall'},
-    {n:'19',w:1800,h:2400,alt:'Fashion portrait in navy against a concrete wall'}]}],
+    {n:'19',w:1800,h:2400,alt:'Fashion portrait in navy against a concrete wall'}]},
+  {slug:'red-studio',date:'',place:'',placeZh:'',tags:['portrait','studio'],cover:0,title:'mouthpiece',titleZh:'mouthpiece',dek:'',dekZh:'',intro:'',introZh:'',gear:'',images:[
+    {n:'01',w:1333,h:2000,alt:'Studio portrait against a red backdrop'},
+    {n:'02',w:1305,h:2000,alt:'Studio portrait against a red backdrop'},
+    {n:'03',w:2000,h:1316,alt:'Studio portrait against a red backdrop'},
+    {n:'04',w:1308,h:2000,alt:'Studio portrait against a red backdrop'},
+    {n:'05',w:1301,h:2000,alt:'Studio portrait against a red backdrop'},
+    {n:'06',w:1333,h:2000,alt:'Studio portrait against a red backdrop'},
+    {n:'07',w:1333,h:2000,alt:'Studio portrait against a red backdrop'},
+    {n:'08',w:1333,h:2000,alt:'Studio portrait against a red backdrop'},
+    {n:'09',w:2000,h:1357,alt:'Studio portrait against a red backdrop'},
+    {n:'10',w:2000,h:1333,alt:'Studio portrait against a red backdrop'},
+    {n:'11',w:1311,h:2000,alt:'Studio portrait against a red backdrop'},
+    {n:'12',w:1357,h:2000,alt:'Studio portrait against a red backdrop'},
+    {n:'13',w:2000,h:1333,alt:'Studio portrait against a red backdrop'},
+    {n:'14',w:2000,h:1333,alt:'Studio portrait against a red backdrop'},
+    {n:'15',w:2000,h:1401,alt:'Studio portrait against a red backdrop'}
+]}],
   soula:{footnote:'Ways of seeing. Ways of singing.',headline:'210,000',metric:'Social media audience in one year.',sections:[{title:'Growth & leadership',text:'The story behind the growth, creative decisions and team-building is to be added.'},{title:'Creative work',text:'Selected performances and recordings will appear here once approved.'},{title:'Community & partnerships',text:'Stories of collaboration and shared creation, to be added.'}]}
 };
 window.SITE = SITE;
