@@ -108,18 +108,7 @@ function bookWork(slug){
   const grp=(g,n,h,lede)=>{const L=SITE.work.filter(w=>w.group===g);return `<section class="wk-part dev"><h2 class="sh">${n}. ${h}</h2><p class="wk-lede">${lede}</p><ol class="entries">${L.map(w=>`<li><a href="#/work/${esc(w.slug)}"><b>${esc(w.title)}</b><i>${esc(w.category)}</i><span>${esc(w.status)}</span></a></li>`).join('')}</ol></section>`};
   chapter('work',{body:`<div class="col">${grp('intern','I',T('Internships','公司实习'),T('Inside companies, learning how value is created.','在公司里，学习价值如何被创造。'))}${grp('own','II',T('Independent Projects','个人实践'),T('On my own, building from zero.','靠自己，从零开始搭建。'))}${endcat}</div>`});
 }
-function bookMusic(){
-  const s=SITE.soula;
-  chapter('music',{body:`<div class="col wrap">
-    <div class="prose dev"><p>${T('Singing is how I listen to the world. I sing every day — with SouLA A Cappella, with my band, and on my own.','唱歌是我倾听世界的方式。我每天都在唱：和 SouLA A Cappella 一起，和我的乐队一起，也一个人唱。')}</p></div>
-    <h2 class="sh dev">SouLA A Cappella</h2>
-    <p class="big-n dev">${esc(s.headline.replace(/,/g,'\u202f'))}</p><p class="big-c dev">${esc(s.metric)}</p>
-    <aside class="note dev">${T('Audience scope and measurement date pending confirmation.','受众范围与统计时间待确认。')}</aside>
-    <div class="run dev">${T('<p><b>President.</b> I run the organization — its people, its performances and its voice.</p>','<p><b>社长。</b>我负责整个团体：它的成员、演出与声音。</p>')}${s.sections.map(x=>`<p><b>${esc(x.title)}${T('.','。')}</b> ${esc(x.text)}</p>`).join('')}</div>
-    <h2 class="sh dev">${T('The band','乐队')}</h2>
-    <div class="run dev"><p><b>${T('Repertoire &amp; recordings.','曲目与录音。')}</b> ${T('To be added.','待补充。')}${FIN}</p></div>
-    ${s.footnote?`<blockquote class="epi dev">“${esc(s.footnote)}”</blockquote>`:''}</div>`});
-}
+function bookMusic(){window.SylMusic?SylMusic.render():bookNotFound()}
 function bookLens(slug){
   const ph=(x,n,w)=>`photos/lens/${x.slug}/${n}-${w}.webp`;
   const img=(x,im,lazy=1)=>`<img ${lazy?'loading="lazy" ':''}decoding="async" src="${ph(x,im.n,960)}" srcset="${ph(x,im.n,960)} 960w, ${ph(x,im.n,2000)} 2000w" sizes="(max-width:640px) 100vw, 540px" width="${im.w}" height="${im.h}" alt="${esc(im.alt)}">`;

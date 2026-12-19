@@ -1,0 +1,48 @@
+/* Music chapter (SouLA A Cappella). Black and white, like the rest of the book. */
+.book .mu{max-width:38em}
+.book .mu p,.book .mu li,.book .mu blockquote{hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal}
+html:lang(zh-Hans) .book .mu :is(p,li,blockquote,figcaption){line-break:strict}
+.book .mu :is(.mu-prose p,.mu-run p,.mu-done p){text-align:left!important}
+.book .mu{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+.book .mu .nw{white-space:nowrap}
+
+.book .mu-epi{margin:0 auto 42px;text-align:center;font:italic 500 clamp(22px,2.6vw,28px)/1.5 var(--disp)}
+html:lang(zh-Hans) .book .mu-epi{font-style:normal;letter-spacing:.06em}
+
+.book .mu-photo{margin:0 0 10px}
+.book .mu-photo.wide{margin-left:calc(-1 * min(6vw,70px));margin-right:calc(-1 * min(6vw,70px))}
+.book .mu-photo img{display:block;width:100%;height:auto}
+.book .mu-photo figcaption{margin-top:8px;font-size:14px;line-height:1.5;font-style:italic;opacity:.75}
+.book .mu-photo.wide figcaption{padding:0 min(6vw,70px)}
+@media(max-width:700px){.book .mu-photo.wide{margin-left:-20px;margin-right:-20px}.book .mu-photo.wide figcaption{padding:0 20px}}
+
+.book .mu-tag{margin:-6px 0 26px;text-align:center;font-style:italic;font-size:16px;opacity:.8}
+.book .mu-prose p{text-wrap:pretty}
+
+.book .mu-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:40px 0 8px;border-top:.5px solid var(--bi);border-bottom:.5px solid var(--bi)}
+.book .mu-stat{padding:22px 14px;text-align:center}
+.book .mu-stat+.mu-stat{border-left:.5px solid var(--bi)}
+.book .mu-stat b{display:block;font:500 clamp(30px,4.2vw,44px)/1.05 var(--disp);font-variant-numeric:lining-nums;letter-spacing:-.01em;white-space:nowrap}
+.book .mu-stat>span{display:block;margin-top:8px;font-size:14.5px;line-height:1.45;font-style:italic}
+@media(max-width:640px){.book .mu-stats{grid-template-columns:1fr}.book .mu-stat+.mu-stat{border-left:0;border-top:.5px solid var(--bi)}}
+
+.book .mu-done{list-style:none;margin:0;padding:0;border-top:.5px solid var(--bi)}
+.book .mu-done li{padding:16px 0 14px;border-bottom:.5px solid var(--bi)}
+.book .mu-dh{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.book .mu-dh b{font:500 24px/1.25 var(--disp);font-variant-numeric:lining-nums}
+.book .mu-dh i{flex:none;font-style:normal;font-size:13px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.book .mu-done p{margin:6px 0 0;font-size:17px;line-height:1.6;text-wrap:pretty}
+.book .mu-done li:first-child .mu-dh b{font-style:italic}
+
+.book .mu-quote{margin:44px auto 34px;padding:0;text-align:center;font:italic 500 clamp(21px,2.4vw,25px)/1.5 var(--disp)}
+html:lang(zh-Hans) .book .mu-quote{font-style:normal;letter-spacing:.05em}
+.book .mu-run p{text-wrap:pretty;margin-bottom:18px}
+.book .mu-run + .mu-photo{margin-top:30px}
+
+.book .mu-handle{text-align:center;margin:0;font:500 clamp(26px,3.4vw,34px)/1.2 var(--disp);font-variant-numeric:lining-nums}
+.book .mu-plats{text-align:center;margin:10px 0 6px;font-size:16px;line-height:1.9}
+.book .mu-plats a,.book .mu-plats span:not(.mu-sep){white-space:nowrap}
+.book .mu-plats a{border-bottom:.5px solid currentColor}
+.book .mu-sep{margin:0 .3em;opacity:.45}
+.book .mu-mail{text-align:center;font-size:15px;font-style:italic;margin:4px 0 0}
+.book .mu-mail a{white-space:nowrap}
