@@ -37,10 +37,10 @@
     const rings=GENRES.map((g,k)=>`<circle r="${R0-k*STEP}" pathLength="100" stroke-dasharray="${k<3?96-3*k:86} 100" transform="rotate(${k*137})"/>`).join('');
     const list=GENRES.map((g,k)=>`<li><button type="button" data-k="${k}"><small>${String(k+1).padStart(2,'0')}</small>${esc(g)}</button></li>`).join('');
     return `<section class="mu-taste dev" aria-label="Syl’s Taste">
-      <div class="tt">
+      <div class="tt-left"><div class="tt">
         <div class="disc" role="group" aria-label="${T('Vinyl record. Tap a groove to listen, drag to spin.','黑胶唱片。点击纹路试听，拖动旋转。')}">
           <div class="rot"><canvas aria-hidden="true"></canvas><svg class="rings" viewBox="-250 -250 500 500" aria-hidden="true">${rings}</svg>
-            <div class="lbl" aria-hidden="true"><span class="l-top">SYLVIA LIU</span><i class="l-hole"></i><span class="l-cat">${typeof CAT_SVG==='string'?CAT_SVG:''}</span><span class="l-rpm">33⅓</span><b>Syl’s Taste</b><span class="l-bot">SIDE B · VOL. 01</span></div>
+            <div class="lbl" aria-hidden="true"><i class="l-hole"></i><b>Syl’s Taste</b></div>
           </div><i class="sheen" aria-hidden="true"></i>
         </div>
         <svg class="arm" viewBox="0 0 640 500" aria-hidden="true"><g class="arm-g" style="transform-origin:${ARM.x}px ${ARM.y}px">
@@ -49,13 +49,12 @@
           <line class="a-cw" x1="${ARM.x}" y1="${ARM.y-34}" x2="${ARM.x}" y2="${ARM.y-14}"/></g>
           <circle class="a-piv" cx="${ARM.x}" cy="${ARM.y}" r="11"/><circle class="a-piv" cx="${ARM.x}" cy="${ARM.y}" r="3.5"/></svg>
       </div>
-      <div class="tt-side">
-        <p class="tt-k">Syl’s Taste</p>
-        <p class="tt-line">${T('I’ll listen to anything, but jazz and R&amp;B have always been my staples.',seg('风格上与类型上从不挑食，但 Jazz 和 R&B 一直是我的主食。'))}</p>
+      <div class="tt-ctl">
         <button type="button" class="tt-play"><span class="tt-ic" aria-hidden="true"></span><span class="tt-now">Jazz</span></button>
         <ol class="tt-list">${list}</ol>
-        <p class="tt-hint">${T('Tap a groove to listen · drag to spin','点击纹路试听 · 拖动唱片旋转')}</p>
-      </div>
+      </div></div>
+      <i class="tt-rule" aria-hidden="true"></i>
+      <div class="tt-right"></div>
     </section>`;
   }
 
@@ -71,7 +70,7 @@
     const show=n=>{rings.forEach((c,i)=>c.classList.toggle('on',i===n));items.forEach((b,i)=>b.classList.toggle('on',i===n))};
     const state=()=>{const p=!player.paused;sec.classList.toggle('playing',p);btn.setAttribute('aria-label',(p?T('Pause ','暂停 '):T('Play ','播放 '))+GENRES[sel]);now.textContent=GENRES[sel];
       armG.style.transform=`rotate(${p?armAngle(R0-sel*STEP):0}deg)`;
-      cancelAnimationFrame(raf);if(p&&!still){last=performance.now();const spin=t=>{if(drag==null){angle+=(t-last)*.2;paint()}last=t;raf=requestAnimationFrame(spin)};raf=requestAnimationFrame(spin)}};
+      cancelAnimationFrame(raf);if(p&&!still){last=performance.now();const spin=t=>{if(drag==null){angle+=(t-last)*.045;paint()}last=t;raf=requestAnimationFrame(spin)};raf=requestAnimationFrame(spin)}};
     player.onplaying=player.onpause=player.onended=state;
     function listen(k){sel=k;show(k);player.src=FILES[k];player.play().catch(e=>{if(e.name!=='AbortError')now.textContent=GENRES[k]+T(' · tap to retry',' · 点击重试')});state()}
     btn.onclick=()=>player.paused?listen(sel):player.pause();
