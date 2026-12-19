@@ -46,3 +46,59 @@ html:lang(zh-Hans) .book .mu-quote{font-style:normal;letter-spacing:.05em}
 .book .mu-sep{margin:0 .3em;opacity:.45}
 .book .mu-mail{text-align:center;font-size:15px;font-style:italic;margin:4px 0 0}
 .book .mu-mail a{white-space:nowrap}
+
+/* ——— Syl's Taste: the record player under the chapter title ——— */
+.book .mu-taste{max-width:1000px;margin:-6px auto 84px;padding:0 clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.book .mu-taste .tt{position:relative;aspect-ratio:640/500;width:100%}
+.book .mu-taste .disc{position:absolute;left:0;top:0;width:78.125%;aspect-ratio:1;border-radius:50%;background:#060606;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  box-shadow:0 0 0 .5px rgba(255,255,255,.28),0 26px 50px -12px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.35)}
+html.jour .book .mu-taste .disc{box-shadow:0 0 0 .5px rgba(0,0,0,.6),0 26px 46px -14px rgba(0,0,0,.42),0 4px 9px rgba(0,0,0,.22)}
+.book .mu-taste .disc:active{cursor:grabbing}
+.book .mu-taste .rot{position:absolute;inset:0;border-radius:50%;will-change:transform}
+.book .mu-taste .rot canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.book .mu-taste .rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.book .mu-taste .rings circle{fill:none;stroke:transparent;stroke-width:.9;transition:stroke .25s}
+.book .mu-taste .rings circle.on{stroke:rgba(255,255,255,.88)}
+.book .mu-taste .sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;mix-blend-mode:screen;transition:background .4s;
+  background:conic-gradient(from calc(-52deg + var(--lx,0) * 9deg),transparent 0deg,rgba(255,255,255,.05) 16deg,rgba(255,255,255,.2) 30deg,rgba(255,255,255,.06) 40deg,transparent 62deg 180deg,rgba(255,255,255,.04) 196deg,rgba(255,255,255,.16) 210deg,rgba(255,255,255,.05) 220deg,transparent 242deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 34.5%,#000 35.5%,#000 99%,transparent 100%);mask:radial-gradient(closest-side,transparent 34.5%,#000 35.5%,#000 99%,transparent 100%)}
+/* the paper label: white, black type, the cat */
+.book .mu-taste .lbl{position:absolute;inset:34.5%;border-radius:50%;container-type:inline-size;color:#0b0b0b;overflow:hidden;
+  background:radial-gradient(circle at 34% 24%,#fff 0,#f3f2ef 58%,#e6e5e1 100%);box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.book .mu-taste .lbl::after{content:'';position:absolute;inset:4.5%;border-radius:50%;border:.5px solid rgba(0,0,0,.35);pointer-events:none}
+.book .mu-taste .lbl>*{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;line-height:1}
+.book .mu-taste .l-top{top:17%;font:500 6.6cqw var(--text);letter-spacing:.34em;padding-left:.34em}
+.book .mu-taste .l-hole{top:50%;width:6.4cqw;height:6.4cqw;border-radius:50%;background:#060606;transform:translate(-50%,-50%);box-shadow:inset 0 1px 2px #000,0 0 0 .6cqw #d9d8d4}
+.book .mu-taste .l-cat{top:50%;left:25%;height:17cqw;transform:translate(-50%,-50%)}
+.book .mu-taste .l-cat svg{height:100%;width:auto;display:block;fill:#0b0b0b}
+.book .mu-taste .l-rpm{top:50%;left:75%;transform:translate(-50%,-50%);font:500 7.4cqw var(--disp);font-variant-numeric:lining-nums}
+.book .mu-taste .lbl b{top:62%;font:italic 500 13.5cqw var(--disp);letter-spacing:-.01em}
+.book .mu-taste .l-bot{bottom:15%;font:400 4.6cqw var(--text);letter-spacing:.28em;padding-left:.28em}
+/* the tonearm: thin silver lines, swings onto the groove that is playing */
+.book .mu-taste .arm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.book .mu-taste .arm-g{transition:transform 1.5s cubic-bezier(.3,.6,.2,1);transform-box:view-box}
+.book .mu-taste .a-rod{stroke:#b9b9be;stroke-width:3.2;stroke-linecap:round}
+.book .mu-taste .a-cw{stroke:#b9b9be;stroke-width:12;stroke-linecap:round}
+.book .mu-taste .a-head{fill:#cfcfd3;stroke:#7d7d83;stroke-width:.8}
+.book .mu-taste .a-piv{fill:none;stroke:#b9b9be;stroke-width:1.4}
+.book .mu-taste .a-piv+.a-piv{fill:#b9b9be}
+html.jour .book .mu-taste :is(.a-rod,.a-cw,.a-piv){stroke:#8e8e94}html.jour .book .mu-taste .a-piv+.a-piv{fill:#8e8e94}
+/* the words beside it */
+.book .mu-taste .tt-side{min-width:0}
+.book .mu-taste .tt-k{margin:0 0 12px;font:400 13px var(--text);letter-spacing:.24em;text-transform:uppercase}
+.book .mu-taste .tt-line{margin:0 0 22px;font:italic 500 clamp(21px,2.1vw,26px)/1.4 var(--disp);hyphens:none;-webkit-hyphens:none}
+html:lang(zh-Hans) .book .mu-taste .tt-line{font-style:normal;font-size:clamp(18px,1.8vw,21px);line-height:1.7}
+.book .mu-taste .tt-play{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;padding:8px 0;font:500 22px var(--disp);color:inherit;background:none;border:0;border-bottom:.5px solid currentColor;cursor:pointer}
+.book .mu-taste .tt-ic{width:10px;height:12px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.book .mu-taste.playing .tt-ic{clip-path:polygon(0 0,35% 0,35% 100%,0 100%,0 0,65% 0,100% 0,100% 100%,65% 100%,65% 0)}
+.book .mu-taste .tt-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.book .mu-taste .tt-list button{display:block;width:100%;text-align:left;padding:5px 0;font:15px/1.35 var(--text);color:inherit;background:none;border:0;cursor:pointer;white-space:nowrap;opacity:.72;transition:opacity .25s}
+.book .mu-taste .tt-list small{display:inline-block;width:2.1em;font-size:11px;letter-spacing:.08em;font-variant-numeric:lining-nums;opacity:.7}
+.book .mu-taste .tt-list button:hover,.book .mu-taste .tt-list button.on{opacity:1}
+.book .mu-taste .tt-list button.on{font-style:italic;text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:4px}
+.book .mu-taste .tt-hint{margin:18px 0 0;font-size:13.5px;font-style:italic;opacity:.6}
+@media(max-width:760px){
+  .book .mu-taste{grid-template-columns:1fr;gap:26px;margin-bottom:60px}
+  .book .mu-taste .tt{max-width:470px;margin:0 auto}
+  .book .mu-taste .tt-list button{padding:8px 0}
+}
