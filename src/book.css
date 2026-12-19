@@ -485,8 +485,18 @@ html:lang(zh-Hans) .book .eye-row .lens-intro{font-size:12.5px}
   .book .eye-row .lens-intro{flex:1 1 100%;max-width:none;order:-1;font-size:13px}
   .book .eye-row .eye-lead{flex:1 1 100%;display:flex;justify-content:center}
   .book .eye-cap{flex:1 1 100%;max-width:none}
+  .book .eye-row .eye-cap{flex:1 1 100%}
   .book .clusters{grid-template-columns:1fr 1fr;gap:56px 16px;padding:0 14px}
   .book .cluster{aspect-ratio:var(--ar)}.book .print{left:var(--x);top:var(--y);width:var(--w)}
   .book .c-label{top:var(--cy);width:46%}
 }
 @media(max-width:560px){.book .clusters{grid-template-columns:1fr}}
+
+/* intro row v3: words | wink | caption; never split a word */
+.book .eye-row .lens-intro,.book .eye-cap{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:normal}
+.book .nw{white-space:nowrap}
+.book .eye-row{max-width:1180px}
+.book .eye-row .lens-intro{flex:1 1 28em;max-width:34em}
+.book .eye-row .eye-lead img{height:clamp(170px,17vw,260px)}
+.book .eye-cap{flex:0 1 14em}
+.book .eye-row .eye-cap{flex:none;white-space:nowrap}
