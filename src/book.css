@@ -371,7 +371,7 @@ html:lang(zh-Hans) .book .intertitle span{font-style:normal;letter-spacing:.2em;
 .book .print:hover{z-index:2}
 .book .clusters:has(.print:hover) .print:not(:hover){filter:grayscale(1) brightness(.6)}
 html.jour .book .clusters:has(.print:hover) .print:not(:hover){filter:grayscale(1) brightness(1.1) opacity(.55)}
-.book .c-label{position:absolute;left:50%;top:var(--cy);transform:translate(-50%,-50%);width:22%;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:inherit;text-decoration:none;opacity:0;transition:opacity 1.6s ease .1s}
+.book .c-label{position:absolute;left:50%;top:var(--cy);transform:translate(-50%,-50%);width:19%;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:inherit;text-decoration:none;opacity:0;transition:opacity 1.6s ease .1s}
 .book .cluster.on .c-label{opacity:1}
 @media(prefers-reduced-motion:reduce){.book .print,.book .c-label{opacity:1;transform:none;transition:none}.book .c-label{transform:translate(-50%,-50%)}}
 .book .c-t{font:italic 400 clamp(18px,1.7vw,23px)/1.3 var(--disp);letter-spacing:.03em}
@@ -380,12 +380,12 @@ html:lang(zh-Hans) .book .c-t{font-style:normal;letter-spacing:.18em}
 .book a.c-label:hover .c-t{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:.5px}
 /* the camera wakes: sensor, readout, curtains, then the page develops */
 .cmos{position:fixed;inset:0;z-index:2147483000;pointer-events:none}
-.cmos .cu{position:absolute;left:0;right:0;height:50.5%;background:#000;transition:transform 1s cubic-bezier(.7,0,.2,1) 1.25s}
+.cmos .cu{position:absolute;left:0;right:0;height:50.5%;background:#000;transition:transform 1s cubic-bezier(.7,0,.2,1) 1.9s}
 .cmos .cu.t{top:0}.cmos .cu.b{bottom:0}
 .cmos.go .cu.t{transform:translateY(-101%)}.cmos.go .cu.b{transform:translateY(101%)}
 .cmos .sensor{position:absolute;left:50%;top:50%;width:min(36vw,330px);aspect-ratio:3/2;transform:translate(-50%,-50%);border:.5px solid rgba(255,255,255,.55);opacity:0;overflow:hidden;
   background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px);transition:opacity .45s ease .05s}
-.cmos.go .sensor{opacity:1;animation:sensorOff .35s ease 1.2s forwards}
+.cmos.go .sensor{opacity:1;animation:sensorOff .35s ease 1.85s forwards}
 .cmos .sensor s{position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.9);box-shadow:0 0 12px 2px rgba(255,255,255,.35);transform:translateY(-2px)}
 .cmos.go .sensor s{animation:readout .7s cubic-bezier(.5,0,.5,1) .45s forwards}
 @keyframes readout{to{transform:translateY(calc(min(24vw,220px) + 2px))}}
@@ -394,12 +394,12 @@ html:lang(zh-Hans) .book .c-t{font-style:normal;letter-spacing:.18em}
 .book[data-ch="lens"].unfold .dev{transition-duration:2.4s,2.6s}
 .book[data-ch="lens"].unfold .chead .cno{transition-delay:.1s}.book[data-ch="lens"].unfold .chead h1{transition-delay:.5s}
 .book[data-ch="lens"].unfold .chead .cdek{transition-delay:1s}.book[data-ch="lens"].unfold .chead .orn{transition-delay:1.4s}
-.book[data-ch="lens"].unfold .eye-lead{transition-delay:1.7s}
+.book[data-ch="lens"].unfold .lens-intro{transition-delay:1.5s}.book[data-ch="lens"].unfold .eye-row{transition-delay:1.9s}
 /* iris in: each photograph opens like a silent-film iris as it scrolls into view */
-.book[data-ch="lens"] .bay .work>button,.book[data-ch="lens"] .eye-lead img{clip-path:circle(0% at 50% 50%);transition:clip-path 1.6s cubic-bezier(.3,.6,.2,1)}
-.book[data-ch="lens"] .bay.on .work>button,.book[data-ch="lens"] .eye-lead.on img{clip-path:circle(75% at 50% 50%)}
+.book[data-ch="lens"] .bay .work>button,.book[data-ch="lens"] .eye-row .eye-lead img{clip-path:circle(0% at 50% 50%);transition:clip-path 1.6s cubic-bezier(.3,.6,.2,1)}
+.book[data-ch="lens"] .bay.on .work>button,.book[data-ch="lens"] .eye-row.on .eye-lead img{clip-path:circle(75% at 50% 50%)}
 .book[data-ch="lens"] .bay.on .pb>button{transition-delay:.35s}
-@media(prefers-reduced-motion:reduce){.book[data-ch="lens"] .bay .work>button,.book[data-ch="lens"] .eye-lead img{clip-path:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.book[data-ch="lens"] .bay .work>button,.book[data-ch="lens"] .eye-row .eye-lead img{clip-path:none;transition:none}}
 .book[data-ch="lens"] .hang{margin-top:8vh;gap:24vh}
 .book .vitrine{margin-top:24vh}
 @media(max-width:700px){
@@ -428,4 +428,34 @@ html.jour .book .loose:has(.lp:hover) .lp:not(:hover) img{filter:grayscale(1) op
 @media(max-width:700px){
   .book .loose{padding:0 14px 0 30px;margin-top:140px;gap:8px}.book .lrow{gap:8px}
   .book .bars{left:2px}.book .bars button{width:26px}.book .bars i{width:10px}.book .bars button.on i{width:18px}
+}
+
+/* opening line lives only inside the shutter */
+.cmos .cm-line{position:absolute;left:0;right:0;top:calc(50% + min(12vw,110px) + 34px);text-align:center;color:rgba(255,255,255,.85);font:italic 400 clamp(17px,1.8vw,22px)/1.4 var(--disp);letter-spacing:.06em;opacity:0;transition:opacity .5s ease .35s}
+html:lang(zh-Hans) .cmos .cm-line{font-style:normal;letter-spacing:.24em;font-size:clamp(15px,1.5vw,18px)}
+.cmos.go .cm-line{opacity:1;animation:sensorOff .4s ease 1.75s forwards}
+/* intro paragraph under the title */
+.book .lens-intro{max-width:40em;margin:0 auto;padding:0 20px;font:400 14.5px/1.95 var(--text)}
+.book .lens-intro p{margin:0}
+.book .lens-intro a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:.5px}
+.book .lens-more{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-thickness:.5px}
+.book .lens-statement{margin:18px 0 0;padding:16px 0 0 18px;border-left:.5px solid var(--bi);font-size:13px;line-height:1.9;opacity:.8}
+.book .lens-statement p{margin:0 0 .9em}
+/* wink, diptychs and caption on one line */
+.book .eye-row{max-width:1240px;margin:12vh auto 0;padding:0 4vw;display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.6vw,22px)}
+.book .eye-row .eye-lead{margin:0;padding:0;max-width:none;flex:none}
+.book .eye-row .eye-lead img{height:clamp(150px,15vw,230px);width:auto}
+.book .eye-row .eye{margin:0;padding:0;max-width:none;flex:none}
+.book .eye-row .eye>div{gap:8px}
+.book .eye-row .eye img{height:clamp(150px,15vw,230px)}
+.book .eye-cap{flex:0 1 15em;margin:0;font:400 12px/1.8 var(--text);opacity:.62}
+.book .clusters{gap:12vh;margin-top:16vh}
+.book .lens-pl{margin:14vh auto 0;padding:0 20px}
+@media(max-width:900px){
+  .book .eye-row{flex-wrap:wrap;margin-top:70px}
+  .book .eye-row .eye-lead img{height:auto;width:min(44vw,220px)}
+  .book .eye-row .eye{flex:1 1 100%}.book .eye-row .eye>div{justify-content:center}
+  .book .eye-row .eye img{height:auto;width:31%}
+  .book .eye-cap{flex:1 1 100%;text-align:center}
+  .book .clusters{gap:90px;margin-top:90px}
 }
