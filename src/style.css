@@ -112,3 +112,38 @@ html[data-cc=invert].cc-down .cc-pt .dot{width:24px;height:24px;margin:-12px 0 0
 .eyebrow .inf{font-size:1.45em;line-height:0;vertical-align:-.12em;letter-spacing:0;font-family:Georgia,"Times New Roman",serif;color:var(--silver)}
 
 .exposure .aperture{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linejoin:round;opacity:.75;animation:aperture 60s linear infinite}@keyframes aperture{to{transform:rotate(360deg)}}html.reduce .exposure .aperture{animation:none}
+
+/* ===== flat star chart (shown only when WebGL is unavailable: html:not(.webgl)) ===== */
+html:not(.webgl) body{background:radial-gradient(ellipse 60% 50% at 18% 78%,rgba(48,40,61,.42),transparent 70%),radial-gradient(ellipse 55% 45% at 84% 22%,rgba(25,35,55,.55),transparent 70%),radial-gradient(ellipse 45% 40% at 55% 55%,rgba(60,67,83,.18),transparent 70%),#0c0c11;background-attachment:fixed}
+html:not(.webgl) .top{background:transparent}
+html:not(.webgl) .map{overflow:visible;margin-top:0}
+html:not(.webgl) .map .atmosphere{inset:-12% -8%;mask-image:none;-webkit-mask-image:none;background:radial-gradient(ellipse 34% 30% at 50% 50%,rgba(150,140,190,.09),transparent 70%),radial-gradient(ellipse 30% 26% at 24% 70%,rgba(120,96,150,.12),transparent 72%),radial-gradient(ellipse 28% 24% at 76% 24%,rgba(80,104,150,.12),transparent 72%);animation:nebula 26s ease-in-out infinite alternate}
+html:not(.webgl) .map::after{inset:-10%;mask-image:radial-gradient(ellipse 60% 60% at 50% 50%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 60% 60% at 50% 50%,#000 30%,transparent 80%);opacity:.05}
+html:not(.webgl) .map .starfield{mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 55%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 55%,transparent 100%)}
+html:not(.webgl) .map-photo{mask-image:radial-gradient(ellipse at 50% 50%,#000,transparent 70%)}
+.starfield .tw{animation:twinkle 7s ease-in-out infinite}
+.starfield .glint{animation:glint 9s ease-in-out infinite}
+.starfield .glint circle{fill:#f1eefa}.starfield .glint path{stroke:#e4e2ee;stroke-width:.6;stroke-linecap:round;opacity:.55}
+.map-svg .orbit{stroke-dasharray:1 6;stroke-opacity:.12}
+.island .halo{fill:#c4c8d2;fill-opacity:.014;stroke:none;transition:fill-opacity .35s}
+.island .ring{fill:none;stroke:#c9cdd8;stroke-opacity:.3;stroke-width:.8;transition:stroke-opacity .3s}
+.island .ring.in{stroke-opacity:.14;stroke-dasharray:2 3}
+.island .ticks{fill:none;stroke:#c9cdd8;stroke-opacity:.28;stroke-width:.7}
+.island .dash{fill:none;stroke:#c9cdd8;stroke-opacity:.2;stroke-width:.7;stroke-dasharray:3 6}
+.island .bead{fill:#e8e6f0;opacity:.7}
+.island .spin{animation:spin 80s linear infinite}.island .spin.rev{animation-direction:reverse}
+.island .spark{fill:none;stroke:#eceaf3;stroke-width:.6;stroke-linecap:round;stroke-opacity:.5;transition:stroke-opacity .3s}.island .spark.d{stroke-opacity:.22}
+.island.active .ring{stroke-opacity:.62}.island.active .halo{fill-opacity:.045}.island.active .spark{stroke-opacity:.75}.island.active .dash{stroke-opacity:.42}
+html:not(.webgl) .node .core{width:6px;height:6px;background:#f4f2fa;box-shadow:0 0 10px 3px #e6e2f566,0 0 26px 8px #b6aed233}
+html:not(.webgl) .node[data-id=about] .core{width:9px;height:9px;box-shadow:0 0 14px 4px #eeeaf877,0 0 36px 12px #b6aed23a}
+html:not(.webgl) .node[data-id=curiosities] .core{background:#cbc1dc;opacity:.85}
+html:not(.webgl) .node .core::before{inset:-9px;opacity:.18}
+html:not(.webgl) .node .label{margin-top:10px;text-shadow:0 0 16px #0c0c11,0 0 4px #0c0c11}
+html:not(.webgl) .map:has(.node.active) .node:not(.active) .label{opacity:.5}
+html:not(.webgl) .node .label{transition:opacity .25s,letter-spacing .35s var(--ease)}
+html:not(.webgl) .node:hover .label,html:not(.webgl) .node.active .label{letter-spacing:.005em}
+@keyframes twinkle{0%,100%{opacity:.12}50%{opacity:.75}}
+@keyframes glint{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:.9;transform:scale(1.1)}}
+.starfield .glint{transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes nebula{from{transform:translate(-1%,-1%) scale(1)}to{transform:translate(1%,1%) scale(1.05)}}
