@@ -1,0 +1,574 @@
+<!doctype html><meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><title>Syl’s Taste — Sylvia Liu</title>
+<style>
+  @font-face {
+    font-family: C;
+    src: url(cormorant-garamond.woff2);
+  }
+  @font-face {
+    font-family: D;
+    src: url(dm-sans.woff2);
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: #f4efe5;
+    color: #241f19;
+    font: 14px D;
+  }
+  header,
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    margin: 0 5vw;
+    border-bottom: 1px solid #bcb6aa;
+  }
+  header span {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font: 22px C;
+    letter-spacing: 0.08em;
+  }
+  header img {
+    height: 40px;
+  }
+  main {
+    width: min(90%, 1330px);
+    margin: auto;
+    display: grid;
+    grid-template-columns: 40% 55%;
+    justify-content: space-between;
+    align-items: center;
+    min-height: calc(100svh - 160px);
+    padding: 4vh 0;
+  }
+  h1 {
+    font: clamp(80px, 11vw, 168px)/0.94 C;
+    letter-spacing: -0.065em;
+    margin: 12px 0;
+  }
+  p {
+    font: clamp(19px, 2vw, 30px)/1.25 C;
+    max-width: 18em;
+    margin: 16px 0;
+  }
+  small {
+    letter-spacing: 0.08em;
+    color: #705b49;
+  }
+  button {
+    color: inherit;
+    cursor: pointer;
+    border: 0;
+    background: none;
+    font: inherit;
+    padding: 0;
+  }
+  #play {
+    padding: 12px 0;
+    border-bottom: 1px solid;
+  }
+  nav {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 10px;
+  }
+  nav button {
+    text-align: left;
+    padding: 6px 0;
+    font-size: clamp(12px, 1.1vw, 17px);
+  }
+  nav small {
+    margin-right: 9px;
+    font-size: 10px;
+  }
+  nav button.active,
+  nav button:hover {
+    color: #9d3422;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  #disc {
+    width: min(100%, 72svh);
+    margin: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      repeating-radial-gradient(#1119 0px, #eee1 1px, #0004 2px, #0003 3px),
+      conic-gradient(
+        #101010,
+        #353432 14%,
+        #111 23%,
+        #1c1b19 42%,
+        #111 50%,
+        #44413f 64%,
+        #111 73%,
+        #111
+      );
+    box-shadow:
+      0 18px 30px #37220e33,
+      0 3px 5px #37220e55,
+      inset 0 0 0 4px #131312;
+    cursor: grab;
+    touch-action: none;
+    position: relative;
+    user-select: none;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+  circle {
+    transition: stroke 0.18s;
+  }
+  #label {
+    position: absolute;
+    inset: 35%;
+    background: #8b3224;
+    color: #fff0d4;
+    border-radius: 50%;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    container-type: inline-size;
+    box-shadow:
+      inset 0 0 0 4px #932f24,
+      inset 0 0 0 5px #e1b39066;
+  }
+  #label b {
+    font: italic 14cqw C;
+    max-width: 85cqw;
+    line-height: 0.95;
+  }
+  #label span {
+    font-size: 6cqw;
+    letter-spacing: 0.1em;
+  }
+  #label i {
+    display: block;
+    border-radius: 50%;
+    width: 6cqw;
+    height: 6cqw;
+    background: #f4efe5;
+    margin: 6cqw auto;
+    box-shadow: inset 1px 2px 2px #0008;
+  }
+  footer {
+    border-top: 1px solid #bcb6aa;
+    border-bottom: 0;
+    gap: 12px;
+    font-size: 12px;
+  }
+  @media (max-width: 760px) {
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 24px;
+    }
+    article {
+      display: contents;
+    }
+    nav {
+      order: 3;
+      margin: 0;
+    }
+    #disc {
+      width: min(82vw, 420px);
+    }
+    header span {
+      font-size: 17px;
+    }
+    header {
+      font-size: 12px;
+    }
+    p {
+      margin: 8px 0;
+    }
+    footer {
+      flex-wrap: wrap;
+    }
+  }
+  body {
+    background: radial-gradient(
+      ellipse at 72% 44%,
+      #28324c 0,
+      #101627 37%,
+      #070a12 78%
+    );
+    color: #e2e5f0;
+  }
+  header,
+  footer {
+    border-color: #aab6df38;
+  }
+  header img {
+    filter: invert(1);
+  }
+  small,
+  footer {
+    color: #adb6d1;
+  }
+  h1 {
+    font-size: clamp(52px, 8.3vw, 124px);
+    letter-spacing: -0.055em;
+  }
+  p {
+    color: #c3c9dd;
+  }
+  nav button.active,
+  nav button:hover {
+    color: #b6acff;
+  }
+  #disc {
+    background: #050608;
+    box-shadow:
+      0 18px 38px #000b,
+      0 3px 6px #000c,
+      0 0 0 1px #bcc9ed55;
+  }
+  #disc {
+    overflow: hidden;
+  }
+  canvas {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+  #disc:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: repeating-conic-gradient(
+      from var(--light, -52deg),
+      transparent 0deg,
+      #9db6ff11 18deg,
+      #ccd7ff42 32deg,
+      #eff7ff16 39deg,
+      transparent 65deg,
+      #8795ee11 107deg,
+      transparent 126deg,
+      transparent 180deg
+    );
+    pointer-events: none;
+    mask: radial-gradient(closest-side, transparent 30%, black 31%);
+    mix-blend-mode: screen;
+  }
+  #label {
+    background: radial-gradient(
+      ellipse at 22% 10%,
+      #48396b,
+      #281e49 55%,
+      #16112d
+    );
+    color: #e4e6fa;
+    box-shadow:
+      0 0 0 2px #050511,
+      inset 0 0 0 1px #a7a8d677,
+      inset 0 0 0 5px #21183b,
+      inset 0 0 0 6px #9194c355;
+    display: block;
+    overflow: hidden;
+  }
+  #label > * {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 82%;
+    margin: 0;
+  }
+  #label span {
+    top: 23%;
+    font-size: 6cqw;
+    letter-spacing: 0.24em;
+  }
+  #label i {
+    top: 47%;
+    background: #111528;
+    box-shadow:
+      inset 1px 2px 4px #000,
+      0 1px 1px #cfdaff99;
+  }
+  #label b {
+    top: 61%;
+    font-size: 13cqw;
+  }
+  #label:before {
+    content: "B　 　　 　 33⅓";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font: 5cqw D;
+    white-space: pre;
+    color: #c5c8ee;
+    background: repeating-radial-gradient(
+      closest-side,
+      transparent 0 48%,
+      #b9bee733 48.5%,
+      transparent 50% 100%
+    );
+  }
+  #label:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    display: none;
+  }
+  @media (max-width: 760px) {
+    h1 {
+      font-size: 16vw;
+    }
+    nav button {
+      padding: 10px 0;
+    }
+  }
+  #label {
+    background: linear-gradient(
+      130deg,
+      #120d29,
+      #4a3281 30%,
+      #21143f 53%,
+      #130d2a 78%,
+      #54429b
+    );
+    box-shadow:
+      0 0 0 2px #050511,
+      inset 0 0 0 1px #9486cc77;
+    isolation: isolate;
+    text-shadow: 0 1px 4px #11072d;
+  }
+  #label:after {
+    display: block;
+    z-index: -1;
+    inset: -25%;
+    transform: translateX(var(--shift, 0%)) rotate(-24deg);
+    transition: transform 0.7s ease-out;
+    background:
+      radial-gradient(
+        ellipse 80% 46% at 52% 2%,
+        transparent 58%,
+        #120829aa 78%,
+        #7054b4 97%,
+        #b1a1ef 102%,
+        #5a409d 109%,
+        transparent 130%
+      ),
+      radial-gradient(
+        ellipse 76% 50% at 34% 99%,
+        #140e2d 48%,
+        #4a3187 73%,
+        #9986e4 86%,
+        #4a3290 94%,
+        #211144 113%,
+        transparent 133%
+      );
+  }
+  #label:before {
+    background: none;
+  }
+  #label b,
+  #label span {
+    color: #f1efff;
+  }
+</style>
+<header>
+  <span><img src="cat.svg" />SYLVIA LIU</span>Side B　 /　 Music
+</header>
+<main>
+  <article>
+    <section>
+      <small>Personal listening notes　 /　 Vol. 01</small>
+      <h1>Syl’s Taste</h1>
+      <p>I’ll listen to anything. Jazz, R&amp;B and soul are my staples.</p>
+      <button id="play">▶　Play Jazz</button>
+    </section>
+    <nav></nav>
+  </article>
+  <div id="disc">
+    <canvas></canvas><svg viewBox="-250 -250 500 500"></svg>
+    <div id="label"><span>SYLVIA LIU</span><i></i><b>Jazz</b></div>
+  </div>
+</main>
+<footer>
+  <span>Listening notes　 /　 12 grooves</span
+  ><span>Drag to spin　 ·　 Tap a groove to listen</span>
+</footer>
+<script>
+  const vinyl = document.querySelector("canvas"),
+    c = vinyl.getContext("2d"),
+    N = 1800;
+  vinyl.width = vinyl.height = N;
+  let seed = 72;
+  function rand() {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  }
+  let px = c.createImageData(N, N),
+    v = px.data;
+  for (let y = 0, i = 0; y < N; y++)
+    for (let x = 0; x < N; x++, i += 4) {
+      let a = Math.atan2(y - 900, x - 900),
+        r = Math.hypot(x - 900, y - 900) / 3.6;
+      if (r > 250 || r < 74) continue;
+      let d = (241.75 - r) / 13.5,
+        f = d - Math.floor(d),
+        q = Math.sin(2 * a + 1.35 + 0.013 * Math.sin(r)),
+        l =
+          Math.exp(-12 * q * q) +
+          0.34 * Math.exp(-3 * q * q) +
+          0.22 * Math.cos(4 * a + 0.4);
+      let g =
+        Math.sin(r * 6.1 + 0.65 * Math.sin(1.4 * r) + 0.12 * Math.sin(a * 5)) +
+        0.55 * Math.sin(r * 3.72);
+      let t =
+        18 +
+        4 * Math.sin(r * 0.82) +
+        3 * Math.sin(r * 2.1) +
+        g * 6 +
+        (rand() - 0.5) * 12 +
+        (40 + g * 20) * l;
+      if (f < 0.093 || r < 80 || r > 242) t = 6 + l * 18;
+      if (f < 0.021 || r > 248.6) t = 35 + 67 * l;
+      if (r > 245 && r < 248) t = 8 + l * 8;
+      v[i] = t * 0.91;
+      v[i + 1] = t * 0.96 + 1;
+      v[i + 2] = t * 1.07 + 4;
+      v[i + 3] = 255;
+    }
+  c.putImageData(px, 0, 0);
+  const genres = [
+    "Jazz",
+    "R&B",
+    "Soul",
+    "Rock",
+    "Funk",
+    "Indie & Alternative",
+    "Folk & Traditional",
+    "Classical",
+    "Blues",
+    "Musical Theatre",
+    "Experimental",
+    "Everything Else",
+  ];
+  let sel = 0,
+    angle = 0,
+    drag,
+    svg = document.querySelector("svg"),
+    nav = document.querySelector("nav");
+  const player = new Audio(),
+    tracks = [
+      "audio/01-jazz.mp3",
+      "audio/02-rnb.mp3",
+      "audio/03-soul.mp3",
+      "audio/04-rock.mp3",
+      "audio/05-funk.mp3",
+      "audio/06-alternative.mp3",
+      "audio/07-folk.mp3",
+      "audio/08-classical.mp3",
+      "audio/09-blues.mp3",
+      "audio/10-musical.mp3",
+      "audio/11-experimental.mp3",
+      "audio/12-everything-else.mp3",
+    ];
+  genres.forEach((name, k) => {
+    svg.innerHTML +=
+      '<circle cx="0" cy="0" r="' +
+      (235 - k * 13.5) +
+      '" fill="none" stroke-width=".85" pathLength="100" stroke-dasharray="' +
+      (k < 3 ? 96 - 3 * k : 86) +
+      ' 100" transform="rotate(' +
+      k * 137 +
+      ')"/>';
+    let b = document.createElement("button");
+    b.innerHTML =
+      "<small>" + String(k + 1).padStart(2, "0") + "</small>" + name;
+    b.onmouseenter = () => highlight(k);
+    b.onclick = () => listen(k);
+    nav.append(b);
+  });
+  function highlight(n) {
+    [...svg.children].forEach((c, i) => {
+      c.style.stroke = i === n ? "#d1d9ff" : "transparent";
+      nav.children[i].classList.toggle("active", i === n);
+    });
+    let title = document.querySelector("b");
+    title.textContent = genres[n];
+    title.style.fontSize = genres[n].length > 10 ? "8cqw" : "13cqw";
+  }
+
+  function status() {
+    play.textContent = (player.paused ? "▶　Play " : "Ⅱ　Pause ") + genres[sel];
+  }
+  player.onpause = player.onplaying = player.onended = status;
+  play.onclick = () => (player.paused ? listen(sel) : player.pause());
+  function listen(k) {
+    player.pause();
+    sel = k;
+    highlight(k);
+    player.src = tracks[k];
+    player.play().catch((e) => {
+      if (e.name != "AbortError") play.textContent = "Retry · " + genres[k];
+    });
+    if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+      vinyl.style.transition = svg.style.transition = "transform 1.6s ease-out";
+      vinyl.style.transform = svg.style.transform =
+        "rotate(" + (angle += 70) + "deg)";
+    }
+  }
+  function point(e) {
+    let r = disc.getBoundingClientRect(),
+      x = e.clientX - r.left - r.width / 2,
+      y = e.clientY - r.top - r.height / 2;
+    return [
+      (Math.atan2(y, x) * 180) / Math.PI,
+      (Math.hypot(x, y) * 500) / r.width < 80
+        ? sel
+        : Math.max(
+            0,
+            Math.min(
+              11,
+              Math.round((235 - (Math.hypot(x, y) * 500) / r.width) / 13.5),
+            ),
+          ),
+    ];
+  }
+  disc.onpointerdown = (e) => {
+    disc.setPointerCapture(e.pointerId);
+    drag = point(e)[0];
+    vinyl.style.transition = svg.style.transition = "none";
+  };
+  disc.onpointermove = (e) => {
+    let [a, k] = point(e);
+    label.style.setProperty("--shift", Math.cos((a * Math.PI) / 180) * 8 + "%");
+    disc.style.setProperty(
+      "--light",
+      -52 + Math.sin((a * Math.PI) / 180) * 9 + "deg",
+    );
+    highlight(k);
+    if (drag != null) {
+      angle += a - drag;
+      drag = a;
+      vinyl.style.transform = svg.style.transform = "rotate(" + angle + "deg)";
+    }
+  };
+  disc.onpointerup = (e) => {
+    drag = null;
+    listen(point(e)[1]);
+  };
+  disc.onpointercancel = () => (drag = null);
+  nav.onmouseleave = disc.onpointerleave = () => highlight(sel);
+  highlight(0);
+</script>
