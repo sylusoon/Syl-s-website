@@ -241,7 +241,7 @@ const SITE = {
     {n:'09',zh:'美国国旗之间的一块“停止仇恨亚裔”标语。',x:'X-T5 · 24mm · f/5.6 · 1/500 · ISO 160',w:960,h:640,alt:"A “Stop Asian hate” sign among American flags."},
     {n:'10',zh:'一只举向天空的拳头，远处是市政厅。',x:'X-T5 · 24mm · f/5.6 · 1/950 · ISO 160',w:960,h:640,alt:"A raised fist against the sky, City Hall in the distance."},
     {n:'11',zh:'市政厅附近，一块关于仁慈与残忍的手写标语。',x:'X-T5 · 25mm · f/5.6 · 1/420 · ISO 160',w:960,h:640,alt:"A handwritten sign about mercy and cruelty, held up near City Hall."}]},
-  {slug:'garden',date:'2.23.2025',place:'',placeZh:'',tags:['portrait'],cover:5,title:'Aloeswood Incense: The First Brazier',titleZh:'第一炉香',dek:'Portraits · 2.23.2025',dekZh:'人像 · 2.23.2025',intro:'Portraits I took of a friend in a qipao, in a Chinese garden. Mostly black and white, with a few frames in color at the end.',introZh:'我给朋友拍的一组人像，她穿着旗袍，在一座中式园林里。大部分是黑白，最后几张是彩色。',gear:'Ricoh GR II · Fujifilm X-T5',images:[
+  {slug:'garden',credit:{t:'Model: my friend Kaiyi Pan :)',tZh:'模特：我的朋友 Kaiyi Pan :)'},date:'2.23.2025',place:'',placeZh:'',tags:['portrait'],cover:5,title:'Aloeswood Incense: The First Brazier',titleZh:'第一炉香',dek:'Portraits · 2.23.2025',dekZh:'人像 · 2.23.2025',intro:'Portraits I took of a friend in a qipao, in a Chinese garden. Mostly black and white, with a few frames in color at the end.',introZh:'我给朋友拍的一组人像，她穿着旗袍，在一座中式园林里。大部分是黑白，最后几张是彩色。',gear:'Ricoh GR II · Fujifilm X-T5',images:[
     {n:'01',zh:"她穿着黑色旗袍站在圆形月洞门旁，地上落着花格窗的影子。",x:'',w:670,h:960,alt:"Full length, she stands in a black qipao beside a round moon gate, latticed shadows on the floor."},
     {n:'02',zh:"她坐在亭子里，越过栏杆望向光里。",x:'',w:960,h:635,alt:"Seated in a pavilion, she looks out past the railing into the light."},
     {n:'03',zh:"她倚着栏杆托着下巴，两侧是深色的柱子。",x:'',w:960,h:720,alt:"She leans on the railing, chin on her hand, framed by dark pillars."},
@@ -254,7 +254,7 @@ const SITE = {
     {n:'10',zh:"彩色：她靠在亭子里，手扶着头发，光从树间透过来。",x:'GR II · 28mm · f/2.8 · 1/80 · ISO 100',w:720,h:960,alt:"Color: leaning in the pavilion, a hand in her hair, light through the trees."},
     {n:'11',zh:"彩色：她半身在柏树的阴影里，抬眼看向光。",x:'',w:640,h:960,alt:"Color: half in shade among the cypress, eyes lifted to the light."},
     {n:'12',zh:"彩色：柏树荫下的侧脸，一道光划过脸上。",x:'',w:640,h:960,alt:"Color: profile in the cypress shade, a line of light across her face."}]},
-  {slug:'ctrl-alt-me',date:'2.8.2026',place:'',placeZh:'',tags:['portrait','studio'],cover:6,title:'#CTRL+ALT+ME',titleZh:'#CTRL+ALT+ME',dek:'Studio · 2.8.2026',dekZh:'棚拍 · 2.8.2026',intro:'',introZh:'',gear:'',images:[
+  {slug:'ctrl-alt-me',credit:{t:'@UCLAFAST',u:'https://www.instagram.com/uclafast'},date:'2.8.2026',place:'',placeZh:'',tags:['portrait','studio'],cover:6,title:'#CTRL+ALT+ME',titleZh:'#CTRL+ALT+ME',dek:'Studio · 2.8.2026',dekZh:'棚拍 · 2.8.2026',intro:'',introZh:'',gear:'',images:[
       {n:'32',w:2000,h:1500,alt:'Studio portrait with an old television and a camcorder'},
     {n:'27',w:2400,h:2308,alt:'Studio portrait with an old television and a camcorder'},
     {n:'33',w:2400,h:1600,alt:'Studio portrait with an old television and a camcorder'},
@@ -270,7 +270,7 @@ const SITE = {
     {n:'17',w:2000,h:1430,alt:'Studio portrait with an old television and a camcorder'},
     {n:'23',w:1500,h:2000,alt:'Studio portrait with an old television and a camcorder'}
 ]},
-  {slug:'sex-and-the-city',date:'',place:'',placeZh:'',tags:['fashion'],cover:1,title:'Sex and the City',titleZh:'Sex and the City',dek:'',dekZh:'',intro:'',introZh:'',gear:'',images:[
+  {slug:'sex-and-the-city',credit:{t:'@UCLAFAST',u:'https://www.instagram.com/uclafast'},date:'3.2026',place:'',placeZh:'',tags:['fashion'],cover:1,title:'Sex and the City',titleZh:'Sex and the City',dek:'',dekZh:'',intro:'',introZh:'',gear:'',images:[
     {n:'01',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'},
     {n:'02',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'},
     {n:'03',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'},
@@ -285,7 +285,7 @@ const SITE = {
     {n:'14',w:1800,h:2400,alt:'Fashion portrait on a palm-lined shopping street'},
     {n:'15',w:2400,h:1800,alt:'Fashion portrait on a palm-lined shopping street'}
 ]},
-  {slug:'covert',date:'',place:'',placeZh:'',tags:['fashion'],cover:4,title:'COVERT',titleZh:'COVERT',dek:'',dekZh:'',intro:'',introZh:'',gear:'',images:[
+  {slug:'covert',credit:{t:'@UCLAFAST',u:'https://www.instagram.com/uclafast'},date:'5.2026',place:'',placeZh:'',tags:['fashion'],cover:4,title:'COVERT',titleZh:'COVERT',dek:'',dekZh:'',intro:'',introZh:'',gear:'',images:[
     {n:'01',w:2000,h:1500,alt:'Fashion portrait in navy against a concrete wall'},
     {n:'02',w:2000,h:1500,alt:'Fashion portrait in navy against a concrete wall'},
     {n:'03',w:2000,h:1500,alt:'Fashion portrait in navy against a concrete wall'},
@@ -302,7 +302,7 @@ const SITE = {
     {n:'26',w:2000,h:1500,alt:'Fashion portrait in navy against a concrete wall'},
     {n:'16',w:2000,h:1500,alt:'Fashion portrait in navy against a concrete wall'}
 ]},
-  {slug:'red-studio',date:'',place:'',placeZh:'',tags:['portrait','studio'],cover:0,title:'Mouthpiece',titleZh:'Mouthpiece',dek:'',dekZh:'',intro:'',introZh:'',gear:'',images:[
+  {slug:'red-studio',credit:{t:'@UCLAFPS',u:'https://www.instagram.com/uclafps'},date:'11.2025',place:'',placeZh:'',tags:['portrait','studio'],cover:0,title:'Mouthpiece',titleZh:'Mouthpiece',dek:'',dekZh:'',intro:'',introZh:'',gear:'',images:[
     {n:'01',w:1333,h:2000,alt:'Studio portrait against a red backdrop'},
     {n:'02',w:1305,h:2000,alt:'Studio portrait against a red backdrop'},
     {n:'03',w:2000,h:1316,alt:'Studio portrait against a red backdrop'},
