@@ -28,7 +28,6 @@ function placeholder(text,sub='Approved media to be added'){return `<div class="
 function showAbout(){page('about',`<div class="draft">About / Draft copy</div>${SITE.about.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}<div class="rule"></div><h2>My Journey</h2><div class="journey">${SITE.journey.map(j=>`<article><h3>${esc(j.title)}</h3><p>${esc(j.text)}</p></article>`).join('')}</div><div class="rule"></div><h2>What guides me</h2><div class="values"><article><h3>Connection.</h3><p>To build genuine relationships with people.</p></article><article><h3>Curiosity.</h3><p>To keep asking how the world works.</p></article><article><h3>Courage.</h3><p>To take thoughtful risks, even when the outcome is uncertain.</p></article></div>`,'',null,SITE.about.intro)}
 function showWork(slug){if(slug){const c=SITE.work.find(w=>w.slug===slug);if(!c)return notFound();page('work',`<a class="back" href="#/work">← All selected work</a><p class="draft">${esc(c.status)}</p><p>This case is awaiting review. No unapproved claims, internal metrics or company materials have been published.</p><div class="rule"></div>${['Context','Problem','My role','Approach & key decisions','Evidence & outcome','Reflection'].map(t=>`<h2>${t}</h2><p>${esc(c[t]||'To be completed.')}</p>`).join('')}`,'work-page',c.title,c.category);return}page('work',`<p>Selected explorations in product, strategy, and business. Case studies will be added as the work is reviewed.</p><nav class="index-list" aria-label="Work case studies">${indexRows(SITE.work.map((w,i)=>({num:String(i+1).padStart(2,'0'),label:w.title,subtitle:w.status,href:'#/work/'+w.slug})))}</nav>`,'work-page')}
 function showSoula(){page('soula',`${placeholder('SouLA / stage & team photography')}<div class="metric"><strong>${esc(SITE.soula.headline)}</strong><span>${esc(SITE.soula.metric)}</span></div><div class="draft">Audience scope and measurement date pending confirmation.</div><p>Music, collective creation, and the work of building a community.</p><div class="section-grid">${SITE.soula.sections.map(s=>`<article><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></article>`).join('')}</div>${SITE.soula.footnote?`<p class="footnote">${esc(SITE.soula.footnote)}</p>`:''}`)}
-function bindLightbox(series){let d=document.getElementById('lightbox'),i=0,trigger;function set(n){i=(n+series.images.length)%series.images.length;let p=series.images[i];d.querySelector('img').src=p.src;d.querySelector('img').alt=p.alt||'Photograph';d.querySelector('#photo-caption').textContent=p.caption||`${i+1} / ${series.images.length}`}main.querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>{trigger=b;set(+b.dataset.photo);d.showModal();d.querySelector('[data-close]').focus()}));d.querySelector('[data-prev]').onclick=()=>set(i-1);d.querySelector('[data-next]').onclick=()=>set(i+1);d.querySelector('[data-close]').onclick=()=>d.close();d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')set(i-1);if(e.key==='ArrowRight')set(i+1)});d.addEventListener('close',()=>trigger?.focus())}
 function showCuriosities(){page('curiosities',`<div class="empty"><div class="ring" aria-hidden="true"></div><h1>Still unfolding.</h1><p>To be discovered.</p></div>`,'',false)}
 function showConnect(){page('connect',`<p>If our paths resonate, I’d love to hear from you.</p><div class="connect-links"><a href="mailto:${esc(SITE.email)}"><div>Email<br><span>${esc(SITE.email)}</span></div>↗</a><a href="${esc(SITE.linkedin)}" target="_blank" rel="noopener noreferrer"><div>LinkedIn<br><span>Connect with Sylvia</span></div>↗</a>${SITE.instagram?`<a href="https://www.instagram.com/${encodeURIComponent(SITE.instagram)}/" target="_blank" rel="noopener noreferrer"><div>Instagram<br><span>@${esc(SITE.instagram)}</span></div>↗</a>`:''}</div>`,'', 'Perhaps our paths will cross.','An open harbor.')}
 function notFound(){main.innerHTML='<article class="page"><h1>Uncharted.</h1><p>This destination does not exist.</p><a class="back" href="#/">← Back to map</a></article>'}
@@ -40,13 +39,14 @@ const FIN='<i class="fin" aria-hidden="true"></i>';
 const chapterNo=id=>ROMAN[SITE.sections.findIndex(s=>s.id===id)]||'';
 const chLabel=id=>chapterNo(id);
 /* Chinese: keep each word on one line (e.g. never 加|州) */
+const segDom=root=>{if(!root||SL_LANG()!=='zh'||!window.Intl?.Segmenter)return;const S=new Intl.Segmenter('zh',{granularity:'word'}),w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!/[\u4e00-\u9fff]/.test(n.data))return;const f=document.createDocumentFragment();for(const x of S.segment(n.data)){if(x.isWordLike&&x.segment.length>1){const s=document.createElement('span');s.className='nw';s.textContent=x.segment;f.append(s)}else f.append(x.segment)}n.replaceWith(f)})};
 const seg=t=>{if(SL_LANG()!=='zh'||!window.Intl?.Segmenter)return esc(t);return [...new Intl.Segmenter('zh',{granularity:'word'}).segment(t)].map(x=>x.isWordLike&&x.segment.length>1?`<span class="nw">${esc(x.segment)}</span>`:esc(x.segment)).join('')};
 function bookNight(){let j=false;try{j=localStorage.getItem('sl-jour')==='1'}catch(e){}document.documentElement.classList.toggle('jour',j);return j}
-function chapter(id,{title,dek,dekHtml,rc,body,sub}){
+function chapter(id,{title,dek,dekHtml,rc,body,sub,back}){
   const s=sec(id),i=SITE.sections.findIndex(x=>x.id===id),next=SITE.sections[(i+1)%SITE.sections.length],n=chapterNo(id);
   const jour=bookNight();
   main.innerHTML=`<article class="book" data-ch="${esc(id)}">
-  <div class="rh"><a class="back" href="#/">← <span>Back to Syl's Universe</span></a><span class="rc">${esc(rc||s.label)}</span>
+  <div class="rh"><a class="back" href="${back?back[0]:'#/'}">← <span>${back?esc(back[1]):"Back to Syl's Universe"}</span></a><span class="rc">${esc(rc||s.label)}</span>
     <span class="rr"><button class="jn" type="button" aria-label="Switch between night and day pages"><span class="${jour?'':'on'}">${T('Night','夜')}</span> · <span class="${jour?'on':''}">${T('Day','昼')}</span></button><span class="folio">${n}${sub?'.'+esc(sub):''}</span></span></div>
   <header class="chead"><p class="cno dev">${chLabel(id)}</p><h1 class="dev">${esc(title||s.label)}</h1>${dekHtml||`<p class="cdek dev">${esc(dek||s.subtitle)}</p>`}<div class="orn dev" aria-hidden="true">⁂</div></header>
   <div class="cbody">${body}</div>
@@ -120,20 +120,134 @@ function bookMusic(){
     <div class="run dev"><p><b>${T('Repertoire &amp; recordings.','曲目与录音。')}</b> ${T('To be added.','待补充。')}${FIN}</p></div>
     ${s.footnote?`<blockquote class="epi dev">“${esc(s.footnote)}”</blockquote>`:''}</div>`});
 }
+/* Through My Lens, hung as an exhibition. The chapter is the lobby: one room per series,
+   each shown by its cover with a wall label. A room is a sequenced hang (varied scale and
+   placement, museum labels beside the work), a contact sheet in a vitrine, and a viewer. */
+const LENS_HANG=['hero','right','left','pair','small','wide','pair','right','small','left'];
+const lensSrc=(x,n,w)=>`photos/lens/${x.slug}/${n}-${w}.webp`;
+const lensImg=(x,im,sizes,lazy=1)=>`<img ${lazy?'loading="lazy" ':''}decoding="async" src="${lensSrc(x,im.n,960)}" srcset="${lensSrc(x,im.n,960)} 960w, ${lensSrc(x,im.n,2000)} 2000w" sizes="${sizes}" width="${im.w}" height="${im.h}" alt="${esc(im.alt)}">`;
+const lensExp=im=>{const p=(im.x||'').split(' · ');return p.length>2?[`${p[0]}, ${p[1]}`,p.slice(2).join(', ')]:[im.x||'','']};
+function lensStrip(x){
+  const fr=x.images.map((im,i)=>`<button type="button" class="fr" data-photo="${i}" aria-label="${T('Open frame '+(i+1),'查看第 '+(i+1)+' 帧')}"><span class="fx">${lensImg(x,im,'180px')}</span><i>${i+1}<b>▸</b>${i+1}A</i></button>`).join('');
+  return `<div class="strip" style="--n:${x.images.length}"><span class="edge" aria-hidden="true">SYL ${esc(x.slug.toUpperCase())} ${esc(x.date||'')}</span><div class="strip-in">${fr}</div></div>`;
+}
+function lensWork(x,i,cls){const im=x.images[i];return `<figure class="work ${cls}${im.h>im.w?' tall':''}"><button type="button" data-photo="${i}" aria-label="${T('View plate','查看第')} ${i+1}${T('',' 幅')}">${lensImg(x,im,cls==='hero'||cls==='wide'?'(max-width:700px) 100vw, 1200px':'(max-width:700px) 100vw, 760px')}</button></figure>`}
+function lensHang(x){
+  const H=x.hang||LENS_HANG,N=x.images.length,out=[];let i=0,k=0;
+  while(i<N){let h=i===0?'hero':H[k++%H.length];if(h==='hero'&&i>0)h='wide';
+    if(h==='pair'&&i+1<N){out.push(`<div class="bay pair dev">${lensWork(x,i,'pa')}${lensWork(x,i+1,'pb')}</div>`);i+=2}
+    else{out.push(`<div class="bay dev ${h==='pair'?'wide':h}">${lensWork(x,i,h==='pair'?'wide':h)}</div>`);i++}}
+  return out.join('');
+}
 function bookLens(slug){
-  const ph=(x,n,w)=>`photos/lens/${x.slug}/${n}-${w}.webp`;
-  const img=(x,im,lazy=1)=>`<img ${lazy?'loading="lazy" ':''}decoding="async" src="${ph(x,im.n,960)}" srcset="${ph(x,im.n,960)} 960w, ${ph(x,im.n,2000)} 2000w" sizes="(max-width:640px) 100vw, 540px" width="${im.w}" height="${im.h}" alt="${esc(im.alt)}">`;
+  const ME=(k,a,sz)=>`<img loading="lazy" decoding="async" src="photos/lens/me/${k}-640.webp" srcset="photos/lens/me/${k}-640.webp 640w, photos/lens/me/${k}-1400.webp 1400w" sizes="${sz}" alt="${a}">`;
+  if(slug==='obscura'){
+    chapter('lens',{title:'Obscura',dek:T('Artist statement · 2027 WACsmash','创作理念 · 2027 WACsmash'),back:['#/lens',T('Through My Lens','摄影')],body:`<article class="lens-read dev">${SITE.lensStatement||''}</article><p class="lens-back dev"><a href="#/lens">← ${T('Back to the photographs','回到摄影')}</a></p>${endcat}`});return;
+  }
   if(slug){
     const x=SITE.photos.find(s=>s.slug===slug);if(!x)return bookNotFound();
-    chapter('lens',{title:T(x.title,x.titleZh),dek:T(x.dek,x.dekZh),sub:SITE.photos.indexOf(x)+1,body:`<div class="col"><a class="sback dev" href="#/lens">← ${T('Through My Lens','摄影')}</a><div class="prose plain dev"><p>${T(x.intro,x.introZh)}</p></div><p class="gear dev">${esc(x.gear)} · ${x.images.length} ${T('frames','帧')}</p></div>
-      <div class="sheet">${x.images.map((im,i)=>`<figure class="dev"><button type="button" data-photo="${i}" aria-label="${T('Open photograph','查看照片')} ${i+1}">${img(x,im)}</button></figure>`).join('')}</div>${endcat}
-      <dialog id="lightbox"><img alt=""><div class="controls"><button data-prev aria-label="Previous photograph">←</button><span id="photo-caption"></span><button data-next aria-label="Next photograph">→</button><button data-close aria-label="Close">×</button></div></dialog>`});
-    bindLightbox({images:x.images.map(im=>({src:ph(x,im.n,2000),alt:im.alt}))});
-    return;
+    const cr=x.credit?(x.credit.u?`<a href="${esc(x.credit.u)}" target="_blank" rel="noopener">${esc(x.credit.t)}</a>`:esc(T(x.credit.t,x.credit.tZh||x.credit.t))):'',dl=[esc([x.date,x.place].filter(Boolean).join(' · ')),cr].filter(Boolean).join(' · ');
+    chapter('lens',{title:T(x.title,x.titleZh),dekHtml:dl?`<p class="cdek dev s-dek">${dl}</p>`:' ',sub:SITE.photos.indexOf(x)+1,back:['#/lens',T('Through My Lens','摄影')],body:`<div class="hang">${lensHang(x)}</div>
+      <div class="vitrine dev">${lensStrip(x)}</div>${endcat}
+      ${lensDialog(x)}`});
+    lensViewer(x);return;
   }
-  const R=['i','ii','iii'],plates=R.map((r,i)=>{const x=SITE.photos[i];if(!x)return `<figure><div>${T('Coming soon','即将呈现')}</div><figcaption>${T('Plate','图版')} ${r}</figcaption></figure>`;const c=x.images[x.cover||0];return `<figure><a class="cover" href="#/lens/${esc(x.slug)}">${img(x,c,0)}</a><figcaption><a href="#/lens/${esc(x.slug)}">${T(x.title,x.titleZh)}</a><small>${T(x.dek,x.dekZh)}</small></figcaption></figure>`}).join('');
-  chapter('lens',{dek:"See u in Syl's lens",body:`<div class="col"><div class="prose plain dev"><p>${T('I shoot both film and digital. The lens is my other eye. I brought eight cameras with me to LA. I love fashion photography, and I love humanist street photography just as much.','我既做胶片也做digital摄影。镜头是我的另外一只眼睛。我带了8个相机来LA。我喜欢时尚摄影，也喜欢人文扫街。')}</p><p>${T('When I go out without a camera, I blink. That is the brain’s own CMOS and shutter, keeping every precious memory in my heart for as long as it can.','没带相机出门时，我会眨眨眼睛，这是人脑的cmos和快门，尽可能地让一切珍贵的记忆留在我的心中。')}</p></div>
-    <div class="plates dev">${plates}</div>${endcat}</div>`});
+  const P=SITE.photos;
+  const clusters=P.map((x,r)=>{const L=lensCluster(x,r),n=x.images.length,href=`#/lens/${esc(x.slug)}`;
+    const prints=L.items.map(o=>{const im=x.images[o.i];return `<a class="print" href="${href}" tabindex="-1" style="--x:${o.d.x}%;--y:${o.d.y}%;--w:${o.d.w}%;--mx:${o.m.x}%;--my:${o.m.y}%;--mw:${o.m.w}%;--dl:${o.dl}s">${lensImg(x,im,'(max-width:700px) 40vw, 220px',0)}</a>`}).join('');
+    const meta=[x.date,x.place].filter(Boolean).join(' · ');
+    return `<section class="cluster dev" id="s-${esc(x.slug)}" style="--ar:${L.d.ar};--mar:${L.m.ar};--cy:${L.d.cy}%;--mcy:${L.m.cy}%">${prints}<a class="c-label" href="${href}"><span class="c-t${T(x.title,x.titleZh).length<=24?' one':''}">${esc(T(x.title,x.titleZh))}</span>${meta?`<span class="c-m">${esc(meta)}</span>`:''}${x.credit?`<span class="c-m c-cr">${esc(T(x.credit.t,x.credit.tZh||x.credit.t))}</span>`:''}<span class="c-n">${T(n+' photographs',n+' 张')}</span></a></section>`}).join('');
+  const lo=SITE.lensLoose?.images?.length?SITE.lensLoose:null;
+  const loose=lo?`<section class="loose" id="s-loose" aria-label="${T('Untitled','无题')}">${lo.images.map((im,i)=>`<button type="button" class="lp dev" data-photo="${i}" style="--ar:${(im.w/im.h).toFixed(3)}">${lensImg(lo,im,'(max-width:700px) 50vw, 400px')}</button>`).join('')}</section>`:'';
+  const marks=[...P.map(x=>['s-'+x.slug,T(x.title,x.titleZh)]),...(lo?[['s-loose',T('Untitled','无题')]]:[])];
+  const intro=!lensSeen;lensSeen=true;
+  chapter('lens',{title:T('My Intimate Other Eye','我亲密的另一只眼睛'),dek:"See u in Syl's lens",body:`<div class="eye-row dev"><div class="lens-intro">${T(`<p>The lens has always been my closest friend.<br>I sometimes leave home without a handbag, a coat, even a credit card, but never without at least one camera. I shoot digital more often, yet I love film more: developing and scanning a roll feels like opening a private tin of canned memories. I am the nostalgic type, devoted to things vintage and old-school. Fashion portraits and event photography are my side quests; street photography is how I observe the world and engage with it.<br>In January 2027, before I graduate, I will show my photographs for the first time as a Virtual Artist at UCLA’s <a href="https://www.instagram.com/wacsmash" target="_blank" rel="noopener">2027 WACsmash</a> exhibition “Obscura”, and I don’t think it will be the last time. If you are curious, you can read the artist statement <a class="lens-more" href="#/lens/obscura">here</a>. I believe anyone who wants to express something and keeps making work is already a creator, no training required.</p>`,`<p>镜头一直是我最亲密的朋友。<br>出门时我偶尔忘记带手袋，外套，甚至信用卡，但不会忘记携带至少一部相机。我较频繁地使用数码，但更加喜欢胶片，冲扫时如同启封一听私密的记忆罐头——我是很念旧的类型，执着于复古和老派的东西。时尚人像与活动摄影是我的支线副业，人文扫街是我观察世界并与之交互的方式。<br>2027年1月，我会在毕业前以 Virtual Artist 的身份在 UCLA 的 <a href="https://www.instagram.com/wacsmash" target="_blank" rel="noopener">2027 WACsmash</a> 展览“Obscura”上进行我的第一次摄影作品展出尝试，我想这不会是最后一次。如果对此感兴趣可以在<a class="lens-more" href="#/lens/obscura">此处</a>查看创作理念，我相信所有拥有表达意愿并坚持输出的人都已经是一位创作者，无需任何训练。</p>`)}</div>
+    <figure class="eye-lead">${ME('wink',T('Sylvia winking behind a compact film camera','Sylvia 举着胶片相机眨眼'),'(max-width:700px) 40vw, 260px')}</figure>
+    <p class="eye-cap">${T('I am more at home taking the picture than being in it.<br>I like observing, composing and capturing.','比起被拍摄，我更习惯做拍摄者。<br>喜欢观测、构建与捕获。')}</p></div>
+    <div class="clusters" aria-label="${T('Series','系列')}">${clusters}</div>${loose}<div class="ab-playlist lens-pl dev" aria-label="Playlist">${LENS_TRACKS.map(id=>`<iframe title="Spotify" src="https://open.spotify.com/embed/track/${id}?utm_source=generator&amp;theme=0" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`).join('')}</div>${endcat}
+    <nav class="bars" aria-label="${T('Sections','板块')}">${marks.map(([id,l])=>`<button type="button" data-go="${id}" aria-label="${esc(l)}"><i></i></button>`).join('')}</nav>${lo?lensDialog(lo):''}`});
+  if(lo){lensViewer(lo);lensRows()}
+  lensBars();
+  main.querySelectorAll('.eye-row .lens-intro,.eye-row .eye-cap').forEach(segDom);
+  const mb=main.querySelector('.lens-more');if(mb)mb.onclick=()=>{lensY=scrollY};
+  if(lensY!=null){const y=lensY;lensY=null;requestAnimationFrame(()=>scrollTo(0,y))}
+  if(intro)lensShutter();
+}
+/* The camera wakes: a sensor frame lights, a readout line sweeps it, the shutter curtains part,
+   and only then does the page develop, slowly. Plays once per visit. */
+var lensSeen=false,lensY=null;
+const LENS_TRACKS=['0jJMtodsNsGaQQZsn4PD8n','0tGWcbplNiSkw8RxhMPuMJ','15MUF6KnRsUQcvD43tZUVx'];
+function lensShutter(){
+  const art=main.querySelector('.book');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  art.classList.add('hold');
+  const o=document.createElement('div');o.className='cmos';o.setAttribute('aria-hidden','true');
+  o.innerHTML='<i class="cu t"></i><i class="cu b"></i><b class="sensor"><s></s></b><em class="cm-line">'+T('Press the shutter, or blink.','按下快门，或眨眨眼睛。')+'</em>';
+  document.body.appendChild(o);
+  o.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add('go')));
+  setTimeout(()=>{art.classList.remove('hold');art.classList.add('unfold')},2950);
+  setTimeout(()=>o.remove(),4100);
+}
+/* Each series hangs like prints pinned to a gallery wall: mixed orientations, all square to the wall,
+   packed loosely around the title card. Layout is seeded by the series so it never shuffles. */
+function lensCluster(x,r){
+  const imgs=x.images.slice(0,9);
+  let seed=[...x.slug].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7+r);
+  const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
+  function pack(o){
+    const placed=[],c={x:50-o.cw/2,y:-o.ch/2,w:o.cw,h:o.ch};
+    const hit=(a,b)=>a.x<b.x+b.w+o.g&&b.x<a.x+a.w+o.g&&a.y<b.y+b.h+o.g&&b.y<a.y+a.h+o.g;
+    imgs.forEach((im,i)=>{
+      const tall=im.h>im.w,w=tall?o.pw[0]+rnd()*o.pw[1]:o.lw[0]+rnd()*o.lw[1],h=w*im.h/im.w;
+      let best=null,bs=1e9;
+      for(let k=0;k<900;k++){
+        const b={x:rnd()*(100-w),y:(rnd()-.5)*o.span-h/2,w,h};
+        if(hit(b,c)||placed.some(p=>hit(b,p)))continue;
+        const dx=(b.x+w/2-50)/o.sx,dy=(b.y+h/2)/o.sy,s=Math.hypot(dx,dy)+rnd()*o.j;
+        if(s<bs){bs=s;best=b}
+      }
+      if(best)placed.push({...best,i});
+    });
+    const all=[...placed,c],y0=Math.min(...all.map(p=>p.y)),y1=Math.max(...all.map(p=>p.y+p.h)),H=y1-y0;
+    return {ar:(100/H).toFixed(4),cy:((-y0)/H*100).toFixed(2),
+      items:placed.map(p=>({i:p.i,x:p.x.toFixed(2),y:((p.y-y0)/H*100).toFixed(2),w:p.w.toFixed(2),cx:p.x+p.w/2-50,cy:p.y+p.h/2}))};
+  }
+  const d=pack({cw:46,ch:27,g:2.6,pw:[18,4],lw:[26,6],span:120,sx:1,sy:1,j:3});
+  const m=d;
+  const mi=new Map(m.items.map(p=>[p.i,p]));
+  const items=d.items.filter(p=>mi.has(p.i)).map(p=>({i:p.i,d:p,m:mi.get(p.i),dl:(.15+Math.hypot(p.cx,p.cy*1.4)/40).toFixed(2)}));
+  return {d,m,items};
+}
+function lensDialog(x){return `<dialog class="lv" aria-label="${T('Photograph viewer','照片查看器')}"><div class="lv-f"><img alt=""></div><button class="lv-p" data-prev aria-label="${T('Previous','上一张')}"><span>‹</span></button><button class="lv-n" data-next aria-label="${T('Next','下一张')}"><span>›</span></button><div class="lv-hud"><span class="lv-t">${esc(T(x.title,x.titleZh))}</span><span class="lv-c"></span><span class="lv-x"></span></div><button class="lv-close" data-close aria-label="${T('Close','关闭')}">×</button></dialog>`}
+/* Outline on the left edge, like a document's: one short bar per section, the one in view is lit. */
+/* Untitled wall: rows run the full width; each row holds the same count and its prints share one height. */
+function lensRows(){
+  const box=main.querySelector('.loose');if(!box)return;const items=[...box.querySelectorAll('.lp')];let last=0;
+  const lay=()=>{if(!box.isConnected){removeEventListener('resize',lay);return}
+    const w=box.clientWidth,per=w<520?2:w<900?3:w<1300?4:w<1800?5:6;if(per===last)return;last=per;
+    const rows=Math.ceil(items.length/per),base=Math.floor(items.length/rows),extra=items.length%rows;let k=0;
+    box.replaceChildren(...Array.from({length:rows},(_,r)=>{const d=document.createElement('div');d.className='lrow';d.append(...items.slice(k,k+=base+(r<extra?1:0)));return d}))};
+  addEventListener('resize',lay);lay();
+}
+function lensBars(){
+  const bars=[...main.querySelectorAll('.bars [data-go]')],secs=bars.map(b=>document.getElementById(b.dataset.go)),nav=main.querySelector('.bars');if(!nav)return;
+  const sm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  bars.forEach((b,i)=>b.onclick=()=>{const t=secs[i];if(!t)return;scrollTo({top:t.getBoundingClientRect().top+scrollY-110,behavior:sm?'auto':'smooth'})});
+  const tick=()=>{if(!nav.isConnected){removeEventListener('scroll',tick);return}
+    const mid=innerHeight*.45;let k=-1;secs.forEach((t,i)=>{if(t&&t.getBoundingClientRect().top<mid)k=i});
+    bars.forEach((b,i)=>{b.classList.toggle('on',i===k);b.setAttribute('aria-current',i===k?'true':'false')})};
+  addEventListener('scroll',tick,{passive:true});tick();
+}
+function lensViewer(x){
+  const d=main.querySelector('.lv'),img=d.querySelector('img'),N=x.images.length;let i=0,trigger,sx=null;
+  const pre=n=>{const im=x.images[(n+N)%N];new Image().src=lensSrc(x,im.n,2000)};
+  function set(n){i=(n+N)%N;const im=x.images[i];img.classList.remove('in');img.src=lensSrc(x,im.n,2000);img.alt=im.alt;img.onload=()=>img.classList.add('in');if(img.complete)img.classList.add('in');d.querySelector('.lv-c').textContent=`${i+1} / ${N}`;pre(i+1);pre(i-1)}
+  main.querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>{trigger=b;set(+b.dataset.photo);d.showModal();document.documentElement.classList.add('lv-open')}));
+  d.querySelector('[data-prev]').onclick=()=>set(i-1);d.querySelector('[data-next]').onclick=()=>set(i+1);d.querySelector('[data-close]').onclick=()=>d.close();
+  d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')set(i-1);if(e.key==='ArrowRight')set(i+1)});
+  d.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+  d.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)set(dx<0?i+1:i-1);sx=null});
+  d.addEventListener('close',()=>{document.documentElement.classList.remove('lv-open');trigger?.focus()});
 }
 function bookCuriosities(){
   chapter('curiosities',{body:`<div class="col">${prose([T('Some chapters are still being written. This one is kept open on purpose, for what has not yet come into focus.','有些章节还在书写。这一章特意留白，留给那些尚未清晰的事物。')])}</div>`});
