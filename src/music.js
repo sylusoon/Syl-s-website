@@ -33,6 +33,10 @@
     platforms:[['Instagram','Instagram','https://www.instagram.com/'+HANDLE+'/'],['YouTube','YouTube','https://www.youtube.com/@'+HANDLE],['Xiaohongshu','小红书'],['Douyin','抖音'],['Bilibili','B站'],['WeChat Channels','微信视频号'],['WeChat Official Account','公众号']],
     mail:['Collaborations','合作与咨询','soulaacappella@gmail.com']
   };
+  const INTRO=[
+    ['Making music is a core part of the value of the product called “Sylvia Liu”. I love the timbre of many instruments, but singing is what I do best: the human voice will always be the living instrument I play most naturally. I can’t simply call it a “hobby”. Ever since I was little, I have known I must live a life surrounded by music, as irreplaceable as salt is to cooking, as necessary as sodium ions are to keeping a body running.','音乐方面的创造是“Sylvia Liu”这一产品的重要价值。我钟爱许多乐器的音色，但最擅长唱歌，人的嗓音永远是我最得心应手的生物乐器。我无法将其简单地称之为“爱好”，而是自幼时起就知道自己必须过一种被音乐包围的生活。就像盐之于烹饪的不可替代性，如同钠离子对于人体维持正常运作的必要性。'],
+    ['The way a workaholic plays music is to run her a cappella group like a startup:','工作狂玩音乐的方式，是将自己的阿卡贝拉社团当成一家Startup来运作：']
+  ];
   const L=p=>T(p[0],p[1]);
   /* Chinese segmentation that keeps <br> and simple tags intact */
   const S=t=>t.split(/(<[^>]+>)/).map(x=>x.startsWith('<')?x:seg(x)).join('');
@@ -43,7 +47,7 @@
     const done=C.done.map(d=>`<li><div class="mu-dh"><b>${seg(T(d[0],d[1]))}</b><i>${esc(T(d[2],d[3]))}</i></div><p>${seg(T(d[4],d[5]))}</p></li>`).join('');
     const art=C.art.map(a=>`<p><b>${seg(T(a[0],a[1]))}</b> ${seg(T(a[2],a[3]))}</p>`).join('');
     const plats=C.platforms.map(p=>{const n=esc(T(p[0],p[1]));return p[2]?`<a href="${esc(p[2])}" target="_blank" rel="noopener noreferrer">${n}</a>`:`<span>${n}</span>`}).join(' <span class="mu-sep" aria-hidden="true">/</span> ');
-    chapter('music',{title:T('The salt, the punctuation and the vitamins of my life','我生活的盐、标点和维他命'),dek:T('Even a workaholic has to play music :D','工作狂也要玩音乐 :D'),body:`${window.SylTaste?SylTaste.markup():''}<div class="col mu">
+    chapter('music',{title:T('The salt and punctuation of my life','我生活的盐与标点'),dek:T('Even a workaholic has to play music :D','工作狂也要玩音乐 :D'),body:`${window.SylTaste?SylTaste.markup():''}<div class="col mu">
       <p class="mu-epi dev">${S(L(C.epi))}</p>
       ${photo('photos/music/stage.webp',1080,695,T('SouLA A Cappella on stage, arms raised, under the SouLA logo','SouLA A Cappella 在舞台上举手谢幕，背后是 SouLA 标志'),L(C.stageCap),'wide')}
       <h2 class="sh dev">SouLA A Cappella</h2>
@@ -62,6 +66,7 @@
       ${endcat}
     </div>`});
     const h=main.querySelector('.chead h1');if(h)h.innerHTML=seg(h.textContent);
+    const rt=main.querySelector('.tt-right');if(rt)rt.innerHTML=`<div class="mu-intro">${INTRO.map(p=>`<p>${seg(L(p))}</p>`).join('')}</div>`;
     window.SylTaste?.mount(main);
   }
   window.SylMusic={render,HANDLE};

@@ -103,3 +103,10 @@ html.jour .book .mu-taste :is(.a-rod,.a-cw,.a-piv){stroke:#8e8e94}html.jour .boo
 /* the long chapter title */
 .book[data-ch="music"] .chead h1{max-width:16em;font-size:clamp(26px,3.4vw,42px);line-height:1.12;text-wrap:balance;hyphens:none;-webkit-hyphens:none}
 .book[data-ch="music"] .chead h1 .nw{white-space:nowrap}
+
+/* right column: Sylvia's words */
+.book .mu-taste .tt-right{align-self:center}
+.book .mu-intro p{margin:0 0 18px;text-align:left;hyphens:none;-webkit-hyphens:none;text-wrap:pretty;font-size:18px;line-height:1.75}
+html:lang(zh-Hans) .book .mu-intro p{line-break:strict;line-height:1.95;text-align:justify}
+.book .mu-intro p:last-child{margin:26px 0 0;font:italic 500 21px/1.5 var(--disp)}
+html:lang(zh-Hans) .book .mu-intro p:last-child{font-style:normal;font-weight:600;font-size:18px}
