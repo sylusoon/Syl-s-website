@@ -40,6 +40,8 @@ const chapterNo=id=>ROMAN[SITE.sections.findIndex(s=>s.id===id)]||'';
 const chLabel=id=>chapterNo(id);
 /* Chinese: keep each word on one line (e.g. never 加|州) */
 const segDom=root=>{if(!root||SL_LANG()!=='zh'||!window.Intl?.Segmenter)return;const S=new Intl.Segmenter('zh',{granularity:'word'}),w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!/[\u4e00-\u9fff]/.test(n.data))return;const f=document.createDocumentFragment();for(const x of S.segment(n.data)){if(x.isWordLike&&x.segment.length>1){const s=document.createElement('span');s.className='nw';s.textContent=x.segment;f.append(s)}else f.append(x.segment)}n.replaceWith(f)})};
+/* Keep hyphenated English words (high-contrast, self-protection) on one line. */
+const nobr=root=>{if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);const re=/[A-Za-z0-9’']+(?:[-‐][A-Za-z0-9’']+)+[.,;:!?’”)]*/g;ns.forEach(n=>{re.lastIndex=0;if(!re.test(n.data)||n.parentElement.closest('.nw,script,style,svg'))return;re.lastIndex=0;const f=document.createDocumentFragment();let i=0,m;while(m=re.exec(n.data)){f.append(n.data.slice(i,m.index));const sp=document.createElement('span');sp.className='nw';sp.textContent=m[0];f.append(sp);i=m.index+m[0].length}f.append(n.data.slice(i));n.replaceWith(f)})};
 const seg=t=>{if(SL_LANG()!=='zh'||!window.Intl?.Segmenter)return esc(t);return [...new Intl.Segmenter('zh',{granularity:'word'}).segment(t)].map(x=>x.isWordLike&&x.segment.length>1?`<span class="nw">${esc(x.segment)}</span>`:esc(x.segment)).join('')};
 function bookNight(){let j=false;try{j=localStorage.getItem('sl-jour')==='1'}catch(e){}document.documentElement.classList.toggle('jour',j);return j}
 function chapter(id,{title,dek,dekHtml,rc,body,sub,back}){
@@ -55,6 +57,7 @@ function chapter(id,{title,dek,dekHtml,rc,body,sub,back}){
   bindBook();
 }
 function bindBook(){
+  nobr(main.querySelector('.cbody'));
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
   main.querySelectorAll('.dev').forEach((el,i)=>{if(el.closest('.chead'))el.style.transitionDelay=(0.35+i*0.16)+'s';io.observe(el)});
   const b=main.querySelector('.jn');

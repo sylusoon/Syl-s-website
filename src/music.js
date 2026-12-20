@@ -21,8 +21,9 @@
       ['UCLA’s only Chinese-language a cappella group. Arrangement, performance and reach are our means of production. Every show, online or on stage, is arranged, staged and filmed by us. The human voice is our entire tech stack.','UCLA 唯一的华语人声乐团，编曲、呈现与影响力即为生产力。线上线下的各类演出，全部由我们自己进行编曲、舞台设计与媒体制作。人声即为全部的「技术栈」。'],
       ['Part of the magic of a cappella is that humans can do it: voices replace the band and imitate any sound.','阿卡贝拉的魅力之一在于“人类可以做到”：嗓音可以代替伴奏，模拟一切音效。']],
       photo:['photos/music/stage.webp',1080,695,['SouLA A Cappella on stage, arms raised, under the SouLA logo','SouLA A Cappella 在舞台上举手谢幕，背后是 SouLA 标志'],['SouLA 13.0 on the Lunar New Year Gala stage (showing off)','13.0 的马年春晚舞台（炫耀中）']]},
-    {k:'Growth',t:['Growth','增长'],p:[['In one year, our accounts across platforms at home and abroad went from 0 to 210,000 followers.','1 年时间，海内外全平台账号粉丝数从 0 做到 21W。']],
+    {k:'Growth',t:['Growth','增长'],p:[['In one year, our accounts across platforms at home and abroad went from 0 to 210,000 followers and more than 4 million likes.','1 年时间，海内外全平台账号粉丝数从 0 做到 21W，获赞 400W+。']],
       stats:[['210K','21W',['followers across platforms, from zero in one year','全平台粉丝，一年从 0 起步']],
+             ['4M+','400W+',['likes across platforms','全平台获赞']],
              ['4×','4×',['small-concert audience, 50+\u00a0→\u00a0200+','小型音乐会到场人数，50+\u00a0→\u00a0200+']],
              ['3.4×','3.4×',['audition sign-ups, about\u00a030\u00a0→\u00a0101','招新报名人数，往年约\u00a030\u00a0→\u00a0今年\u00a0101']],
              ['+333%','+333%',['annual revenue, US$900\u00a0→\u00a0US$3,900','年营收，US$900\u00a0→\u00a0US$3,900']]]},
@@ -39,9 +40,16 @@
   const L=p=>{const t=T(p[0],p[1]);return SL_LANG()==='zh'?KEEP.reduce((a,w)=>a.split(w).join([...w].join('\u2060')),t):t};
   const photo=(ph,cls='')=>`<figure class="mu-photo ${cls} dev"><img decoding="async" loading="lazy" src="${ph[0]}" width="${ph[1]}" height="${ph[2]}" alt="${esc(L(ph[3]))}"><figcaption>${seg(L(ph[4]))}</figcaption></figure>`;
   const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+  /* Videos live on Xiaohongshu, which offers no embeddable player, so each one opens there. */
+  const VIDEOS=[
+    ['花田里犯了错',['Wang Leehom North America tour promo','王力宏北美巡演推广'],'https://xhslink.com/o/7TlgM4tv0Jv'],
+    ['伟大的爱情到头来也只是爱',null,'https://xhslink.com/o/2dTjejWHzSV'],
+    ['我们都被困在这寂寞的夜晚',null,'https://xhslink.com/o/3DP8hQJbSAx']];
+  const videos=()=>`<ul class="mu-vids">${VIDEOS.map(v=>`<li><a href="${esc(v[2])}" target="_blank" rel="noopener noreferrer"><i aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M3 2l5 3-5 3z"/></svg></i><span class="mu-vt"><b lang="zh-Hans">${seg2(v[0])}</b>${v[1]?`<small>${esc(T(v[1][0],v[1][1]))}</small>`:''}</span><em>${T('Watch on Xiaohongshu ↗','小红书观看 ↗')}</em></a></li>`).join('')}</ul>`;
+  const seg2=t=>{if(!window.Intl?.Segmenter)return esc(t);return [...new Intl.Segmenter('zh',{granularity:'word'}).segment(t)].map(x=>x.isWordLike&&x.segment.length>1?`<span class="nw">${esc(x.segment)}</span>`:esc(x.segment)).join('')};
   function platforms(){
     const items=PLAT.map(p=>{const n=esc(T(p[1],p[2])),inner=`${icon(p[0])}<span>${n}</span>`;return p[3]?`<a href="${esc(p[3])}" target="_blank" rel="noopener noreferrer">${inner}</a>`:`<span class="mu-pl">${inner}</span>`}).join('');
-    return `<div class="mu-plat"><div class="mu-icons">${items}</div><p class="mu-at">@SouLA A Cappella</p></div>`;
+    return `<div class="mu-plat"><div class="mu-icons">${items}</div><p class="mu-at">@SouLA A Cappella</p>${videos()}</div>`;
   }
   function part(x,i){
     const R=['I','II','III','IV','V','VI'][i];
@@ -49,7 +57,7 @@
     if(x.lead)body+=`<p>${seg(L(x.lead))}</p>`;
     if(x.p)body+=x.p.map(q=>`<p>${seg(L(q))}</p>`).join('');
     if(x.list)body+=`<ul class="mu-li">${x.list.map(q=>`<li>${seg(L(q))}</li>`).join('')}</ul>`;
-    if(x.stats)body+=`<div class="mu-stats mu-s4">${x.stats.map(s=>`<div class="mu-stat"><b>${esc(T(s[0],s[1]))}</b><span>${seg(L(s[2]))}</span></div>`).join('')}</div>`;
+    if(x.stats)body+=`<div class="mu-stats mu-s4${x.stats.length===5?' mu-s5':''}">${x.stats.map(s=>`<div class="mu-stat"><b>${esc(T(s[0],s[1]))}</b><span>${seg(L(s[2]))}</span></div>`).join('')}</div>`;
     return `<section class="mu-part dev"><header><span class="mu-no">${R}.</span><h2><span class="mu-k">${esc(x.k)}</span>${SL_LANG()==='zh'?`<span class="mu-kz">${esc(x.t[1])}</span>`:''}</h2></header><div class="mu-body">${body}</div></section>${x.photo?photo(x.photo,'wide'):''}`;
   }
 
