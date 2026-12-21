@@ -40,6 +40,8 @@ const chapterNo=id=>ROMAN[SITE.sections.findIndex(s=>s.id===id)]||'';
 const chLabel=id=>chapterNo(id);
 /* Chinese: keep each word on one line (e.g. never 加|州) */
 const segDom=root=>{if(!root||SL_LANG()!=='zh'||!window.Intl?.Segmenter)return;const S=new Intl.Segmenter('zh',{granularity:'word'}),w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!/[\u4e00-\u9fff]/.test(n.data))return;const f=document.createDocumentFragment();for(const x of S.segment(n.data)){if(x.isWordLike&&x.segment.length>1){const s=document.createElement('span');s.className='nw';s.textContent=x.segment;f.append(s)}else f.append(x.segment)}n.replaceWith(f)})};
+/* Keep hyphenated English words (high-contrast, self-protection) on one line. */
+const nobr=root=>{if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);const re=/[A-Za-z0-9’']+(?:[-‐][A-Za-z0-9’']+)+[.,;:!?’”)]*/g;ns.forEach(n=>{re.lastIndex=0;if(!re.test(n.data)||n.parentElement.closest('.nw,script,style,svg'))return;re.lastIndex=0;const f=document.createDocumentFragment();let i=0,m;while(m=re.exec(n.data)){f.append(n.data.slice(i,m.index));const sp=document.createElement('span');sp.className='nw';sp.textContent=m[0];f.append(sp);i=m.index+m[0].length}f.append(n.data.slice(i));n.replaceWith(f)})};
 const seg=t=>{if(SL_LANG()!=='zh'||!window.Intl?.Segmenter)return esc(t);return [...new Intl.Segmenter('zh',{granularity:'word'}).segment(t)].map(x=>x.isWordLike&&x.segment.length>1?`<span class="nw">${esc(x.segment)}</span>`:esc(x.segment)).join('')};
 function bookNight(){let j=false;try{j=localStorage.getItem('sl-jour')==='1'}catch(e){}document.documentElement.classList.toggle('jour',j);return j}
 function chapter(id,{title,dek,dekHtml,rc,body,sub,back}){
@@ -55,6 +57,7 @@ function chapter(id,{title,dek,dekHtml,rc,body,sub,back}){
   bindBook();
 }
 function bindBook(){
+  nobr(main.querySelector('.cbody'));
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
   main.querySelectorAll('.dev').forEach((el,i)=>{if(el.closest('.chead'))el.style.transitionDelay=(0.35+i*0.16)+'s';io.observe(el)});
   const b=main.querySelector('.jn');
@@ -108,18 +111,7 @@ function bookWork(slug){
   const grp=(g,n,h,lede)=>{const L=SITE.work.filter(w=>w.group===g);return `<section class="wk-part dev"><h2 class="sh">${n}. ${h}</h2><p class="wk-lede">${lede}</p><ol class="entries">${L.map(w=>`<li><a href="#/work/${esc(w.slug)}"><b>${esc(w.title)}</b><i>${esc(w.category)}</i><span>${esc(w.status)}</span></a></li>`).join('')}</ol></section>`};
   chapter('work',{body:`<div class="col">${grp('intern','I',T('Internships','公司实习'),T('Inside companies, learning how value is created.','在公司里，学习价值如何被创造。'))}${grp('own','II',T('Independent Projects','个人实践'),T('On my own, building from zero.','靠自己，从零开始搭建。'))}${endcat}</div>`});
 }
-function bookMusic(){
-  const s=SITE.soula;
-  chapter('music',{body:`<div class="col wrap">
-    <div class="prose dev"><p>${T('Singing is how I listen to the world. I sing every day — with SouLA A Cappella, with my band, and on my own.','唱歌是我倾听世界的方式。我每天都在唱：和 SouLA A Cappella 一起，和我的乐队一起，也一个人唱。')}</p></div>
-    <h2 class="sh dev">SouLA A Cappella</h2>
-    <p class="big-n dev">${esc(s.headline.replace(/,/g,'\u202f'))}</p><p class="big-c dev">${esc(s.metric)}</p>
-    <aside class="note dev">${T('Audience scope and measurement date pending confirmation.','受众范围与统计时间待确认。')}</aside>
-    <div class="run dev">${T('<p><b>President.</b> I run the organization — its people, its performances and its voice.</p>','<p><b>社长。</b>我负责整个团体：它的成员、演出与声音。</p>')}${s.sections.map(x=>`<p><b>${esc(x.title)}${T('.','。')}</b> ${esc(x.text)}</p>`).join('')}</div>
-    <h2 class="sh dev">${T('The band','乐队')}</h2>
-    <div class="run dev"><p><b>${T('Repertoire &amp; recordings.','曲目与录音。')}</b> ${T('To be added.','待补充。')}${FIN}</p></div>
-    ${s.footnote?`<blockquote class="epi dev">“${esc(s.footnote)}”</blockquote>`:''}</div>`});
-}
+function bookMusic(){window.SylMusic?SylMusic.render():bookNotFound()}
 /* Through My Lens, hung as an exhibition. The chapter is the lobby: one room per series,
    each shown by its cover with a wall label. A room is a sequenced hang (varied scale and
    placement, museum labels beside the work), a contact sheet in a vitrine, and a viewer. */

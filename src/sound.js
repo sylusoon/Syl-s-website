@@ -254,7 +254,7 @@
   addEventListener('pointerdown', (e) => {
     if (e.button !== 0) return;
     const el = e.target instanceof Element ? e.target : null;
-    if (el && (el.closest('#sound') || el.closest('.cc-lab'))) return;
+    if (el && (el.closest('#sound') || el.closest('.cc-lab') || el.closest('.mu-taste'))) return;   // the record player makes its own sound
     if (!on) return;
     wake();
     const node = el && el.closest('.node[data-id]');

@@ -34,7 +34,7 @@ html.book:not(.cc-light) .cc-pt .dot{background:#fff;box-shadow:none}
 .book .col{max-width:34em;margin:0 auto;padding:0 20px}
 .book .wrap{position:relative}
 .book p{color:var(--bi)}
-.book .prose p{margin:0;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.book .prose p{margin:0;text-align:justify;hyphens:none;-webkit-hyphens:none}
 .book .prose p+p{text-indent:1.6em}
 .book .prose p:first-child::first-letter{float:left;font:500 4.1em/.8 var(--disp);margin:.07em .08em 0 0}
 .book sup{font-size:.62em;font-family:var(--disp);margin-left:1px}
@@ -42,7 +42,7 @@ html.book:not(.cc-light) .cc-pt .dot{background:#fff;box-shadow:none}
 @media(min-width:1180px){.book .note{position:absolute;left:calc(100% + 40px);top:6.5em;width:13em}}
 @media(max-width:1179px){.book .note{display:block;margin:20px 0 0;padding-left:1em;border-left:.5px solid var(--bi)}}
 .book .sh{margin:42px 0 14px;text-align:center;font:400 14px var(--text);letter-spacing:.22em;text-transform:uppercase;font-size:.78em}
-.book .run p{margin:0 0 14px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.book .run p{margin:0 0 14px;text-align:justify;hyphens:none;-webkit-hyphens:none}
 .book .run b{font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:.74em}
 .book i.fin{display:inline-block;width:.42em;height:1em;margin-left:.45em;vertical-align:-.12em;background:var(--bi);-webkit-mask:var(--cat) center/contain no-repeat;mask:var(--cat) center/contain no-repeat}
 .book .fin-c{text-align:center;margin-top:36px}.book .fin-c i.fin{width:11px;height:26px;margin:0}
@@ -217,7 +217,7 @@ html.book,html.book body{background:#000}html.book.jour,html.book.jour body{back
 @keyframes cprog{0%{width:12%}70%{width:72%}100%{width:72%}}
 @media (prefers-reduced-motion:reduce){.book .cprog .cbar i{animation:none;width:72%}}
 .book .ab-name{text-transform:none;letter-spacing:.08em;font-size:15px}
-.book .prose p{hyphens:manual;-webkit-hyphens:manual}
+.book .prose p{hyphens:none;-webkit-hyphens:none}
 .book .nw{white-space:nowrap}
 .book .ab-spotify{margin:0 0 46px}
 .book .ab-spotify iframe{display:block;border:0;border-radius:12px}
@@ -493,7 +493,7 @@ html:lang(zh-Hans) .book .eye-row .lens-intro{font-size:12.5px}
 @media(max-width:560px){.book .clusters{grid-template-columns:1fr}}
 
 /* intro row v3: words | wink | caption; never split a word */
-.book .eye-row .lens-intro,.book .eye-cap{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:normal}
+.book .eye-row .lens-intro,.book .eye-cap{hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal}
 .book .nw{white-space:nowrap}
 .book .eye-row{max-width:1180px}
 .book .eye-row .lens-intro{flex:1 1 28em;max-width:34em}
