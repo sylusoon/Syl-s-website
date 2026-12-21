@@ -515,4 +515,5 @@ html:lang(zh-Hans) .book .eye-row .lens-intro{font-size:12px}
 @media(max-width:900px){
   .book .eye-row{display:flex;flex-wrap:wrap;justify-content:center}
   .book .eye-row .lens-intro{max-width:none;font-size:13px}
+  .book .eye-row .eye-lead img{width:min(44vw,220px);height:auto}   /* keep the photo's own shape: the desktop height above must not apply */
 }
