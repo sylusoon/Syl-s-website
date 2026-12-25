@@ -272,7 +272,7 @@ function lensViewer(x){
   d.addEventListener('close',()=>{document.documentElement.classList.remove('lv-open');window.SylviaCursor?.host(null);trigger?.focus()});
 }
 function bookCuriosities(){
-  const soon=T('To be continued.','此页待续。'); // the placeholder line, until the first notes go in
+  const soon=T('Notes in the making.','旁注整理中。'); // the placeholder line, until the first notes go in
   chapter('curiosities',{body:`<p class="mg-soon dev">${seg(soon)}</p>`});
 }
 function bookConnect(){
