@@ -1,3 +1,9 @@
 {
-  "outputDirectory": "src"
+  "outputDirectory": "src",
+  "headers": [
+    {
+      "source": "/fonts/g/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
 }

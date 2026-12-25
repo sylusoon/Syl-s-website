@@ -1,0 +1,4 @@
+The fonts in g/ are unmodified copies of fonts served by Google Fonts
+(Noto Serif SC, Newsreader, Bodoni Moda, Jost, Cormorant Garamond, EB Garamond,
+Italiana, Josefin Sans, Pinyon Script). All are licensed under the SIL Open Font License 1.1:
+https://openfontlicense.org
