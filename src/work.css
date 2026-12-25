@@ -63,4 +63,5 @@ html:lang(zh-Hans) .book .wk-artists b{font-size:26px;letter-spacing:.04em}
   .book .wk-artists .mu-stat:nth-child(n+3){border-top:.5px solid var(--bi)}
 }
 
-.book[data-ch="work"] .cdek{text-wrap:balance;padding:0 8px}
+.book[data-ch="work"] :is(h1,.cdek){text-wrap:balance}
+.book[data-ch="work"] .cdek{padding:0 8px}

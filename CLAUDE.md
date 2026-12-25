@@ -16,6 +16,17 @@ caption, list and button, now and in all future changes.
   huge gaps); left-align instead.
 - Check every text change with screenshots at 1280px and 390px wide, in both EN and 中.
 
+## Always change Chinese and English together
+
+Every change to the site's text is made in both languages, in the same change. The English
+must be a translation that is 信、达、雅 (faithful, fluent, elegant):
+
+- Faithful: keep the full meaning. Add no facts, drop none, and keep every number and name.
+- Fluent: it reads as if written in English, not word for word from the Chinese.
+- Elegant: match the tone and rhythm of the original, above all in titles and short lines.
+
+If Sylvia gives only one language, write the other and show it to her to check.
+
 ## Shipping
 
 - Changes go to a Vercel preview first. Merging into `live` deploys sylusoon.com, so only

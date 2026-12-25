@@ -6,8 +6,8 @@
     {id:'intern',t:['Internships','实习经历']},
     {id:'own',t:['Leadership & Ventures','创业与组织实践']}
   ];
-  const TITLE=['Learning by Doing','实践出真知'];
-  const DEK=['Understanding how value is created, and from there, how to create it.','理解价值如何被创造，并从中思考如何创造价值。'];
+  const TITLE=['True Knowing Comes from Doing','实践出真知'];
+  const DEK=['Understanding how value is created, and considering, in turn, how to create it.','理解价值如何被创造，并从中思考如何创造价值。'];
   const SH=['Shanghai','上海'],BJ=['Beijing','北京'],LA=['Los Angeles','洛杉矶'];
   /* stats: [figure en, figure zh, caption]; artists: [name, caption], shown above the stats; points: [label, text] */
   const WORK=[
