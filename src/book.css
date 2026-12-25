@@ -279,8 +279,8 @@ html:lang(zh-Hans) .book .ab-tri span{letter-spacing:.5em;font-size:13px}
 html.jour .ripple i{border-color:rgba(40,50,60,.4)}
 @keyframes ripple{0%{transform:scale(.02) scaleY(.55);opacity:.9}100%{transform:scale(1) scaleY(.55);opacity:0}}
 .book[data-ch="connect"] .chead h1{max-width:none}
-/* Marginalia: the line under the title breaks evenly, at its pause */
-.book[data-ch="curiosities"] .cdek{text-wrap:balance}
+/* Marginalia: its line breaks evenly, at the pause, on the page and in the home preview */
+.book[data-ch="curiosities"] .cdek,.map-preview .preview-title{text-wrap:balance}
 /* Through My Lens: an exhibition. Night is the black box, day is the white cube; the photographs carry all the colour. */
 .book{--film:#17140f;--edge:#d29a45;--lbl:'EB Garamond',Garamond,'Noto Serif SC',serif}
 .book .sback{display:inline-block;margin-bottom:26px;color:inherit;text-decoration:none;font:italic 400 16px/1 var(--lbl);opacity:.7;border-bottom:.5px solid transparent}
