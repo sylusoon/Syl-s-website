@@ -49,3 +49,16 @@ html:lang(zh-Hans) .book .wk-tabs button{font-size:17px}
   .book .wk-tabs button{padding:13px 0 11px;border-left:0;border-bottom:1.5px solid transparent;font-size:17px}
   html:lang(zh-Hans) .book .wk-tabs button{font-size:16px}
 }
+
+/* Artists, set like the key figures and sharing their rule */
+.book .wk-artists{grid-template-columns:repeat(4,1fr);margin:0;border-bottom:0}
+.book .wk-artists .mu-stat{padding:22px 10px}
+.book .wk-artists b{font-size:24px;line-height:1.2;letter-spacing:0}
+html:lang(zh-Hans) .book .wk-artists b{font-size:26px;letter-spacing:.04em}
+.book .wk-artists .mu-stat b .nw{display:inline;margin:0;font:inherit}
+@media(max-width:640px){
+  .book .wk-artists{grid-template-columns:1fr 1fr}
+  .book .wk-artists .mu-stat+.mu-stat{border-top:0}
+  .book .wk-artists .mu-stat:nth-child(even){border-left:.5px solid var(--bi)}
+  .book .wk-artists .mu-stat:nth-child(n+3){border-top:.5px solid var(--bi)}
+}
