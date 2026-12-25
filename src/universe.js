@@ -3,7 +3,7 @@
    this module places them in 3D space, projects them to the screen every frame and
    drives the camera between the map and each section.
    Build: npm run build (bundles three.js into ../universe.js as a classic script). */
-import * as THREE from 'three';
+import * as THREE from './vendor/three.module.min.js';
 
 (function () {
   const SITE = window.SITE;

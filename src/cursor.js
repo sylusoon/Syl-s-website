@@ -39,7 +39,9 @@
     trail.length = 0; hx = x; hy = y; vx = vy = 0; ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
   let lockPt = null;   // an easter egg can ask the reticle to glide over and lock on to a point
-  window.SylviaCursor = { use, concepts: CONCEPTS, lock(p) { lockPt = p; root.classList.toggle('cc-lock', !!p); } };
+  window.SylviaCursor = { use, concepts: CONCEPTS, lock(p) { lockPt = p; root.classList.toggle('cc-lock', !!p); },
+    // an open <dialog> sits above everything else, so the cursor has to move inside it to stay visible
+    host(el) { const h = el || document.body; if (pt.parentNode !== h) h.append(canvas, fx, lag, pt); } };
 
   let x = -200, y = -200, rx = x, ry = y, hx = x, hy = y, vx = 0, vy = 0, seen = false, on = false, spin = 0, last = performance.now(), nextRipple = 0;
   const trail = [], waves = [];
