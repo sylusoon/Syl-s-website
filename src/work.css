@@ -31,3 +31,21 @@ html:lang(zh-Hans) .book .wk-points h2{font-size:21px;font-weight:600}
   .book .wk .entries a{grid-template-columns:minmax(0,1fr)}
   .book .wk .entries a>span{grid-row:auto;grid-column:1;flex-direction:row;justify-content:flex-start;gap:14px;margin-top:4px}
 }
+
+/* Two tabs: Internships / Leadership & Ventures */
+.book[data-ch="work"] .cbody{position:relative}
+.book .wk-tabs button{display:block;padding:12px 0 12px 18px;border:0;border-left:.5px solid transparent;background:none;color:var(--bi);font:500 19px/1.3 var(--disp);text-align:left;white-space:nowrap;cursor:pointer;opacity:.5;transition:opacity .3s,border-color .3s}
+.book .wk-tabs button:hover,.book .wk-tabs button[aria-current]{opacity:1}
+.book .wk-tabs button[aria-current]{border-color:var(--bi)}
+.book .wk-tabs button:focus-visible{outline:1px solid var(--bi);outline-offset:3px;opacity:1}
+html:lang(zh-Hans) .book .wk-tabs button{font-size:17px}
+@media(min-width:1120px){
+  .book .wk-tabs{position:absolute;top:0;bottom:0;right:calc(50% + 17em + 28px)}
+  .book .wk-tabs>div{position:sticky;top:calc(var(--rh,70px) + 40px)}
+}
+@media(max-width:1119px){
+  .book .wk-tabs{position:sticky;top:calc(var(--rh,52px) - 1px);z-index:4;margin:0 0 36px;background:var(--bp);border-bottom:.5px solid var(--bi)}
+  .book .wk-tabs>div{display:flex;justify-content:center;gap:28px;padding:0 16px}
+  .book .wk-tabs button{padding:13px 0 11px;border-left:0;border-bottom:1.5px solid transparent;font-size:17px}
+  html:lang(zh-Hans) .book .wk-tabs button{font-size:16px}
+}
