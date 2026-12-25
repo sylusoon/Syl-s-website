@@ -272,7 +272,8 @@ function lensViewer(x){
   d.addEventListener('close',()=>{document.documentElement.classList.remove('lv-open');window.SylviaCursor?.host(null);trigger?.focus()});
 }
 function bookCuriosities(){
-  chapter('curiosities',{body:`<div class="col">${prose([T('Some chapters are still being written. This one is kept open on purpose, for what has not yet come into focus.','有些章节还在书写。这一章特意留白，留给那些尚未清晰的事物。')])}</div>`});
+  const soon=T('To be continued.','此页待续。'); // the placeholder line, until the first notes go in
+  chapter('curiosities',{body:`<p class="mg-soon dev">${seg(soon)}</p>`});
 }
 function bookConnect(){
   const rows=[{a:T('Email','邮箱'),b:SITE.email,href:'mailto:'+SITE.email},{a:'LinkedIn',b:'linkedin.com/in/sylvialiu030',href:SITE.linkedin,ext:1}];

@@ -284,6 +284,16 @@ html.jour .ripple i{border-color:rgba(40,50,60,.4)}
 .book[data-ch="connect"] .chead h1{max-width:none}
 /* Marginalia: its line breaks evenly, at the pause, on the page and in the home preview */
 .book[data-ch="curiosities"] .cdek,.map-preview .preview-title{text-wrap:balance}
+/* Marginalia holds its title, its line and a placeholder for now: smaller type, centred in the open space, the next chapter resting at the foot */
+.book[data-ch="curiosities"]{display:flex;flex-direction:column;min-height:calc(100vh - 77px);min-height:calc(100svh - 77px)}
+.book[data-ch="curiosities"] .chead{margin:auto 0 0;padding:48px 20px 0}
+.book[data-ch="curiosities"] .chead h1{font-size:clamp(27px,3.4vw,40px)}
+.book[data-ch="curiosities"] .cdek{font-size:clamp(16px,1.6vw,19px)}
+.book[data-ch="curiosities"] .orn{font-size:16px;margin:26px 0 20px}
+.book[data-ch="curiosities"] .cbody{margin:0 0 auto;padding:0 20px 48px;text-align:center}
+.book .mg-soon{margin:0;font:400 14px/1.6 var(--text);letter-spacing:.06em}
+.book .mg-soon.on{opacity:.62}
+.book[data-ch="curiosities"] .turn{width:100%;margin-top:0}
 /* Through My Lens: an exhibition. Night is the black box, day is the white cube; the photographs carry all the colour. */
 .book{--film:#17140f;--edge:#d29a45;--lbl:'EB Garamond',Garamond,'Noto Serif SC',serif}
 .book .sback{display:inline-block;margin-bottom:26px;color:inherit;text-decoration:none;font:italic 400 16px/1 var(--lbl);opacity:.7;border-bottom:.5px solid transparent}
