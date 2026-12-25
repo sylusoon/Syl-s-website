@@ -88,18 +88,43 @@
   const nb=t=>`<span class="nw">${esc(L(t))}</span>`;
   const when=w=>[w.place&&nb(w.place),nb(w.date)].filter(Boolean);
 
+  /* The two tabs: beside the text on wide screens, a sticky row under the header on narrow ones.
+     On the index they scroll to a part and follow the reader; on an entry they show its part and lead back to it. */
+  let jump=null;
+  const tabs=on=>`<nav class="wk-tabs" aria-label="${T('Parts of this chapter','本章的两个部分')}"><div>${GROUPS.map(g=>`<button type="button" data-g="${g.id}"${g.id===on?' aria-current="true"':''}>${nb(g.t)}</button>`).join('')}</div></nav>`;
+  function bindTabs(live){
+    const nav=main.querySelector('.wk-tabs'),rh=main.querySelector('.rh'),btns=[...nav.querySelectorAll('button')];
+    const parts=GROUPS.map(g=>document.getElementById('wk-'+g.id));
+    const wide=matchMedia('(min-width:1120px)');
+    const size=()=>nav.style.setProperty('--rh',rh.offsetHeight+'px');
+    const mark=id=>btns.forEach(b=>b.dataset.g===id?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+    const go=(id,smooth)=>{const el=document.getElementById('wk-'+id);if(!el)return;
+      const off=rh.offsetHeight+(wide.matches?0:nav.offsetHeight)+28;
+      window.scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:smooth&&!reduceQuery.matches?'smooth':'auto'})};
+    const spy=()=>{const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+      let k=0;parts.forEach((el,i)=>{if(el.getBoundingClientRect().top<=innerHeight*.45)k=i});
+      mark(GROUPS[end&&scrollY>0?GROUPS.length-1:k].id)};
+    const ac=new AbortController(),on=(t,f)=>addEventListener(t,()=>nav.isConnected?f():ac.abort(),{passive:true,signal:ac.signal});
+    btns.forEach(b=>b.addEventListener('click',()=>{if(live)go(b.dataset.g,true);else{jump=b.dataset.g;location.hash='#/work'}}));
+    size();on('resize',size);
+    if(!live)return;
+    on('scroll',spy);on('resize',spy);
+    if(jump){const id=jump;jump=null;requestAnimationFrame(()=>{go(id);spy()})}
+  }
   function index(){
-    chapter('work',{body:`<div class="col wk">${GROUPS.map((g,i)=>`<section class="wk-part"><h2 class="sh dev">${['I','II'][i]}. ${S(g.t)}</h2><p class="wk-lede dev">${S(g.lede)}</p><ol class="entries">${WORK.filter(w=>w.group===g.id).map(w=>`<li class="dev"><a href="#/work/${w.slug}"><b>${S(w.title)}</b><i>${orgRole(w)}</i><span>${when(w).reverse().join('')}</span></a></li>`).join('')}</ol></section>`).join('')}${endcat}</div>`});
+    chapter('work',{body:`${tabs('intern')}<div class="col wk">${GROUPS.map((g,i)=>`<section class="wk-part" id="wk-${g.id}"><h2 class="sh dev">${['I','II'][i]}. ${S(g.t)}</h2><p class="wk-lede dev">${S(g.lede)}</p><ol class="entries">${WORK.filter(w=>w.group===g.id).map(w=>`<li class="dev"><a href="#/work/${w.slug}"><b>${S(w.title)}</b><i>${orgRole(w)}</i><span>${when(w).reverse().join('')}</span></a></li>`).join('')}</ol></section>`).join('')}${endcat}</div>`});
+    bindTabs(true);
   }
   function detail(w){
     const n=WORK.indexOf(w),next=WORK[(n+1)%WORK.length],last=w.points.length-1;
     chapter('work',{title:T(w.title[0],w.title[1]),dekHtml:`<p class="cdek dev">${orgRole(w)}</p><p class="wk-meta dev">${when(w).join(' <span class="wk-dot">·</span> ')}</p>`,sub:String(n+1),back:['#/work',T('All selected work','全部经历')],
-      body:`<div class="col wk">${w.stats?`<div class="mu-stats wk-stats dev">${w.stats.map(s=>`<div class="mu-stat"><b>${esc(T(s[0],s[1]))}</b><span>${S(s[2])}</span></div>`).join('')}</div>`:''}
+      body:`${tabs(w.group)}<div class="col wk">${w.stats?`<div class="mu-stats wk-stats dev">${w.stats.map(s=>`<div class="mu-stat"><b>${esc(T(s[0],s[1]))}</b><span>${S(s[2])}</span></div>`).join('')}</div>`:''}
       <div class="wk-points">${w.points.map((p,i)=>`<section class="dev"><h2>${S(p[0])}</h2><p>${S(p[1])}${i===last?FIN:''}</p></section>`).join('')}</div>
       ${w.more?`<p class="aside-link wk-more dev"><a href="${w.more[0]}">${S(w.more[1])} →</a></p>`:''}
       <nav class="wk-next dev" aria-label="${T('Next experience','下一段经历')}"><a href="#/work/${next.slug}"><small>${T('Next','下一段')}</small><span>${S(next.title)} →</span></a></nav></div>`});
     const h=main.querySelector('.chead h1');if(h)h.innerHTML=S(w.title);
     nobr(main.querySelector('.chead'));
+    bindTabs(false);
   }
   function render(slug){
     if(!slug)return index();
