@@ -30,7 +30,10 @@ function showSoula(){page('soula',`${placeholder('SouLA / stage & team photograp
 function showCuriosities(){page('curiosities',`<div class="empty"><div class="ring" aria-hidden="true"></div><h1>Still unfolding.</h1><p>To be discovered.</p></div>`,'',false)}
 function showConnect(){page('connect',`<p>If our paths resonate, I’d love to hear from you.</p><div class="connect-links"><a href="mailto:${esc(SITE.email)}"><div>Email<br><span>${esc(SITE.email)}</span></div>↗</a><a href="${esc(SITE.linkedin)}" target="_blank" rel="noopener noreferrer"><div>LinkedIn<br><span>Connect with Sylvia</span></div>↗</a>${SITE.instagram?`<a href="https://www.instagram.com/${encodeURIComponent(SITE.instagram)}/" target="_blank" rel="noopener noreferrer"><div>Instagram<br><span>@${esc(SITE.instagram)}</span></div>↗</a>`:''}</div>`,'', 'Perhaps our paths will cross.','An open harbor.')}
 function notFound(){main.innerHTML='<article class="page"><h1>Uncharted.</h1><p>This destination does not exist.</p><a class="back" href="#/">← Back to map</a></article>'}
-function route(focus=true){resizeObserver?.disconnect();closeMenu();document.body.classList.remove('navigating');clearTimeout(pending);const path=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean),id=path[0];document.documentElement.classList.toggle('book',!!id);window.SylviaCursor?.lock(null);if(!id){landing();document.title='Welcome;)'}else{let s=sec(id);document.title=`${s?.label||'Uncharted'} — Sylvia Liu`;window.Universe?.setView('page',id);({about:bookAbout,work:()=>bookWork(path[1]),music:bookMusic,soula:()=>location.replace('#/music'),lens:()=>bookLens(path[1]),curiosities:bookCuriosities,connect:bookConnect}[id]||bookNotFound)()}if(focus){window.scrollTo(0,0);if(!id&&lastNode&&mode==='map'){main.querySelector(`[data-id="${lastNode}"]`)?.focus({preventScroll:true})}else main.focus({preventScroll:true})}}
+/* Going back from an entry or a series to its list returns to the place the visitor left. */
+let herePath=null;const leftAt={};
+function returnTo(path){const from=herePath;herePath=path;if(from===null||from===path)return;leftAt[from]=scrollY;if(path&&from.startsWith(path+'/')&&leftAt[path]!=null){const y=leftAt[path];requestAnimationFrame(()=>scrollTo({top:y,behavior:'instant'}))}}
+function route(focus=true){resizeObserver?.disconnect();closeMenu();document.body.classList.remove('navigating');clearTimeout(pending);pending=null;document.documentElement.classList.remove('lv-open');window.SylviaCursor?.host(null);const path=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean),id=path[0];returnTo(path.join('/'));document.documentElement.classList.toggle('book',!!id);window.SylviaCursor?.lock(null);if(!id){landing();document.title='Welcome;)'}else{let s=sec(id);document.title=`${s?.label||'Uncharted'} — Sylvia Liu`;window.Universe?.setView('page',id);({about:bookAbout,work:()=>bookWork(path[1]),music:bookMusic,soula:()=>location.replace('#/music'),lens:()=>bookLens(path[1]),curiosities:bookCuriosities,connect:bookConnect}[id]||bookNotFound)()}if(focus){window.scrollTo(0,0);if(!id&&lastNode&&mode==='map'){main.querySelector(`[data-id="${lastNode}"]`)?.focus({preventScroll:true})}else main.focus({preventScroll:true})}}
 /* Book pages: every section opens as a chapter set like a French literary book, in black and white. */
 const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 const CAT_SVG=`<svg viewBox="138 144 310 746" aria-hidden="true"><path d="${document.querySelector('.mark.logo path')?.getAttribute('d')||''}"/></svg>`;
@@ -39,17 +42,19 @@ const chapterNo=id=>ROMAN[SITE.sections.findIndex(s=>s.id===id)]||'';
 const chLabel=id=>chapterNo(id);
 /* Chinese: keep each word on one line (e.g. never 加|州) */
 const segDom=root=>{if(!root||SL_LANG()!=='zh'||!window.Intl?.Segmenter)return;const S=new Intl.Segmenter('zh',{granularity:'word'}),w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!/[\u4e00-\u9fff]/.test(n.data))return;const f=document.createDocumentFragment();for(const x of S.segment(n.data)){if(x.isWordLike&&x.segment.length>1){const s=document.createElement('span');s.className='nw';s.textContent=x.segment;f.append(s)}else f.append(x.segment)}n.replaceWith(f)})};
-/* Keep hyphenated English words (high-contrast, self-protection) on one line. */
-const nobr=root=>{if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);const re=/[A-Za-z0-9’']+(?:[-‐][A-Za-z0-9’']+)+[.,;:!?’”)]*/g;ns.forEach(n=>{re.lastIndex=0;if(!re.test(n.data)||n.parentElement.closest('.nw,script,style,svg'))return;re.lastIndex=0;const f=document.createDocumentFragment();let i=0,m;while(m=re.exec(n.data)){f.append(n.data.slice(i,m.index));const sp=document.createElement('span');sp.className='nw';sp.textContent=m[0];f.append(sp);i=m.index+m[0].length}f.append(n.data.slice(i));n.replaceWith(f)})};
-const seg=t=>{if(SL_LANG()!=='zh'||!window.Intl?.Segmenter)return esc(t);return [...new Intl.Segmenter('zh',{granularity:'word'}).segment(t)].map(x=>x.isWordLike&&x.segment.length>1?`<span class="nw">${esc(x.segment)}</span>`:esc(x.segment)).join('')};
+/* Keep hyphenated English words (high-contrast, self-protection) on one line, and Chinese names inside English text. */
+const nobr=root=>{if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);const re=SL_LANG()==='zh'?/[A-Za-z0-9’']+(?:[-‐][A-Za-z0-9’']+)+[.,;:!?’”)]*/g:/[A-Za-z0-9’']+(?:[-‐][A-Za-z0-9’']+)+[.,;:!?’”)]*|\(?[\u4e00-\u9fff\u2060]{2,}\)?[.,;:]*/g;ns.forEach(n=>{re.lastIndex=0;if(!re.test(n.data)||n.parentElement.closest('.nw,script,style,svg'))return;re.lastIndex=0;const f=document.createDocumentFragment();let i=0,m;while(m=re.exec(n.data)){f.append(n.data.slice(i,m.index));const sp=document.createElement('span');sp.className='nw';sp.textContent=m[0];f.append(sp);i=m.index+m[0].length}f.append(n.data.slice(i));n.replaceWith(f)})};
+/* place names the segmenter splits; a word joiner keeps them whole */
+const PLACES=['北卡罗来纳','安娜堡'];
+const seg=t=>{if(SL_LANG()!=='zh'||!window.Intl?.Segmenter)return esc(t);t=PLACES.reduce((a,w)=>a.split(w).join([...w].join('\u2060')),String(t));return [...new Intl.Segmenter('zh',{granularity:'word'}).segment(t)].map(x=>x.isWordLike&&x.segment.length>1?`<span class="nw">${esc(x.segment)}</span>`:esc(x.segment)).join('')};
 function bookNight(){let j=false;try{j=localStorage.getItem('sl-jour')==='1'}catch(e){}document.documentElement.classList.toggle('jour',j);return j}
 function chapter(id,{title,dek,dekHtml,rc,body,sub,back}){
   const s=sec(id),i=SITE.sections.findIndex(x=>x.id===id),next=SITE.sections[(i+1)%SITE.sections.length],n=chapterNo(id);
   const jour=bookNight();
   main.innerHTML=`<article class="book" data-ch="${esc(id)}">
-  <div class="rh"><a class="back" href="${back?back[0]:'#/'}">← <span>${back?esc(back[1]):"Back to Syl's Universe"}</span></a><span class="rc">${esc(rc||s.label)}</span>
+  <div class="rh"><a class="back" href="${back?back[0]:'#/'}">← <span>${back?esc(back[1]):T("Back to Syl's Universe",'回到 Syl 的宇宙')}</span></a><span class="rc">${esc(rc||s.label)}</span>
     <span class="rr"><button class="jn" type="button" aria-label="Switch between night and day pages"><span class="${jour?'':'on'}">${T('Night','夜')}</span> · <span class="${jour?'on':''}">${T('Day','昼')}</span></button><span class="folio">${n}${sub?'.'+esc(sub):''}</span></span></div>
-  <header class="chead"><p class="cno dev">${chLabel(id)}</p><h1 class="dev">${esc(title||s.label)}</h1>${dekHtml||`<p class="cdek dev">${esc(dek||s.subtitle)}</p>`}<div class="orn dev" aria-hidden="true">⁂</div></header>
+  <header class="chead"><p class="cno dev">${chLabel(id)}</p><h1 class="dev">${seg(title||s.label)}</h1>${dekHtml||`<p class="cdek dev">${seg(dek||s.subtitle)}</p>`}<div class="orn dev" aria-hidden="true">⁂</div></header>
   <div class="cbody">${body}</div>
   <nav class="turn dev" aria-label="Next chapter"><a href="#/${esc(next.id)}"><small>${chLabel(next.id)}</small><span>${esc(next.label)} →</span></a></nav>
   </article>`;
@@ -68,7 +73,7 @@ function bindBook(){
     document.startViewTransition(go).ready.then(()=>document.documentElement.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:900,easing:'cubic-bezier(.2,.7,.2,1)',pseudoElement:'::view-transition-new(root)'}));
   });
 }
-const prose=ps=>`<div class="prose dev">${ps.map((p,i)=>`<p>${esc(p)}${i===ps.length-1?FIN:''}</p>`).join('')}</div>`;
+const prose=ps=>`<div class="prose dev">${ps.map((p,i)=>`<p>${seg(p)}${i===ps.length-1?FIN:''}</p>`).join('')}</div>`;
 const leaders=rows=>`<ol class="leaders dev">${rows.map(r=>`<li><a href="${esc(r.href)}"${r.ext?' target="_blank" rel="noopener noreferrer"':''}><b>${esc(r.a)}</b><span class="lead"></span><span class="rv">${esc(r.b)}</span></a></li>`).join('')}</ol>`;
 const endcat=`<div class="fin-c dev">${FIN}</div>`;
 
@@ -88,7 +93,7 @@ function bookAbout(){
     ${para(p[0],true)}
     <figure class="jr-origin dev"><canvas aria-hidden="true"></canvas></figure>
     ${para(p[1])}
-    <div class="jr-route">${SITE.journey.map(j=>`<div class="jr-stop ${j.side==='l'?'l':'r'}"><b>${esc(j.place)}</b><i>${esc(j.when)}</i><span>${esc(j.text)}</span></div>`).join('')}</div>
+    <div class="jr-route">${SITE.journey.map(j=>`<div class="jr-stop ${j.side==='l'?'l':'r'}"><b>${seg(j.place)}</b><i>${esc(j.when)}</i><span>${esc(j.text)}</span></div>`).join('')}</div>
     <figure class="jr-ocean dev"><canvas aria-hidden="true"></canvas><figcaption><b>${T('Los Angeles, California','加州 · 洛杉矶')}</b><i>Junior &amp; Senior</i><span class="jr-sch">UCLA</span></figcaption></figure>
     ${p.slice(2).map((t,k)=>para(t)+[
       `<figure class="ab-fig ab-ind dev"><canvas aria-hidden="true" data-labels="${esc(ind)}"></canvas></figure>${pyramid}`,
@@ -125,7 +130,7 @@ function lensHang(x){
 function bookLens(slug){
   const ME=(k,a,sz)=>`<img loading="lazy" decoding="async" src="photos/lens/me/${k}-640.webp" srcset="photos/lens/me/${k}-640.webp 640w, photos/lens/me/${k}-1400.webp 1400w" sizes="${sz}" alt="${a}">`;
   if(slug==='obscura'){
-    chapter('lens',{title:'Obscura',dek:T('Artist statement · 2027 WACsmash','创作理念 · 2027 WACsmash'),back:['#/lens',T('Through My Lens','摄影')],body:`<article class="lens-read dev">${SITE.lensStatement||''}</article><p class="lens-back dev"><a href="#/lens">← ${T('Back to the photographs','回到摄影')}</a></p>${endcat}`});return;
+    chapter('lens',{title:'Obscura',dek:T('Artist statement · 2027 WACsmash','创作理念 · 2027 WACsmash'),back:['#/lens',T('Through My Lens','摄影')],body:`<article class="lens-read dev">${T(SITE.lensStatement,SITE.lensStatementZh)||''}</article><p class="lens-back dev"><a href="#/lens">← ${T('Back to the photographs','回到摄影')}</a></p>${endcat}`});segDom(main.querySelector('.lens-read'));return;
   }
   if(slug){
     const x=SITE.photos.find(s=>s.slug===slug);if(!x)return bookNotFound();
@@ -152,13 +157,11 @@ function bookLens(slug){
   if(lo){lensViewer(lo);lensRows()}
   lensBars();
   main.querySelectorAll('.eye-row .lens-intro,.eye-row .eye-cap').forEach(segDom);
-  const mb=main.querySelector('.lens-more');if(mb)mb.onclick=()=>{lensY=scrollY};
-  if(lensY!=null){const y=lensY;lensY=null;requestAnimationFrame(()=>scrollTo(0,y))}
   if(intro)lensShutter();
 }
 /* The camera wakes: a sensor frame lights, a readout line sweeps it, the shutter curtains part,
    and only then does the page develop, slowly. Plays once per visit. */
-var lensSeen=false,lensY=null;
+var lensSeen=false;
 const LENS_TRACKS=['0jJMtodsNsGaQQZsn4PD8n','0tGWcbplNiSkw8RxhMPuMJ','15MUF6KnRsUQcvD43tZUVx'];
 function lensShutter(){
   const art=main.querySelector('.book');
@@ -225,12 +228,12 @@ function lensViewer(x){
   const d=main.querySelector('.lv'),img=d.querySelector('img'),N=x.images.length;let i=0,trigger,sx=null;
   const pre=n=>{const im=x.images[(n+N)%N];new Image().src=lensSrc(x,im.n,2000)};
   function set(n){i=(n+N)%N;const im=x.images[i];img.classList.remove('in');img.src=lensSrc(x,im.n,2000);img.alt=im.alt;img.onload=()=>img.classList.add('in');if(img.complete)img.classList.add('in');d.querySelector('.lv-c').textContent=`${i+1} / ${N}`;pre(i+1);pre(i-1)}
-  main.querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>{trigger=b;set(+b.dataset.photo);d.showModal();document.documentElement.classList.add('lv-open')}));
+  main.querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>{trigger=b;set(+b.dataset.photo);d.showModal();window.SylviaCursor?.host(d);document.documentElement.classList.add('lv-open')}));
   d.querySelector('[data-prev]').onclick=()=>set(i-1);d.querySelector('[data-next]').onclick=()=>set(i+1);d.querySelector('[data-close]').onclick=()=>d.close();
   d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')set(i-1);if(e.key==='ArrowRight')set(i+1)});
   d.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
   d.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)set(dx<0?i+1:i-1);sx=null});
-  d.addEventListener('close',()=>{document.documentElement.classList.remove('lv-open');trigger?.focus()});
+  d.addEventListener('close',()=>{document.documentElement.classList.remove('lv-open');window.SylviaCursor?.host(null);trigger?.focus()});
 }
 function bookCuriosities(){
   chapter('curiosities',{body:`<div class="col">${prose([T('Some chapters are still being written. This one is kept open on purpose, for what has not yet come into focus.','有些章节还在书写。这一章特意留白，留给那些尚未清晰的事物。')])}</div>`});
@@ -242,7 +245,7 @@ function bookConnect(){
 }
 function bookNotFound(){
   bookNight();
-  main.innerHTML=`<article class="book perdu"><div class="pcat">${CAT_SVG}</div><p class="cno">CDIV</p><h1>${T('This frame didn’t develop.','这一帧没有显影。')}</h1><p class="cdek">${T('The page you were looking for has wandered off — like a cat.','你要找的页面，像猫一样溜走了。')}</p><a class="pback" href="#/">← Back to Syl's Universe</a></article>`;
+  main.innerHTML=`<article class="book perdu"><div class="pcat">${CAT_SVG}</div><p class="cno">CDIV</p><h1>${T('This frame didn’t develop.','这一帧没有显影。')}</h1><p class="cdek">${T('The page you were looking for has wandered off — like a cat.','你要找的页面，像猫一样溜走了。')}</p><a class="pback" href="#/">← ${T("Back to Syl's Universe",'回到 Syl 的宇宙')}</a></article>`;
 }
 
 const NAVZ={'#/work':'工作','#/music':'音乐','#/lens':'镜头','#/connect':'联系'};

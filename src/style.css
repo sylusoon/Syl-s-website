@@ -112,3 +112,6 @@ html[data-cc=invert].cc-down .cc-pt .dot{width:24px;height:24px;margin:-12px 0 0
 .eyebrow .inf{font-size:1.45em;line-height:0;vertical-align:-.12em;letter-spacing:0;font-family:Georgia,"Times New Roman",serif;color:var(--silver)}
 
 .exposure .aperture{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linejoin:round;opacity:.75;animation:aperture 60s linear infinite}@keyframes aperture{to{transform:rotate(360deg)}}html.reduce .exposure .aperture{animation:none}
+/* the small line under each nebula: large enough to read */
+.node .label small{font-size:10px;letter-spacing:.1em}
+@media(max-width:360px){html.webgl .map{height:max(500px,calc(100svh - 300px))}}

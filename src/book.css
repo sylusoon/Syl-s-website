@@ -63,6 +63,7 @@ html.book:not(.cc-light) .cc-pt .dot{background:#fff;box-shadow:none}
 .book .lead{height:1px;transform:translateY(-5px);background:radial-gradient(circle,var(--bi) .7px,transparent 1px) 0 0/7px 1px repeat-x}
 .book .leaders b{font-weight:400;letter-spacing:.12em;text-transform:uppercase;font-size:.78em}
 .book .leaders a:hover .rv{font-style:italic}
+@media(max-width:374px){.book .leaders a{font-size:16px}.book .jr-stop b{font-size:17px!important}}
 .book .draft-n{font-style:italic;font-size:16px;margin:0 0 26px;text-align:center}
 .book .aside-link{margin-top:30px;text-align:center;letter-spacing:.12em;text-transform:uppercase;font-size:.78em}
 .book .turn{max-width:34em;margin:14vh auto 0;padding:26px 20px 0;border-top:.5px solid var(--bi);text-align:right}
@@ -478,6 +479,9 @@ html:lang(zh-Hans) .book .eye-row .lens-intro{font-size:12.5px}
 .book .lens-read h4{margin:2.4em 0 .8em;font:italic 400 19px/1.4 var(--disp);letter-spacing:.02em}
 .book .lens-read h4:first-child{margin-top:0}
 .book .lens-read p{margin:0 0 1.1em}
+/* the 悦宋 file is a small subset; one full Chinese face keeps the statement from mixing two */
+html:lang(zh-Hans) .book .lens-read{--disp:'Cormorant Garamond','Noto Serif SC',serif;--text:'EB Garamond','Noto Serif SC',serif;text-align:left;line-break:strict}
+html:lang(zh-Hans) .book .lens-read h4{font-style:normal;font-weight:500}
 .book .lens-back{max-width:36em;margin:48px auto 0;padding:0 20px;font:400 12px/1.4 var(--text);letter-spacing:.2em;text-transform:uppercase}
 .book .lens-back a{color:inherit;text-decoration:none;border-bottom:.5px solid currentColor}
 .book a.lens-more{color:inherit}
@@ -486,11 +490,11 @@ html:lang(zh-Hans) .book .eye-row .lens-intro{font-size:12.5px}
   .book .eye-row .eye-lead{flex:1 1 100%;display:flex;justify-content:center}
   .book .eye-cap{flex:1 1 100%;max-width:none}
   .book .eye-row .eye-cap{flex:1 1 100%}
-  .book .clusters{grid-template-columns:1fr 1fr;gap:56px 16px;padding:0 14px}
+  .book .clusters{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px 16px;padding:0 14px}
   .book .cluster{aspect-ratio:var(--ar)}.book .print{left:var(--x);top:var(--y);width:var(--w)}
   .book .c-label{top:var(--cy);width:46%}
 }
-@media(max-width:560px){.book .clusters{grid-template-columns:1fr}}
+@media(max-width:560px){.book .clusters{grid-template-columns:minmax(0,1fr)}}
 
 /* intro row v3: words | wink | caption; never split a word */
 .book .eye-row .lens-intro,.book .eye-cap{hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal}
