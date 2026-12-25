@@ -19,8 +19,7 @@
       ['Our cover liked and commented on across platforms by its original singer, Qin Fanqi (秦凡淇).','翻唱作品被原唱秦凡淇在多个平台评论点赞。']]},
     {k:'Product',t:['Product','产品'],p:[
       ['UCLA’s only Chinese-language a cappella group. Arrangement, performance and reach are our means of production. Every show, online or on stage, is arranged, staged and filmed by us. The human voice is our entire tech stack.','UCLA 唯一的华语人声乐团，编曲、呈现与影响力即为生产力。线上线下的各类演出，全部由我们自己进行编曲、舞台设计与媒体制作。人声即为全部的「技术栈」。'],
-      ['Part of the magic of a cappella is that humans can do it: voices replace the band and imitate any sound.','阿卡贝拉的魅力之一在于“人类可以做到”：嗓音可以代替伴奏，模拟一切音效。']],
-      photo:['photos/music/stage.webp',1080,695,['SouLA A Cappella on stage, arms raised, under the SouLA logo','SouLA A Cappella 在舞台上举手谢幕，背后是 SouLA 标志'],['SouLA 13.0 on the Lunar New Year Gala stage (showing off)','13.0 的马年春晚舞台（炫耀中）']]},
+      ['Part of the magic of a cappella is that humans can do it: voices replace the band and imitate any sound.','阿卡贝拉的魅力之一在于“人类可以做到”：嗓音可以代替伴奏，模拟一切音效。']]},
     {k:'Growth',t:['Growth','增长'],p:[['In one year, our accounts across platforms at home and abroad went from 0 to 210,000 followers and 5\u00a0million likes.','1 年时间，海内外全平台账号粉丝数从 0 做到 21W，获赞 500W。']],
       stats:[['210K','21W',['followers across platforms, from zero in one year','全平台粉丝，一年从 0 起步']],
              ['5M','500W',['likes across platforms','全平台获赞']],
@@ -33,7 +32,8 @@
       ['Our first celebrity deal: a cover video with a closing shout-out promoting Wang Leehom’s North America tour.','第一笔明星商业合作：以视频翻唱 + 结尾口播的形式，为王力宏北美巡演进行推广。']]}
   ];
   const CLOSE=['A cappella is an art of collaboration:|on stage, and just as much behind the curtain.','阿卡贝拉是一门合作的艺术。|舞台上是这样，幕布后同样如此。'];
-  const BACK=['photos/music/backstage.webp',780,518,['SouLA members crowding together backstage, laughing and making peace signs','SouLA 成员在后台挤在一起大笑比耶'],['The cutest backstage photo in the universe (showing off) (still showing off). Shot by Sylvia Liu','全宇宙最可爱的后台照（炫耀中）（持续炫耀中）shot by Sylvia Liu']];
+  const STAGE=['photos/music/stage.webp',1800,1165,['SouLA A Cappella on stage, arms raised, under the SouLA logo','SouLA A Cappella 在舞台上举手谢幕，背后是 SouLA 标志'],['SouLA 13.0 on the Lunar New Year Gala stage (showing off)','13.0 的马年春晚舞台（炫耀中）']];
+  const BACK=['photos/music/backstage.webp',1600,1067,['SouLA members crowding together backstage, laughing and making peace signs','SouLA 成员在后台挤在一起大笑比耶'],['The cutest backstage photo in the universe (showing off) (still showing off). Shot by Sylvia Liu','全宇宙最可爱的后台照（炫耀中）（持续炫耀中）shot by Sylvia Liu']];
 
   /* names and terms that must never split across lines in Chinese */
   const KEEP=['推文','编曲','曲谱','口播','全平台','袁娅维','王力宏','魏如萱','秦凡淇','技术栈','生产力','留学生','阿卡贝拉','快闪'];
@@ -63,6 +63,7 @@
 
   function render(){
     chapter('music',{title:T('The salt and punctuation of my life','我生活的盐与标点'),dek:T('Even a workaholic has to play music :D','工作狂也要玩音乐 :D'),body:`${window.SylTaste?SylTaste.markup():''}<div class="col mu">
+      ${photo(STAGE,'wide')}
       ${PARTS.map(part).join('')}
       <blockquote class="mu-quote dev">${L(CLOSE).split('|').map(seg).join('<br>')}</blockquote>
       ${photo(BACK)}
