@@ -14,7 +14,7 @@ html:lang(zh-Hans) .book .mu-epi{font-style:normal;letter-spacing:.06em}
 .book .mu-photo img{display:block;width:100%;height:auto}
 .book .mu-photo figcaption{margin-top:8px;font-size:14px;line-height:1.5;font-style:italic;opacity:.75}
 .book .mu-photo.wide figcaption{padding:0 min(6vw,70px)}
-@media(max-width:700px){.book .mu-photo.wide{margin-left:-20px;margin-right:-20px}.book .mu-photo.wide figcaption{padding:0 20px}}
+@media(max-width:799px){.book .mu-photo.wide{margin-left:-20px;margin-right:-20px}.book .mu-photo.wide figcaption{padding:0 20px}}
 
 .book .mu-tag{margin:-6px 0 26px;text-align:center;font-style:italic;font-size:16px;opacity:.8}
 .book .mu-prose p{text-wrap:pretty}
