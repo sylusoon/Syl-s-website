@@ -173,9 +173,9 @@ html[data-cc].cc-lock .cc-lag .rec{opacity:1;transform:scale(1);margin:-46px 0 0
 .book .jr-stop.l{text-align:right}
 .book .jr-stop.r{margin-left:calc(var(--dx,50%) + 30px);width:auto;max-width:22em}
 .book .jr-stop.lit{opacity:1;filter:none;transform:none}
-.book .jr-stop span{display:block;font-size:16px;opacity:.78;max-width:20em}
-.book .jr-stop.l span{margin-left:auto}
-@media (max-width:700px){.book .jr-origin canvas{height:170px}.book .jr-ocean canvas{height:180px}.book .jr-stop b{font-size:21px}.book .jr-stop span{font-size:15px}}
+.book .jr-stop>span{display:block;font-size:16px;opacity:.78;max-width:20em}
+.book .jr-stop.l>span{margin-left:auto}
+@media (max-width:700px){.book .jr-origin canvas{height:170px}.book .jr-ocean canvas{height:180px}.book .jr-stop b{font-size:21px}.book .jr-stop>span{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.book .jr-stop{opacity:1;filter:none;transform:none}}
 .book .journey{border-left:0;display:block;gap:0}.book .jr-ocean{margin-top:-40px}
 /* Chinese: Noto Serif SC beside the Garamonds */
