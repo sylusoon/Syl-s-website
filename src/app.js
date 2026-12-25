@@ -29,18 +29,34 @@ function showSoula(){page('soula',`${placeholder('SouLA / stage & team photograp
 function showCuriosities(){page('curiosities',`<div class="empty"><div class="ring" aria-hidden="true"></div><h1>Still unfolding.</h1><p>To be discovered.</p></div>`,'',false)}
 function showConnect(){page('connect',`<p>If our paths resonate, I’d love to hear from you.</p><div class="connect-links"><a href="mailto:${esc(SITE.email)}"><div>Email<br><span>${esc(SITE.email)}</span></div>↗</a><a href="${esc(SITE.linkedin)}" target="_blank" rel="noopener noreferrer"><div>LinkedIn<br><span>Connect with Sylvia</span></div>↗</a>${SITE.instagram?`<a href="https://www.instagram.com/${encodeURIComponent(SITE.instagram)}/" target="_blank" rel="noopener noreferrer"><div>Instagram<br><span>@${esc(SITE.instagram)}</span></div>↗</a>`:''}</div>`,'', 'Perhaps our paths will cross.','An open harbor.')}
 function notFound(){main.innerHTML='<article class="page"><h1>Uncharted.</h1><p>This destination does not exist.</p><a class="back" href="#/">← Back to map</a></article>'}
-/* Going back from an entry or a series to its list returns to the place the visitor left. */
-let herePath=null;const leftAt={};
-function returnTo(path){const from=herePath;herePath=path;if(from===null||from===path)return;leftAt[from]=scrollY;if(path&&from.startsWith(path+'/')&&leftAt[path]!=null){const y=leftAt[path];requestAnimationFrame(()=>scrollTo({top:y,behavior:'instant'}))}}
-function route(focus=true){resizeObserver?.disconnect();closeMenu();document.body.classList.remove('navigating');clearTimeout(pending);pending=null;document.documentElement.classList.remove('lv-open');window.SylviaCursor?.host(null);const path=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean),id=path[0];returnTo(path.join('/'));document.documentElement.classList.toggle('book',!!id);window.SylviaCursor?.lock(null);if(!id){landing();document.title='Welcome;)'}else{let s=sec(id);document.title=`${s?.label||'Uncharted'} — Sylvia Liu`;window.Universe?.setView('page',id);({about:bookAbout,work:()=>bookWork(path[1]),music:bookMusic,soula:()=>location.replace('#/music'),lens:()=>bookLens(path[1]),curiosities:bookCuriosities,connect:bookConnect}[id]||bookNotFound)()}if(focus){window.scrollTo(0,0);if(!id&&lastNode&&mode==='map'){main.querySelector(`[data-id="${lastNode}"]`)?.focus({preventScroll:true})}else main.focus({preventScroll:true})}}
+/* Reading position. The browser's Back and Forward buttons, a refresh, and the link from an entry or a series
+   back to its list all return to the place the visitor left; any other link opens its page at the top.
+   Each history entry carries a number (history.state.syl) and its position is kept for this tab only. */
+history.scrollRestoration='manual';
+let herePath=null,hereKey=null,goTo=0,leftAt={};
+try{leftAt=JSON.parse(sessionStorage.getItem('sl-left'))||{}}catch{}
+function keepPlace(){if(hereKey===null)return;leftAt[hereKey]=leftAt['/'+herePath]=Math.round(scrollY);try{sessionStorage.setItem('sl-left',JSON.stringify(leftAt))}catch{}}
+addEventListener('pagehide',keepPlace);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)keepPlace()});
+function returnTo(path){
+  const from=herePath;if(from===path&&history.state?.syl===hereKey)return;   // the same page drawn again in the other language
+  keepPlace();herePath=path;
+  const known=history.state?.syl;let y=null;
+  if(known!=null){hereKey=known;y=leftAt[known]}
+  else{hereKey=Date.now();history.replaceState({...history.state,syl:hereKey},'');if(from&&path&&from.startsWith(path+'/'))y=leftAt['/'+path]}
+  goTo=y||0;if(goTo)requestAnimationFrame(settle);
+}
+function settle(){if(goTo)scrollTo({top:goTo,behavior:'instant'})}
+function route(focus=true){resizeObserver?.disconnect();closeMenu();document.body.classList.remove('navigating');clearTimeout(pending);pending=null;document.documentElement.classList.remove('lv-open');window.SylviaCursor?.host(null);document.querySelector('.cmos')?.remove();const path=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean),id=path[0];returnTo(path.join('/'));document.documentElement.classList.toggle('book',!!id);window.SylviaCursor?.lock(null);if(!id){landing();document.title='Welcome;)'}else{let s=sec(id);document.title=`${s?.label||'Uncharted'} — Sylvia Liu`;window.Universe?.setView('page',id);({about:bookAbout,work:()=>bookWork(path[1]),music:bookMusic,soula:()=>location.replace('#/music'),lens:()=>bookLens(path[1]),curiosities:bookCuriosities,connect:bookConnect}[id]||bookNotFound)()}if(focus){window.scrollTo(0,0);if(!id&&lastNode&&mode==='map'){main.querySelector(`[data-id="${lastNode}"]`)?.focus({preventScroll:true})}else main.focus({preventScroll:true})}}
 /* Book pages: every section opens as a chapter set like a French literary book, in black and white. */
 const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 const CAT_SVG=`<svg viewBox="138 144 310 746" aria-hidden="true"><path d="${document.querySelector('.mark.logo path')?.getAttribute('d')||''}"/></svg>`;
 const FIN='<i class="fin" aria-hidden="true"></i>';
+const HOME_LINK='Back to Syl’s Universe';   // stays in English on the Chinese pages too (Sylvia's choice)
 const chapterNo=id=>ROMAN[SITE.sections.findIndex(s=>s.id===id)]||'';
 const chLabel=id=>chapterNo(id);
 /* words the segmenter splits; a word joiner keeps them whole. Longest first. */
-const KEEP_ZH=['北卡罗来纳','转瞬即逝','尽我所能','安娜堡','密歇根','天际线','能动性','内驱力','碎片化','高反差','悖论','转译','蜕变','较为','逃离','纹理','瞥见','观者','展厅','展板','景观','并置','知晓','抓拍','走动','触及','两种','两幅','两件','两块','两个','多张','空无','领地','而非','一侧','横向','跃上','纵向','纵深','求索','求学','始于','满绩','转学','途经','此前','此处','交汇','共情','终将','热衷','倒推','长线','启封','私密','冲扫','扫街','未被'];
+const KEEP_ZH=['北卡罗来纳','转瞬即逝','尽我所能','安娜堡','密歇根','天际线','能动性','内驱力','碎片化','高反差','悖论','转译','蜕变','较为','逃离','纹理','瞥见','观者','展厅','展板','景观','并置','知晓','抓拍','走动','触及','两种','两幅','两件','两块','两个','多张','空无','领地','而非','一侧','横向','跃上','纵向','纵深','求索','求学','始于','满绩','转学','途经','此前','此处','交汇','共情','终将','热衷','倒推','长线','启封','私密','冲扫','扫街','未被','显影'];
 const whole=t=>KEEP_ZH.reduce((a,w)=>a.split(w).join([...w].join('\u2060')),String(t));
 /* Chinese: keep each word on one line (e.g. never 加|州) */
 const segDom=root=>{if(!root||SL_LANG()!=='zh'||!window.Intl?.Segmenter)return;const S=new Intl.Segmenter('zh',{granularity:'word'}),w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!/[\u4e00-\u9fff]/.test(n.data))return;const f=document.createDocumentFragment();for(const x of S.segment(whole(n.data))){if(x.isWordLike&&x.segment.length>1){const s=document.createElement('span');s.className='nw';s.textContent=x.segment;f.append(s)}else f.append(x.segment)}n.replaceWith(f)})};
@@ -52,7 +68,7 @@ function chapter(id,{title,dek,dekHtml,rc,body,sub,back}){
   const s=sec(id),i=SITE.sections.findIndex(x=>x.id===id),next=SITE.sections[(i+1)%SITE.sections.length],n=chapterNo(id);
   const jour=bookNight();
   main.innerHTML=`<article class="book" data-ch="${esc(id)}">
-  <div class="rh"><a class="back" href="${back?back[0]:'#/'}">← <span>${back?esc(back[1]):T("Back to Syl's Universe",'回到 Syl 的宇宙')}</span></a><span class="rc">${esc(rc||s.label)}</span>
+  <div class="rh"><a class="back" href="${back?back[0]:'#/'}">← ${back?`<span>${esc(back[1])}</span>`:`<span lang="en">${HOME_LINK}</span>`}</a><span class="rc">${esc(rc||s.label)}</span>
     <span class="rr"><button class="jn" type="button" aria-label="Switch between night and day pages"><span class="${jour?'':'on'}">${T('Night','夜')}</span> · <span class="${jour?'on':''}">${T('Day','昼')}</span></button><span class="folio">${n}${sub?'.'+esc(sub):''}</span></span></div>
   <header class="chead"><p class="cno dev">${chLabel(id)}</p><h1 class="dev">${seg(title||s.label)}</h1>${dekHtml||`<p class="cdek dev">${seg(dek||s.subtitle)}</p>`}<div class="orn dev" aria-hidden="true">⁂</div></header>
   <div class="cbody">${body}</div>
@@ -106,8 +122,20 @@ function bookAbout(){
   </div>`});
   const j=main.querySelector('.journey');const go=()=>{if(!j.isConnected)return;window.SylviaJourney?SylviaJourney.mount(j):setTimeout(go,60)};requestAnimationFrame(go);
 }
-function bookWork(slug){window.SylWork?SylWork.render(slug):bookNotFound()}
-function bookMusic(){window.SylMusic?SylMusic.render():bookNotFound()}
+/* A chapter kept in its own file may still be on its way: wait for it, and say so if it never comes.
+   Only the first file is required; the page can be drawn without the others. */
+function whenLoaded(files,render){
+  const hash=location.hash;main.innerHTML='';
+  setTimeout(()=>{if(location.hash===hash&&!main.firstChild)main.innerHTML=`<article class="book perdu"><p class="cdek" role="status"><span class="nw">${T('Loading…','加载中…')}</span></p></article>`},700);
+  Promise.all(files.map(f=>sylLoad(f))).then(ok=>{if(location.hash!==hash)return;if(ok[0]){render();settle()}else bookUnloaded()});
+}
+function bookWork(slug){window.SylWork?SylWork.render(slug):whenLoaded(['work.js'],()=>SylWork.render(slug))}
+function bookMusic(){window.SylMusic&&window.SylTaste?SylMusic.render():whenLoaded(['music.js','taste.js'],()=>SylMusic.render())}
+function bookUnloaded(){
+  bookNight();
+  main.innerHTML=`<article class="book perdu"><div class="pcat">${CAT_SVG}</div><h1>${seg(T('This page didn’t load.','这一页没能加载出来。'))}</h1><p class="cdek">${seg(T('The connection may have dropped. Please try again.','网络可能开了小差，请再试一次。'))}</p><a class="pback" href="${esc(location.hash)}">${seg(T('Try again','再试一次'))}</a></article>`;
+  main.querySelector('.pback').onclick=e=>{e.preventDefault();route()};
+}
 /* Through My Lens, hung as an exhibition. The chapter is the lobby: one room per series,
    each shown by its cover with a wall label. A room is a sequenced hang (varied scale and
    placement, museum labels beside the work), a contact sheet in a vitrine, and a viewer. */
@@ -227,7 +255,12 @@ function lensBars(){
 function lensViewer(x){
   const d=main.querySelector('.lv'),img=d.querySelector('img'),N=x.images.length;let i=0,trigger,sx=null;
   const pre=n=>{const im=x.images[(n+N)%N];new Image().src=lensSrc(x,im.n,2000)};
-  function set(n){i=(n+N)%N;const im=x.images[i];img.classList.remove('in');img.src=lensSrc(x,im.n,2000);img.alt=im.alt;img.onload=()=>img.classList.add('in');if(img.complete)img.classList.add('in');d.querySelector('.lv-c').textContent=`${i+1} / ${N}`;pre(i+1);pre(i-1)}
+  /* the print already on the page shows at once; the large file replaces it when it arrives, and if it never does the print stays */
+  function set(n){i=(n+N)%N;const im=x.images[i],big=new Image(),at=i,show=()=>img.classList.add('in');
+    img.classList.remove('in');img.alt=im.alt;img.onload=img.onerror=show;img.src=lensSrc(x,im.n,960);
+    const k=2000/Math.max(im.w,im.h);img.width=Math.round(im.w*k);img.height=Math.round(im.h*k);
+    big.onload=()=>{if(i===at)img.src=big.src};big.src=lensSrc(x,im.n,2000);
+    if(img.complete)show();d.querySelector('.lv-c').textContent=`${i+1} / ${N}`;pre(i+1);pre(i-1)}
   main.querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>{trigger=b;set(+b.dataset.photo);d.showModal();window.SylviaCursor?.host(d);document.documentElement.classList.add('lv-open')}));
   d.querySelector('[data-prev]').onclick=()=>set(i-1);d.querySelector('[data-next]').onclick=()=>set(i+1);d.querySelector('[data-close]').onclick=()=>d.close();
   d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')set(i-1);if(e.key==='ArrowRight')set(i+1)});
@@ -245,7 +278,7 @@ function bookConnect(){
 }
 function bookNotFound(){
   bookNight();
-  main.innerHTML=`<article class="book perdu"><div class="pcat">${CAT_SVG}</div><p class="cno">CDIV</p><h1>${T('This frame didn’t develop.','这一帧没有显影。')}</h1><p class="cdek">${T('The page you were looking for has wandered off — like a cat.','你要找的页面，像猫一样溜走了。')}</p><a class="pback" href="#/">← ${T("Back to Syl's Universe",'回到 Syl 的宇宙')}</a></article>`;
+  main.innerHTML=`<article class="book perdu"><div class="pcat">${CAT_SVG}</div><p class="cno">CDIV</p><h1>${seg(T('This frame didn’t develop.','这一帧没有显影。'))}</h1><p class="cdek">${seg(T('The page you were looking for has wandered off — like a cat.','你要找的页面，像猫一样溜走了。'))}</p><a class="pback" href="#/">← <span lang="en">${HOME_LINK}</span></a></article>`;
 }
 
 const NAVZ={'#/work':'工作','#/music':'音乐','#/lens':'镜头','#/connect':'联系'};
@@ -278,7 +311,9 @@ function felisMarkup(){
       <p>${T('It never found a lasting place among the official constellations, and by the end of the nineteenth century it had faded from star charts, a lost constellation.','它始终没能在正式星座中站稳脚跟。至十九世纪末，它已从星图中被隐去，成了一个失落的星座。')}</p>
     </div></div>`;
 }
+let felisOff=null;   // ends the last drawing's listeners
 function initFelis(view){
+  felisOff?.abort();felisOff=new AbortController();const signal=felisOff.signal;
   const box=view.querySelector('#felis');if(!box)return;
   const svg=box.querySelector('.felis-art'),path=svg.querySelector('.felis-cat path'),line=svg.querySelector('.felis-lines'),sg=svg.querySelector('.felis-stars');
   const card=box.querySelector('.felis-card'),hit=box.querySelector('.felis-hit');
@@ -292,17 +327,16 @@ function initFelis(view){
   function step(){p+=(target-p)*0.08;if(Math.abs(target-p)<0.002)p=target;box.style.setProperty('--fp',p.toFixed(3));
     if(p!==target)raf=requestAnimationFrame(step);else raf=0}
   function set(t){target=t;if(!raf)raf=requestAnimationFrame(step)}
-  function onMove(e){if(!document.body.contains(box)){removeEventListener('pointermove',onMove);return}
-    if(open)return;const c=center(),d=Math.hypot(e.clientX-c.x,e.clientY-c.y);
+  function onMove(e){if(open||!box.isConnected)return;const c=center(),d=Math.hypot(e.clientX-c.x,e.clientY-c.y);
     const near=1-Math.min(1,Math.max(0,(d-c.r*0.35)/(c.r*0.9)));   // 0 far … 1 right over it
     const was=target>0.25;set(near);if(near>0.25&&!was)window.SylviaSound?.hover('felis');window.SylviaCursor?.lock(near>0.25?{x:c.x,y:c.y}:null)}
-  addEventListener('pointermove',onMove,{passive:true});
+  addEventListener('pointermove',onMove,{passive:true,signal});
   function show(v){open=v;card.hidden=!v;box.classList.toggle('open',v);hit.setAttribute('aria-expanded',String(v));if(v){set(1);window.SylviaCursor?.lock(null);card.querySelector('.felis-x').focus()}else hit.focus()}
   hit.addEventListener('click',()=>show(!open));
   card.querySelector('.felis-x').addEventListener('click',()=>show(false));
   card.addEventListener('pointerdown',e=>e.stopPropagation());
-  document.addEventListener('keydown',e=>{if(open&&e.key==='Escape')show(false)});
-  document.addEventListener('pointerdown',e=>{if(open&&!box.contains(e.target))show(false)});
+  document.addEventListener('keydown',e=>{if(open&&box.isConnected&&e.key==='Escape')show(false)},{signal});
+  document.addEventListener('pointerdown',e=>{if(open&&box.isConnected&&!box.contains(e.target))show(false)},{signal});
 }
 
 window.addEventListener('hashchange',()=>route());

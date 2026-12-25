@@ -682,12 +682,12 @@ import * as THREE from './vendor/three.module.min.js';
   }
 
   // ---------- frame loop ----------
-  let dirty = true, last = performance.now(), running = true, fadeIn = 0;
+  let dirty = true, last = performance.now(), running = true, fadeIn = 0, rafId = 0;
   const lerp = THREE.MathUtils.lerp;
   let slow = 1 / 60, lastDrop = performance.now();
   function frame(now) {
     if (!running) return;
-    requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(frame);
     const tNow = performance.now();
     const raw = (tNow - last) / 1000;
     const dt = THREE.MathUtils.clamp(raw, 0, 0.05);
@@ -804,8 +804,9 @@ import * as THREE from './vendor/three.module.min.js';
   }
 
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) running = false;
-    else if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+    // one frame loop only: drop the frame that was queued before the tab was hidden, then start afresh
+    if (document.hidden) { running = false; cancelAnimationFrame(rafId); }
+    else if (!running) { running = true; last = performance.now(); cancelAnimationFrame(rafId); rafId = requestAnimationFrame(frame); }
   });
 
   function setView(v, id) {
@@ -870,6 +871,16 @@ import * as THREE from './vendor/three.module.min.js';
     ready: true,
   };
 
+  // app.js may have drawn the page already (it stops waiting for this module after a few seconds on slow
+  // connections). Pick up whatever is on screen now, so a late start still turns into the 3D view.
+  const drawnMap = document.querySelector('.map');
+  if (drawnMap) window.Universe.attachMap(drawnMap);
+  else {
+    const m = location.hash.match(/^#\/([\w-]+)/);
+    if (m && nodes[m[1]]) setView('page', m[1]);
+    else if (document.querySelector('.sommaire')) setView('index');
+  }
+
   resize();
-  requestAnimationFrame(frame);
+  rafId = requestAnimationFrame(frame);
 })();
