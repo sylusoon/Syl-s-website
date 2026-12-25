@@ -16,6 +16,13 @@ caption, list and button, now and in all future changes.
   huge gaps); left-align instead.
 - Check every text change with screenshots at 1280px and 390px wide, in both EN and 中.
 
+## Always update both languages
+
+Every change to the site's text is made in English and in Chinese at the same time; never
+ship one language without the other. English translations must meet the standard of 信达雅:
+faithful to the meaning, clear to read, and elegant in style. Translate the sense and the
+voice, not word by word.
+
 ## Shipping
 
 - Changes go to a Vercel preview first. Merging into `live` deploys sylusoon.com, so only

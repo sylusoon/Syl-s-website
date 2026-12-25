@@ -40,13 +40,14 @@ const CAT_SVG=`<svg viewBox="138 144 310 746" aria-hidden="true"><path d="${docu
 const FIN='<i class="fin" aria-hidden="true"></i>';
 const chapterNo=id=>ROMAN[SITE.sections.findIndex(s=>s.id===id)]||'';
 const chLabel=id=>chapterNo(id);
+/* words the segmenter splits; a word joiner keeps them whole. Longest first. */
+const KEEP_ZH=['北卡罗来纳','转瞬即逝','尽我所能','安娜堡','密歇根','天际线','能动性','内驱力','碎片化','高反差','悖论','转译','蜕变','较为','逃离','纹理','瞥见','观者','展厅','展板','景观','并置','知晓','抓拍','走动','触及','两种','两幅','两件','两块','两个','多张','空无','领地','而非','一侧','横向','跃上','纵向','纵深','求索','求学','始于','满绩','转学','途经','此前','此处','交汇','共情','终将','热衷','倒推','长线','启封','私密','冲扫','扫街','未被'];
+const whole=t=>KEEP_ZH.reduce((a,w)=>a.split(w).join([...w].join('\u2060')),String(t));
 /* Chinese: keep each word on one line (e.g. never 加|州) */
-const segDom=root=>{if(!root||SL_LANG()!=='zh'||!window.Intl?.Segmenter)return;const S=new Intl.Segmenter('zh',{granularity:'word'}),w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!/[\u4e00-\u9fff]/.test(n.data))return;const f=document.createDocumentFragment();for(const x of S.segment(n.data)){if(x.isWordLike&&x.segment.length>1){const s=document.createElement('span');s.className='nw';s.textContent=x.segment;f.append(s)}else f.append(x.segment)}n.replaceWith(f)})};
+const segDom=root=>{if(!root||SL_LANG()!=='zh'||!window.Intl?.Segmenter)return;const S=new Intl.Segmenter('zh',{granularity:'word'}),w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!/[\u4e00-\u9fff]/.test(n.data))return;const f=document.createDocumentFragment();for(const x of S.segment(whole(n.data))){if(x.isWordLike&&x.segment.length>1){const s=document.createElement('span');s.className='nw';s.textContent=x.segment;f.append(s)}else f.append(x.segment)}n.replaceWith(f)})};
 /* Keep hyphenated English words (high-contrast, self-protection) on one line, and Chinese names inside English text. */
 const nobr=root=>{if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);const re=SL_LANG()==='zh'?/[A-Za-z0-9’']+(?:[-‐][A-Za-z0-9’']+)+[.,;:!?’”)]*/g:/[A-Za-z0-9’']+(?:[-‐][A-Za-z0-9’']+)+[.,;:!?’”)]*|\(?[\u4e00-\u9fff\u2060]{2,}\)?[.,;:]*/g;ns.forEach(n=>{re.lastIndex=0;if(!re.test(n.data)||n.parentElement.closest('.nw,script,style,svg'))return;re.lastIndex=0;const f=document.createDocumentFragment();let i=0,m;while(m=re.exec(n.data)){f.append(n.data.slice(i,m.index));const sp=document.createElement('span');sp.className='nw';sp.textContent=m[0];f.append(sp);i=m.index+m[0].length}f.append(n.data.slice(i));n.replaceWith(f)})};
-/* place names the segmenter splits; a word joiner keeps them whole */
-const PLACES=['北卡罗来纳','安娜堡'];
-const seg=t=>{if(SL_LANG()!=='zh'||!window.Intl?.Segmenter)return esc(t);t=PLACES.reduce((a,w)=>a.split(w).join([...w].join('\u2060')),String(t));return [...new Intl.Segmenter('zh',{granularity:'word'}).segment(t)].map(x=>x.isWordLike&&x.segment.length>1?`<span class="nw">${esc(x.segment)}</span>`:esc(x.segment)).join('')};
+const seg=t=>{if(SL_LANG()!=='zh'||!window.Intl?.Segmenter)return esc(t);t=whole(t);return [...new Intl.Segmenter('zh',{granularity:'word'}).segment(t)].map(x=>x.isWordLike&&x.segment.length>1?`<span class="nw">${esc(x.segment)}</span>`:esc(x.segment)).join('')};
 function bookNight(){let j=false;try{j=localStorage.getItem('sl-jour')==='1'}catch(e){}document.documentElement.classList.toggle('jour',j);return j}
 function chapter(id,{title,dek,dekHtml,rc,body,sub,back}){
   const s=sec(id),i=SITE.sections.findIndex(x=>x.id===id),next=SITE.sections[(i+1)%SITE.sections.length],n=chapterNo(id);
