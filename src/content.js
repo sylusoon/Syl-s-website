@@ -12,7 +12,6 @@ const SITE = {
   ],
   about:{intro:'Between reason and imagination.', paragraphs:["Born in China, I grew up between Beijing's towering steel jungle and the boundless grasslands of Inner Mongolia. The vast open plains gave me the courage to explore lateral boundaries and leap onto horseback; the city's vertical skyline sparked my curiosity to climb upward and dig deeper.", "My education began in mainland China. Four transfers, each with a perfect GPA, took me through Hong Kong, Ohio, North Carolina, and Ann Arbor before landing in California. I'm currently based in Los Angeles, and my future belongs to any corner of the world where opportunity calls.", "So far, my background has centered on product strategy, which I believe is where art meets commerce and inspiration takes shape. Curiosity and a hunger to learn drive me to move fast and pick up the playbooks of different industries through hands-on work. That's why my internships span consulting, fashion, luxury, digital products, consumer and retail, tech, manufacturing, media, and music. Behind all of these experiences, I can feel them honing the same core abilities: the initiative to solve problems, the decisiveness to make calls, empathy for markets and collaborators, the capacity for deep thinking, and the resilience that comes from believing I will get there.", "I love connecting with people and am convinced I can learn something from anyone. Yet solitude brings me just as much peace and joy. Music, photography, and writing have been my companions for years, and I enjoy creating professional-quality work in them as an amateur.", "Working backward from my end goal, I hope to do all I can to leave a meaningful mark on the world through creating. I treat my life as a product worth building over the long term, and I plan to set out on more adventures that give \"Sylvia Liu\" a compelling brand story, always exploring how to create both economic and social value. Starting from this very second."]},
   journey:[{place:'Hong Kong',when:'Freshman',text:'CUHK',side:'r'},{place:'Ohio',when:'Freshman',text:'OSU',side:'l'},{place:'North Carolina',when:'Sophomore',text:'UNC',side:'r'},{place:'Ann Arbor, Michigan',when:'Sophomore',text:'UMich',side:'l'}],
-  work:[{group:'intern',slug:'tiktok',title:'TikTok US LIVE Gaming',category:'Product & growth',status:'Details forthcoming'},{group:'intern',slug:'ey-parthenon',title:'EY-Parthenon',category:'Strategy & research',status:'Case pending review'},{group:'own',slug:'venture',title:'Independent venture',category:'Entrepreneurship',status:'Case pending review'},{group:'own',slug:'other',title:'Other selected experiences',category:'Product / commerce',status:'Selection pending'}],
   // Photo series, newest roll first. Images live in photos/lens/<slug>/NN-960.webp and NN-2000.webp.
   // {slug,date,place,placeZh,tags:[street|fashion|film|digital|portrait|travel],cover,title,titleZh,dek,dekZh,intro,introZh,gear,images:[{n,zh:'中文标签',x:'exposure',w,h,alt}]}.
   // Optional hang:['hero','right','left','pair','small','wide',...] sets how each photo is hung on the series page. No borrowed art.
@@ -343,11 +342,6 @@ const SITE_ZH={
     {place:'俄亥俄',when:'Freshman',text:'OSU'},
     {place:'北卡罗来纳',when:'Sophomore',text:'UNC'},
     {place:'密歇根 · 安娜堡',when:'Sophomore',text:'UMich'}],
-  work:[
-    {title:'TikTok 美国直播游戏',category:'产品与增长',status:'详情即将补充'},
-    {title:'EY-Parthenon 安永博智',category:'战略与研究',status:'案例待审阅'},
-    {title:'独立创业项目',category:'创业',status:'案例待审阅'},
-    {title:'其他精选经历',category:'产品 / 商业',status:'待筛选'}],
   soula:{footnote:'观看的方式，歌唱的方式。',metric:'一年内的社交媒体受众。',sections:[
     {title:'成长与领导力',text:'关于增长、创作决策与团队建设的故事，待补充。'},
     {title:'创作',text:'精选演出与录音将在确认后呈现。'},
