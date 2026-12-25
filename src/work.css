@@ -4,7 +4,7 @@
 /* The 悦宋 file is a small subset; one full Chinese face keeps these pages from mixing two inside a line. */
 html:lang(zh-Hans) .book[data-ch="work"]{--disp:'Cormorant Garamond','Noto Serif SC',serif;--text:'EB Garamond','Noto Serif SC',serif}
 html:lang(zh-Hans) .book[data-ch="work"] :is(p,h2){line-break:strict}
-html:lang(zh-Hans) .book[data-ch="work"] :is(.cdek,.wk-lede,.entries i,.mu-stat>span,.wk-next span){font-style:normal}
+html:lang(zh-Hans) .book[data-ch="work"] :is(.cdek,.entries i,.mu-stat>span,.wk-next span){font-style:normal}
 
 .book .wk .entries a{grid-template-columns:minmax(0,1fr) auto;gap:4px 24px}
 .book .wk .entries b{line-height:1.2}
@@ -62,3 +62,6 @@ html:lang(zh-Hans) .book .wk-artists b{font-size:26px;letter-spacing:.04em}
   .book .wk-artists .mu-stat:nth-child(even){border-left:.5px solid var(--bi)}
   .book .wk-artists .mu-stat:nth-child(n+3){border-top:.5px solid var(--bi)}
 }
+
+.book[data-ch="work"] :is(h1,.cdek){text-wrap:balance}
+.book[data-ch="work"] .cdek{padding:0 8px}
