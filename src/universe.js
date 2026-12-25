@@ -682,12 +682,12 @@ import * as THREE from './vendor/three.module.min.js';
   }
 
   // ---------- frame loop ----------
-  let dirty = true, last = performance.now(), running = true, fadeIn = 0;
+  let dirty = true, last = performance.now(), running = true, fadeIn = 0, rafId = 0;
   const lerp = THREE.MathUtils.lerp;
   let slow = 1 / 60, lastDrop = performance.now();
   function frame(now) {
     if (!running) return;
-    requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(frame);
     const tNow = performance.now();
     const raw = (tNow - last) / 1000;
     const dt = THREE.MathUtils.clamp(raw, 0, 0.05);
@@ -804,8 +804,9 @@ import * as THREE from './vendor/three.module.min.js';
   }
 
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) running = false;
-    else if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+    // one frame loop only: drop the frame that was queued before the tab was hidden, then start afresh
+    if (document.hidden) { running = false; cancelAnimationFrame(rafId); }
+    else if (!running) { running = true; last = performance.now(); cancelAnimationFrame(rafId); rafId = requestAnimationFrame(frame); }
   });
 
   function setView(v, id) {
@@ -881,5 +882,5 @@ import * as THREE from './vendor/three.module.min.js';
   }
 
   resize();
-  requestAnimationFrame(frame);
+  rafId = requestAnimationFrame(frame);
 })();
