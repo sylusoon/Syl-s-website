@@ -158,7 +158,7 @@ function lensHang(x){
 function bookLens(slug){
   const ME=(k,a,sz)=>`<img loading="lazy" decoding="async" src="photos/lens/me/${k}-640.webp" srcset="photos/lens/me/${k}-640.webp 640w, photos/lens/me/${k}-1400.webp 1400w" sizes="${sz}" alt="${a}">`;
   if(slug==='obscura'){
-    chapter('lens',{title:'Obscura',dek:T('Artist statement · 2027 WACsmash','创作理念 · 2027 WACsmash'),back:['#/lens',T('Through My Lens','摄影')],body:`<article class="lens-read dev">${T(SITE.lensStatement,SITE.lensStatementZh)||''}</article><p class="lens-back dev"><a href="#/lens">← ${T('Back to the photographs','回到摄影')}</a></p>${endcat}`});segDom(main.querySelector('.lens-read'));return;
+    chapter('lens',{title:'Obscura',dek:T('Artist statement · 2027 WACsmash','创作理念 · 2027 WACsmash'),back:['#/lens',T('Through My Lens','摄影')],body:`<article class="lens-read dev" lang="en">${SITE.lensStatement||''}</article><p class="lens-back dev"><a href="#/lens">← ${T('Back to the photographs','回到摄影')}</a></p>${endcat}`});return;
   }
   if(slug){
     const x=SITE.photos.find(s=>s.slug===slug);if(!x)return bookNotFound();
