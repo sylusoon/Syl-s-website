@@ -8,7 +8,7 @@
   const PLAT=[['xiaohongshu','Xiaohongshu','小红书'],['tiktok','Douyin','抖音'],['wechat','WeChat Channels','视频号'],['instagram','Instagram','Instagram','https://www.instagram.com/'+HANDLE+'/'],['bilibili','Bilibili','B站'],['youtube','YouTube','YouTube','https://www.youtube.com/@'+HANDLE]];
   const INTRO=[
     ['Making music is a core part of the value of the product called “Sylvia Liu”. I love the timbre of many instruments, but singing is what I do best: the human voice will always be the living instrument I play most naturally. I can’t simply call it a “hobby”. Ever since I was little, I have known I must live a life surrounded by music, as irreplaceable as salt is to cooking, as necessary as sodium ions are to keeping a body running.','音乐方面的创造是“Sylvia Liu”这一产品的重要价值。钟爱许多乐器的音色，但最擅长唱歌，人的嗓音永远是我最得心应手的生物乐器。我无法将其简单地称之为“爱好”，而是自幼时起就知道自己必须过一种被音乐包围的生活。就像盐之于烹饪的不可替代性，如同钠离子对于人体维持正常运作的必要性。'],
-    ['The way a workaholic plays music is to run her a cappella group like a startup:','工作狂玩音乐的方式，是将自己的阿卡贝拉社团当成一家Startup来运作：']
+    ['The way a workaholic plays music|is to run her a cappella group like a startup:','工作狂玩音乐的方式，|是将自己的阿卡贝拉社团当成一家Startup来运作：']
   ];
   /* the startup, in four parts: [term, English title, 中文标题, body (array of [en, zh]) , extra] */
   const PARTS=[
@@ -43,9 +43,9 @@
   /* Videos live on Xiaohongshu, which offers no embeddable player, so each one opens there. */
   const VIDEOS=[
     ['《花田错》',['Wang Leehom North America tour promo','王力宏北美巡演推广'],'https://xhslink.com/o/7TlgM4tv0Jv'],
-    ['《浴室》',null,'https://xhslink.com/o/3DP8hQJbSAx'],
-    ['《苏州河》',null,'https://xhslink.com/o/2dTjejWHzSV']];
-  const videos=()=>`<ul class="mu-vids">${VIDEOS.map(v=>`<li><a href="${esc(v[2])}" target="_blank" rel="noopener noreferrer"><i aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M3 2l5 3-5 3z"/></svg></i><span class="mu-vt"><b lang="zh-Hans">${seg2(v[0])}</b>${v[1]?`<small>${esc(T(v[1][0],v[1][1]))}</small>`:''}</span><em>${T('Watch on Xiaohongshu ↗','小红书观看 ↗')}</em></a></li>`).join('')}</ul>`;
+    ['《浴室》',['930K likes across platforms','全平台 93W 获赞'],'https://xhslink.com/o/3DP8hQJbSAx'],
+    ['《苏州河》',['No special reason: it’s a song I love, and I sing lead on it, so here it is\u00a00.0','没什么特别的原因，但这是我很喜欢的歌，且由我主唱，因此放上来\u00a00.0'],'https://xhslink.com/o/2dTjejWHzSV']];
+  const videos=()=>`<ul class="mu-vids">${VIDEOS.map(v=>`<li><a href="${esc(v[2])}" target="_blank" rel="noopener noreferrer"><i aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M3 2l5 3-5 3z"/></svg></i><span class="mu-vt"><b lang="zh-Hans">${seg2(v[0])}</b>${v[1]?`<small>${seg(T(v[1][0],v[1][1]))}</small>`:''}</span><em>${T('Watch on Xiaohongshu ↗','小红书观看 ↗')}</em></a></li>`).join('')}</ul>`;
   const seg2=t=>{if(!window.Intl?.Segmenter)return esc(t);return [...new Intl.Segmenter('zh',{granularity:'word'}).segment(t)].map(x=>x.isWordLike&&x.segment.length>1?`<span class="nw">${esc(x.segment)}</span>`:esc(x.segment)).join('')};
   function platforms(){
     const items=PLAT.map(p=>{const n=esc(T(p[1],p[2])),inner=`${icon(p[0])}<span>${n}</span>`;return p[3]?`<a href="${esc(p[3])}" target="_blank" rel="noopener noreferrer">${inner}</a>`:`<span class="mu-pl">${inner}</span>`}).join('');
@@ -69,7 +69,7 @@
       ${endcat}
     </div>`});
     const h=main.querySelector('.chead h1');if(h)h.innerHTML=seg(h.textContent);
-    const rt=main.querySelector('.tt-right');if(rt)rt.innerHTML=`<div class="mu-intro">${INTRO.map(p=>`<p>${seg(L(p))}</p>`).join('')}</div>${platforms()}`;
+    const rt=main.querySelector('.tt-right');if(rt)rt.innerHTML=`<div class="mu-intro">${INTRO.map(p=>`<p>${L(p).split('|').map(seg).join('<br>')}</p>`).join('')}</div>${platforms()}`;
     window.SylTaste?.mount(main);
   }
   window.SylMusic={render,HANDLE};
