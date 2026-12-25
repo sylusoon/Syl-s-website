@@ -331,7 +331,7 @@ const SITE_ZH={
     {label:'工作与实践',subtitle:'理解价值如何被创造。',role:'构建 / 理解'},
     {label:'音乐',subtitle:'歌唱的方式。',role:'A Cappella 及其他'},
     {label:'摄影',subtitle:'观看的方式。',role:'观察 / 感受'},
-    {label:'世界旁注',subtitle:'世界尚未读完，旁注仍在续笔。',role:'页外之思'},
+    {label:'世界旁注',subtitle:'世界尚未读完，旁注仍在继续。',role:'页外之思'},
     {label:'联系方式',subtitle:'全世界的水都会重逢。',role:'随时静候'}],
   about:{intro:'在理性与想象之间。',paragraphs:[
     "生在中国，在北京高耸的钢铁丛林与内蒙古无垠的草原之间长大。原野的天地宽广，天然地滋养了我探索横向边界、敢于跃上马背的勇气；城市的垂直天际线，则点燃了我纵向攀登、纵深求索的好奇心。",

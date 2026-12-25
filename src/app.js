@@ -59,7 +59,7 @@ const HOME_LINK='Back to Syl’s Universe';   // stays in English on the Chinese
 const chapterNo=id=>ROMAN[SITE.sections.findIndex(s=>s.id===id)]||'';
 const chLabel=id=>chapterNo(id);
 /* words the segmenter splits; a word joiner keeps them whole. Longest first. */
-const KEEP_ZH=['读完','续笔','北卡罗来纳','转瞬即逝','尽我所能','安娜堡','密歇根','天际线','能动性','内驱力','碎片化','高反差','悖论','转译','蜕变','较为','逃离','纹理','瞥见','观者','展厅','展板','景观','并置','知晓','抓拍','走动','触及','两种','两幅','两件','两块','两个','多张','空无','领地','而非','一侧','横向','跃上','纵向','纵深','求索','求学','始于','满绩','转学','途经','此前','此处','交汇','共情','终将','热衷','倒推','长线','启封','私密','冲扫','扫街','未被','显影'];
+const KEEP_ZH=['读完','北卡罗来纳','转瞬即逝','尽我所能','安娜堡','密歇根','天际线','能动性','内驱力','碎片化','高反差','悖论','转译','蜕变','较为','逃离','纹理','瞥见','观者','展厅','展板','景观','并置','知晓','抓拍','走动','触及','两种','两幅','两件','两块','两个','多张','空无','领地','而非','一侧','横向','跃上','纵向','纵深','求索','求学','始于','满绩','转学','途经','此前','此处','交汇','共情','终将','热衷','倒推','长线','启封','私密','冲扫','扫街','未被','显影'];
 const whole=t=>KEEP_ZH.reduce((a,w)=>a.split(w).join([...w].join('\u2060')),String(t));
 /* Chinese: keep each word on one line (e.g. never 加|州) */
 const segDom=root=>{if(!root||SL_LANG()!=='zh'||!window.Intl?.Segmenter)return;const S=new Intl.Segmenter('zh',{granularity:'word'}),w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!/[\u4e00-\u9fff]/.test(n.data))return;const f=document.createDocumentFragment();for(const x of S.segment(whole(n.data))){if(x.isWordLike&&x.segment.length>1){const s=document.createElement('span');s.className='nw';s.textContent=x.segment;f.append(s)}else f.append(x.segment)}n.replaceWith(f)})};
