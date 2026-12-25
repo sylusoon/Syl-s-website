@@ -62,7 +62,7 @@
   }
 
   function render(){
-    chapter('music',{title:T('The salt and punctuation of my life','我生活的盐与标点'),dek:T('Even a workaholic has to play music :D','工作狂也要玩音乐 :D'),body:`${window.SylTaste?SylTaste.markup():''}<div class="col mu">
+    chapter('music',{title:T('The salt and punctuation of my life','我生活的盐与标点'),dekHtml:`<p class="cdek dev">${esc(T('Even a workaholic has to play music :D','工作狂也要玩音乐 :D'))}</p><figure class="mu-portrait dev"><img decoding="async" src="photos/music/portrait.webp" width="1000" height="1333" alt="${esc(T('Sylvia in a dark blue dress, standing in front of a deep red curtain','Sylvia 身穿深蓝色礼服，站在深红色幕布前'))}"></figure>`,body:`${window.SylTaste?SylTaste.markup():''}<div class="col mu">
       ${photo(STAGE,'wide')}
       ${PARTS.map(part).join('')}
       <blockquote class="mu-quote dev">${L(CLOSE).split('|').map(seg).join('<br>')}</blockquote>
