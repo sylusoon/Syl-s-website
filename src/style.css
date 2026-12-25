@@ -146,6 +146,8 @@ html:not(.webgl) .node .core::before{inset:-9px;opacity:.18}
 html:not(.webgl) .node .label{margin-top:10px;text-shadow:0 0 16px #0c0c11,0 0 4px #0c0c11}
 html:not(.webgl) .map:has(.node.active) .node:not(.active) .label{opacity:.5}
 html:not(.webgl) .node .label{transition:opacity .25s,letter-spacing .35s var(--ease)}
+/* phones: the longer small line under Marginalia takes two lines, so it stays inside the margin */
+@media(max-width:767px){.node[data-id=curiosities] .label small{white-space:normal;width:130px;margin-inline:calc(50% - 65px);text-wrap:balance}}
 html:not(.webgl) .node:hover .label,html:not(.webgl) .node.active .label{letter-spacing:.005em}
 @keyframes twinkle{0%,100%{opacity:.12}50%{opacity:.75}}
 @keyframes glint{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:.9;transform:scale(1.1)}}
