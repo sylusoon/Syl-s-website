@@ -7,7 +7,7 @@
     {id:'own',t:['Leadership & Ventures','创业与组织实践'],lede:['Building from zero.','从零开始搭建。']}
   ];
   const SH=['Shanghai','上海'],BJ=['Beijing','北京'],LA=['Los Angeles','洛杉矶'];
-  /* stats: [figure en, figure zh, caption]; points: [label, text] */
+  /* stats: [figure en, figure zh, caption]; artists: [name, caption], shown above the stats; points: [label, text] */
   const WORK=[
     {group:'intern',slug:'tiktok',title:['TikTok Gaming LIVE','TikTok Gaming LIVE'],role:['Product Intern, Growth Strategy & Operations','产品实习生（增长策略与运营）'],place:LA,date:'2026.02 – 2026.12',
       stats:[['20+','20+',['creator growth campaigns launched and reviewed','主播增长活动（场）']],['~97%','约 97%',['of campaigns hit their core business goal','活动达成核心业务目标']],['~32%','约 32%',['growth in daily streaming time among less-active creators','低活跃主播日均直播时长增长']]],
@@ -56,6 +56,7 @@
         [['Music promotion','音乐推广'],['Supported the promotion of a White Day album and LOOK livestreams, writing 10+ pieces of social copy.','参与白色情人节专辑与 LOOK 直播宣发，撰写社媒推广文案 10 余条。']]]},
 
     {group:'own',slug:'soula',title:['SouLA A Cappella','SouLA A Cappella'],org:['UCLA','UCLA'],role:['President','社团主席'],place:LA,date:['2024.09 – Present','2024.09 – 至今'],more:['#/music',['Hear it in Music','去音乐板块听']],
+      artists:[[['Tia Ray','袁娅维'],['sang together at our UCLA pop-up','UCLA 快闪同台演唱']],[['Wang Leehom','王力宏'],['North America tour promotion','北美巡演推广合作']],[['Waa Wei','魏如萱'],['reposted our cover of her song','原唱转发翻唱作品']],[['Qin Fanqi','秦凡淇'],['liked and commented on our cover','原唱评论点赞翻唱']]],
       stats:[['210K+','21 万+',['followers across platforms within a year','全平台粉丝，一年内']],['2,700+','2,700+',['total audience across three shows','三场演出观众人次']],['+333%','+333%',['annual revenue, year on year','年营收同比增长']]],
       points:[
         [['Content growth','内容增长'],['Started the group’s first social media accounts and led the team running them on Douyin, Xiaohongshu, Bilibili and YouTube, with 60+ music videos published. Passed 100,000 followers in half a year and 210,000 across platforms within a year, with 5 million likes. One cover was reposted by its original singer, Waa Wei (魏如萱).','发起并带队运营乐团首批社交媒体账号，覆盖抖音、小红书、B 站及 YouTube，累计发布 60 余条音乐视频。半年内粉丝突破 10 万，一年内全平台粉丝超 21 万，累计获赞 500 万次。翻唱作品获原唱魏如萱转发。']],
@@ -78,7 +79,7 @@
   ];
 
   /* names and terms the browser's word segmenter gets wrong; they must never split across lines. Longest first. */
-  const KEEP=['疯狂星期四','疯狂老友季','有道小学宝','安永博智隆','网易云音乐','白色情人节','荆刺玫瑰','海洋乌木','禁忌香草','珍华乌木','墨迹天气','福禄思创','雅诗兰黛','百胜中国','网易有道','全地形车','大中华区','第四个月','候选国','单场活动','复盘报告','小红书','袁娅维','王力宏','魏如萱','白麝香','肯德基','麦当劳','宅急送','拼团送','雨天送','单词卡','音乐人','训练班','内蒙古','洛杉矶','实习生','摄影师','创始人','工作室','千次率','客单价','价格带','毛利率','成本率','回报率','点击率','转化率','护手霜','身体乳','沐浴露','经销商','投委会','董事会','备忘录','摩托车','原产地','增值税','小程序','主视觉','时装周','流媒体','亚马逊','形象照','全平台','香水组','制造组','联合会','现金流','再推广','低活跃','商业化','创作者','东南亚','差异化','全散件','海内外','关键词','销售额','消费者','产品线','短视频','订单量','优化后','成交率','发起率','办公楼','资源位','曝光量','关注点','情人节','音乐会','设计师','人民币','同一位','一年内','半年内','项目组','同系列','可信赖','下一次','下一段','加购','拼单','团购','达人','选题','社媒','竞品','词频','舆情','卖点','复盘','榜单','开播','编曲','曲谱','招新','选曲','快闪','获客','复购','营收','创收','获赞','占比','低至','动销','主播','日均','时长','较少','达标','调至','该组','文档','试点','单场','筹办','首届','赛制','线下','线上','电动','对标','品类','组装','访谈','约访','增速','按周','营销','香氛','单篇','首发','电商','客群','买家','时点','礼赠','价差','单品','单价','香调','外送','选配','调研','大份','单人','时段','点餐','转为','重构','二线','一线','获批','回访','问卷','账号','抖音','宣发','板块','三场','两场','同比','带队','乐团','首批','原唱','新老','倒排','选任','专场','参演','春晚','同台','三类','单笔','跨境','测算','付费','官网','首年','再由','人次','余人','余份','余条','余篇','余名','余套','余个','万元','万次','时装','下单','仅约','约为','及其','更好','客户','预算','美元','先进','广告','目标','竞争','需求','上市','上线','全部','最高','单条'];
+  const KEEP=['秦凡淇','翻唱','巡演','疯狂星期四','疯狂老友季','有道小学宝','安永博智隆','网易云音乐','白色情人节','荆刺玫瑰','海洋乌木','禁忌香草','珍华乌木','墨迹天气','福禄思创','雅诗兰黛','百胜中国','网易有道','全地形车','大中华区','第四个月','候选国','单场活动','复盘报告','小红书','袁娅维','王力宏','魏如萱','白麝香','肯德基','麦当劳','宅急送','拼团送','雨天送','单词卡','音乐人','训练班','内蒙古','洛杉矶','实习生','摄影师','创始人','工作室','千次率','客单价','价格带','毛利率','成本率','回报率','点击率','转化率','护手霜','身体乳','沐浴露','经销商','投委会','董事会','备忘录','摩托车','原产地','增值税','小程序','主视觉','时装周','流媒体','亚马逊','形象照','全平台','香水组','制造组','联合会','现金流','再推广','低活跃','商业化','创作者','东南亚','差异化','全散件','海内外','关键词','销售额','消费者','产品线','短视频','订单量','优化后','成交率','发起率','办公楼','资源位','曝光量','关注点','情人节','音乐会','设计师','人民币','同一位','一年内','半年内','项目组','同系列','可信赖','下一次','下一段','加购','拼单','团购','达人','选题','社媒','竞品','词频','舆情','卖点','复盘','榜单','开播','编曲','曲谱','招新','选曲','快闪','获客','复购','营收','创收','获赞','占比','低至','动销','主播','日均','时长','较少','达标','调至','该组','文档','试点','单场','筹办','首届','赛制','线下','线上','电动','对标','品类','组装','访谈','约访','增速','按周','营销','香氛','单篇','首发','电商','客群','买家','时点','礼赠','价差','单品','单价','香调','外送','选配','调研','大份','单人','时段','点餐','转为','重构','二线','一线','获批','回访','问卷','账号','抖音','宣发','板块','三场','两场','同比','带队','乐团','首批','原唱','新老','倒排','选任','专场','参演','春晚','同台','三类','单笔','跨境','测算','付费','官网','首年','再由','人次','余人','余份','余条','余篇','余名','余套','余个','万元','万次','时装','下单','仅约','约为','及其','更好','客户','预算','美元','先进','广告','目标','竞争','需求','上市','上线','全部','最高','单条'];
   const zh=()=>SL_LANG()==='zh';
   /* numbers stay with their unit, ranges stay whole */
   const tie=t=>t.replace(/(\d)–(\d)/g,'$1\u2060–\u2060$2').replace(/([\d+%]) (?=[a-z\u4e00-\u9fff])/g,'$1\u00a0');
@@ -118,7 +119,7 @@
   function detail(w){
     const n=WORK.indexOf(w),next=WORK[(n+1)%WORK.length],last=w.points.length-1;
     chapter('work',{title:T(w.title[0],w.title[1]),dekHtml:`<p class="cdek dev">${orgRole(w)}</p><p class="wk-meta dev">${when(w).join(' <span class="wk-dot">·</span> ')}</p>`,sub:String(n+1),back:['#/work',T('All selected work','全部经历')],
-      body:`${tabs(w.group)}<div class="col wk">${w.stats?`<div class="mu-stats wk-stats dev">${w.stats.map(s=>`<div class="mu-stat"><b>${esc(T(s[0],s[1]))}</b><span>${S(s[2])}</span></div>`).join('')}</div>`:''}
+      body:`${tabs(w.group)}<div class="col wk">${w.artists?`<div class="mu-stats wk-artists dev" role="group" aria-label="${T('Artists','合作与互动艺人')}">${w.artists.map(a=>`<div class="mu-stat"><b>${nb(a[0])}</b><span>${S(a[1])}</span></div>`).join('')}</div>`:''}${w.stats?`<div class="mu-stats wk-stats dev">${w.stats.map(s=>`<div class="mu-stat"><b>${esc(T(s[0],s[1]))}</b><span>${S(s[2])}</span></div>`).join('')}</div>`:''}
       <div class="wk-points">${w.points.map((p,i)=>`<section class="dev"><h2>${S(p[0])}</h2><p>${S(p[1])}${i===last?FIN:''}</p></section>`).join('')}</div>
       ${w.more?`<p class="aside-link wk-more dev"><a href="${w.more[0]}">${S(w.more[1])} →</a></p>`:''}
       <nav class="wk-next dev" aria-label="${T('Next experience','下一段经历')}"><a href="#/work/${next.slug}"><small>${T('Next','下一段')}</small><span>${S(next.title)} →</span></a></nav></div>`});
