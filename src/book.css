@@ -149,7 +149,7 @@ html[data-cc].cc-lock .cc-lag .rec{opacity:1;transform:scale(1);margin:-46px 0 0
 .felis-card .fc-k a{color:#8fb3ff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:color .2s}.felis-card .fc-k a:hover{color:#b5ccff}
 .felis-card p:last-of-type{margin-bottom:0}
 /* ——— film grain ——— */
-.book .wk-part{margin-top:46px}.book .wk-part:first-of-type{margin-top:10px}.book .wk-part .sh{margin-top:0}.book .wk-lede{text-align:center;font-style:italic;margin:-4px 0 0;opacity:.8}
+.book .wk-part{margin-top:46px}.book .wk-part:first-of-type{margin-top:10px}.book .wk-part .sh{margin-top:0}
 
 /* Journey */
 .book .journey{max-width:980px;margin:56px auto 20px;padding:0 20px;position:relative}
