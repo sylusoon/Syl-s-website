@@ -25,8 +25,11 @@ must be a translation that is 信、达、雅 (faithful, fluent, elegant):
 - Fluent: it reads as if written in English, not word for word from the Chinese.
 - Elegant: match the tone and rhythm of the original, above all in titles and short lines.
 
-Exception, by Sylvia's choice: the link home reads "Back to Syl’s Universe" on every page in
-both languages. Do not translate it.
+Exceptions, by Sylvia's choice:
+
+- The link home reads "Back to Syl’s Universe" on every page in both languages. Do not translate it.
+- The Obscura artist statement (`#/lens/obscura`) shows its English text in both languages. The
+  link to it, the page's subtitle and the way back are still translated.
 
 If Sylvia gives only one language, write the other and show it to her to check.
 
