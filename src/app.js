@@ -11,7 +11,10 @@ let motionOff=reduceQuery.matches;   // motion is part of the work; only the OS-
 function applyMotion(){document.documentElement.classList.toggle('reduce',motionOff);window.Universe?.setMotion(motionOff)}applyMotion();
 
 reduceQuery.addEventListener('change',e=>{if(e.matches){motionOff=true;applyMotion()}});
-panel.innerHTML='<p class="som-h">Contents</p>'+SITE.sections.map((s,i)=>`<a href="${href(s)}"><span class="sn">${['I','II','III','IV','V','VI','VII'][i]}.</span><span class="st">${esc(s.label)}</span><span class="sl"></span><span class="ss">${esc(s.subtitle)}</span></a>`).join('')+'<a class="som-home" href="#/">← Back to the stars</a>';
+/* The Index: the button left of the music note on the home page. Pointing at a row lights its nebula. */
+function fillMenu(){if(!panel||!menu)return;const name=T('Index','索引');menu.setAttribute('aria-label',name);menu.title=name;panel.setAttribute('aria-label',name);
+  panel.innerHTML=SITE.sections.map(s=>`<a href="${href(s)}" data-sec="${s.id}"><span class="sn">${chapterNo(s.id)}</span><span class="st">${esc(s.label)}</span></a>`).join('');
+  panel.querySelectorAll('a').forEach(a=>{const on=()=>showPreview(a.dataset.sec),off=()=>showPreview(null);a.addEventListener('mouseenter',on);a.addEventListener('focus',on);a.addEventListener('mouseleave',off);a.addEventListener('blur',off)})}
 function closeMenu(){if(!panel||!menu)return;panel.hidden=true;menu.setAttribute('aria-expanded','false')}
 menu?.addEventListener('click',()=>{panel.hidden=!panel.hidden;menu.setAttribute('aria-expanded',String(!panel.hidden))});
 document.addEventListener('click',e=>{if(menu&&!panel.hidden&&!panel.contains(e.target)&&!menu.contains(e.target))closeMenu()});
@@ -282,7 +285,7 @@ function bookNotFound(){
 }
 
 const NAVZ={'#/work':'工作','#/music':'音乐','#/lens':'镜头','#/connect':'联系'};
-function paintLang(){const zh=SL_LANG()==='zh';
+function paintLang(){const zh=SL_LANG()==='zh';fillMenu();
   document.querySelectorAll('.lang-switch [data-lang]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.lang===SL_LANG())));
   document.querySelectorAll('.topnav a').forEach(x=>{x.dataset.en??=x.textContent;x.textContent=zh?(NAVZ[x.getAttribute('href')]||x.dataset.en):x.dataset.en});
   document.querySelectorAll('.footer .fl a').forEach(x=>{x.dataset.en??=x.textContent;x.textContent=zh&&x.dataset.en==='Email'?'邮箱':x.dataset.en})}

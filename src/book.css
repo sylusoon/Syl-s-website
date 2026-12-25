@@ -81,17 +81,15 @@ html.book:not(.cc-light) .cc-pt .dot{background:#fff;box-shadow:none}
 @media (prefers-reduced-motion:reduce){.book .dev{opacity:1;filter:none;transition:none}.book.perdu .pcat svg{animation:none}}
 .book .prose.plain p:first-child::first-letter{float:none;font:inherit;margin:0}
 /* ——— Sommaire: the top-right contents, set like a French table of contents ——— */
-html #menu-panel{position:fixed!important;left:auto!important;right:clamp(16px,4vw,48px)!important;top:72px!important;z-index:40!important;max-height:calc(100vh - 96px);overflow:auto;width:min(460px,calc(100vw - 32px));background:#000;border:.5px solid #fff;padding:22px 26px 16px;box-shadow:0 20px 60px #000c;font-family:'EB Garamond',Garamond,serif;color:#fff}
-html.book.jour #menu-panel{background:#fff;color:#000;border-color:#000}
-#menu-panel .som-h{margin:0 0 12px;text-align:center;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
-html #menu-panel a{display:grid;grid-template-columns:2.4em auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:baseline;min-height:0;padding:9px 0;border:0;font-size:15px;background:none}
-#menu-panel .sn{font:500 14px 'Cormorant Garamond',serif}
-#menu-panel .st{font:500 22px/1.15 'Cormorant Garamond',serif;transition:letter-spacing .4s}
-#menu-panel .sl{height:1px;transform:translateY(-5px);background:radial-gradient(circle,currentColor .7px,transparent 1px) 0 0/7px 1px repeat-x;opacity:.8}
-#menu-panel .ss{grid-column:2/4;font-style:italic;font-size:14px;opacity:.85}
-html #menu-panel a:hover{background:none}#menu-panel a:hover .st{font-style:italic;letter-spacing:.01em}
-html #menu-panel a.som-home{display:block;text-align:center;margin-top:10px;padding-top:12px;border-top:.5px solid currentColor;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
-/* ——— header Map / Index switch ——— */
+#menu-panel{position:absolute;right:clamp(20px,4.5vw,76px);top:70px;z-index:20;padding:12px 26px 12px 20px;border:.5px solid var(--line);border-radius:16px;background:rgba(14,14,20,.985);box-shadow:0 20px 60px #0009;font-family:'EB Garamond','FZ YueSong','Noto Serif SC',serif;color:var(--white);animation:idxIn .35s var(--ease)}
+#menu-panel a{display:grid;grid-template-columns:2.2em auto;align-items:center;min-height:40px;white-space:nowrap;opacity:.86;transition:opacity .25s}
+#menu-panel .sn{font:500 13px 'Cormorant Garamond',serif;letter-spacing:.06em;color:var(--muted)}
+#menu-panel .st{font-size:17px}
+#menu-panel a:hover,#menu-panel a:focus-visible{opacity:1}
+#menu-panel:has(a:hover) a:not(:hover){opacity:.45}
+@keyframes idxIn{from{opacity:0;transform:translateY(-6px)}}
+@media(max-width:767px){#menu-panel{right:18px;top:62px}#menu-panel a{min-height:44px}}
+@media(prefers-reduced-motion:reduce){#menu-panel{animation:none}}
 .top-switch{display:flex;gap:2px;padding:3px;border:.5px solid var(--line);border-radius:30px}
 .top-switch button{padding:7px 14px;border-radius:20px;font:inherit;font-size:12px;letter-spacing:.06em;color:var(--muted);background:none;border:0;cursor:pointer;transition:background .3s,color .3s}
 .top-switch button[aria-pressed=true]{background:var(--white);color:var(--black)}
@@ -113,6 +111,11 @@ html.book .top-switch button[aria-pressed=true]{background:var(--bi);color:var(-
 .sound .hd{fill:currentColor}
 .sound .sl{stroke:currentColor;stroke-width:1.2;opacity:0;transition:opacity .3s}
 .sound:hover{border-color:currentColor}
+.idx{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:.5px solid var(--line);color:var(--white);transition:border-color .3s}
+.idx svg{width:19px;height:19px;fill:currentColor}
+.idx .ln{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round}
+.idx:hover,.idx[aria-expanded=true]{border-color:currentColor}
+html.book .idx{display:none}
 .sound.off{opacity:.55}.sound.off .sl{opacity:1}
 .sound:not(.off) svg{animation:noteBob 2.6s ease-in-out infinite}
 @keyframes noteBob{50%{transform:translateY(-1.5px) rotate(-3deg)}}
