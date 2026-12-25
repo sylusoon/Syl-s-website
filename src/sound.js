@@ -222,12 +222,23 @@
   }
   document.addEventListener('visibilitychange', () => {   // stay quiet in background tabs
     if (!bgmStarted || !on) return;
-    if (document.hidden) { ctx.suspend(); bgmEl?.pause(); } else { ctx.resume(); bgmEl?.play().catch(() => {}); bgmNext = Math.max(bgmNext, ctx.currentTime + 0.3); }
+    if (document.hidden) { ctx.suspend(); bgmEl?.pause(); } else { ctx.resume().catch(() => {}); bgmEl?.play().catch(() => {}); bgmNext = Math.max(bgmNext, ctx.currentTime + 0.3); }
   });
 
   // ---------- unlock on the first gesture ----------
+  // iPhone and iPad need three things the desktop browsers don't:
+  //  · a touch only counts as permission to play when the finger lifts (touchend / click), never on
+  //    pointerdown, so the unlock below also listens for those;
+  //  · the context has to start a sound inside that gesture, so a one-sample silent buffer is played;
+  //  · with the ring/silent switch on, Safari mutes Web Audio unless the page says it is playing media.
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  function unlock() {
+    if (ctx.state === 'running') return;
+    ctx.resume().catch(() => {});
+    try { const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, 22050); s.connect(ctx.destination); s.start(0); } catch (e) {}
+  }
   function wake() {
-    if (ctx.state === 'suspended') ctx.resume();
+    unlock();
     loadExtras();
     if (on && !bgmStarted) setTimeout(startMusic, 700);   // the click's own note first, then the music drifts in
   }
@@ -243,7 +254,7 @@
   addEventListener('pointerdown', (e) => {
     if (e.button !== 0) return;
     const el = e.target instanceof Element ? e.target : null;
-    if (el && (el.closest('#sound') || el.closest('.cc-lab'))) return;
+    if (el && (el.closest('#sound') || el.closest('.cc-lab') || el.closest('.mu-taste'))) return;   // the record player makes its own sound
     if (!on) return;
     wake();
     const node = el && el.closest('.node[data-id]');
@@ -256,6 +267,7 @@
     });
   }, true);
   addEventListener('keydown', (e) => { if (on && (e.key === 'Enter' || e.key === ' ')) wake(); }, true);
+  ['touchend', 'click'].forEach((type) => addEventListener(type, () => { if (on && ctx.state !== 'running') unlock(); }, true));
   const INSTR = { lens: 'harp', about: 'cello', work: 'drum', music: 'ebass' };
 
   // hovering a nebula on the map
@@ -273,7 +285,7 @@
     master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t);
     master.gain.linearRampToValueAtTime(on ? 1 : 0, t + (on ? 0.05 : 0.6));
     if (on) {
-      if (ctx.state === 'suspended') ctx.resume();
+      unlock();
       ready.then(() => piano(0.5, 0.6));
       if (!bgmStarted) setTimeout(startMusic, 700);
       else { bgmEl?.play().catch(() => {}); bgmNext = Math.max(bgmNext, ctx.currentTime + 0.3); }

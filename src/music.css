@@ -1,0 +1,170 @@
+/* Music chapter (SouLA A Cappella). Black and white, like the rest of the book. */
+.book .mu{max-width:38em}
+.book .mu p,.book .mu li,.book .mu blockquote{hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal}
+html:lang(zh-Hans) .book .mu :is(p,li,blockquote,figcaption){line-break:strict}
+.book .mu :is(.mu-prose p,.mu-run p,.mu-done p){text-align:left!important}
+.book .mu{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+.book .mu .nw{white-space:nowrap}
+
+.book .mu-epi{margin:0 auto 42px;text-align:center;font:italic 500 clamp(22px,2.6vw,28px)/1.5 var(--disp)}
+html:lang(zh-Hans) .book .mu-epi{font-style:normal;letter-spacing:.06em}
+
+.book .mu-photo{margin:0 0 10px}
+.book .mu-photo.wide{margin-left:calc(-1 * min(6vw,70px));margin-right:calc(-1 * min(6vw,70px))}
+.book .mu-photo img{display:block;width:100%;height:auto}
+.book .mu-photo figcaption{margin-top:8px;font-size:14px;line-height:1.5;font-style:italic;opacity:.75}
+.book .mu-photo.wide figcaption{padding:0 min(6vw,70px)}
+@media(max-width:700px){.book .mu-photo.wide{margin-left:-20px;margin-right:-20px}.book .mu-photo.wide figcaption{padding:0 20px}}
+
+.book .mu-tag{margin:-6px 0 26px;text-align:center;font-style:italic;font-size:16px;opacity:.8}
+.book .mu-prose p{text-wrap:pretty}
+
+.book .mu-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:40px 0 8px;border-top:.5px solid var(--bi);border-bottom:.5px solid var(--bi)}
+.book .mu-stat{padding:22px 14px;text-align:center}
+.book .mu-stat+.mu-stat{border-left:.5px solid var(--bi)}
+.book .mu-stat b{display:block;font:500 clamp(30px,4.2vw,44px)/1.05 var(--disp);font-variant-numeric:lining-nums;letter-spacing:-.01em;white-space:nowrap}
+.book .mu-stat>span{display:block;margin-top:8px;font-size:14.5px;line-height:1.45;font-style:italic}
+@media(max-width:640px){.book .mu-stats{grid-template-columns:1fr}.book .mu-stat+.mu-stat{border-left:0;border-top:.5px solid var(--bi)}}
+
+.book .mu-done{list-style:none;margin:0;padding:0;border-top:.5px solid var(--bi)}
+.book .mu-done li{padding:16px 0 14px;border-bottom:.5px solid var(--bi)}
+.book .mu-dh{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.book .mu-dh b{font:500 24px/1.25 var(--disp);font-variant-numeric:lining-nums}
+.book .mu-dh i{flex:none;font-style:normal;font-size:13px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.book .mu-done p{margin:6px 0 0;font-size:17px;line-height:1.6;text-wrap:pretty}
+.book .mu-done li:first-child .mu-dh b{font-style:italic}
+
+.book .mu-quote{margin:44px auto 34px;padding:0;text-align:center;font:italic 500 clamp(21px,2.4vw,25px)/1.5 var(--disp)}
+html:lang(zh-Hans) .book .mu-quote{font-style:normal;letter-spacing:.05em}
+.book .mu-run p{text-wrap:pretty;margin-bottom:18px}
+.book .mu-run + .mu-photo{margin-top:30px}
+
+.book .mu-handle{text-align:center;margin:0;font:500 clamp(26px,3.4vw,34px)/1.2 var(--disp);font-variant-numeric:lining-nums}
+.book .mu-plats{text-align:center;margin:10px 0 6px;font-size:16px;line-height:1.9}
+.book .mu-plats a,.book .mu-plats span:not(.mu-sep){white-space:nowrap}
+.book .mu-plats a{border-bottom:.5px solid currentColor}
+.book .mu-sep{margin:0 .3em;opacity:.45}
+.book .mu-mail{text-align:center;font-size:15px;font-style:italic;margin:4px 0 0}
+.book .mu-mail a{white-space:nowrap}
+
+/* ——— Syl's Taste: the record player under the chapter title ——— */
+.book .mu-taste{max-width:1120px;margin:-6px auto 84px;padding:0 clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,340px) .5px minmax(0,1fr);gap:clamp(28px,4.5vw,64px);align-items:stretch}
+.book .mu-taste .tt-left{min-width:0}
+.book .mu-taste .tt-rule{display:block;background:var(--bi);opacity:.55;width:.5px}
+.book .mu-taste .tt-right{min-height:100%}
+.book .mu-taste .tt{position:relative;aspect-ratio:640/500;width:100%}
+.book .mu-taste .disc{position:absolute;left:0;top:0;width:78.125%;aspect-ratio:1;border-radius:50%;background:#0a0a0a;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  box-shadow:0 0 0 .5px rgba(255,255,255,.28),0 26px 50px -12px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.35)}
+html.jour .book .mu-taste .disc{box-shadow:0 0 0 .5px rgba(0,0,0,.6),0 26px 46px -14px rgba(0,0,0,.42),0 4px 9px rgba(0,0,0,.22)}
+.book .mu-taste .disc:active{cursor:grabbing}
+.book .mu-taste .rot{position:absolute;inset:0;border-radius:50%;will-change:transform}
+.book .mu-taste .rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.book .mu-taste .rings circle{fill:none;stroke:transparent;stroke-width:.9;transition:stroke .25s}
+.book .mu-taste .rings circle.on{stroke:rgba(255,255,255,.88)}
+.book .mu-taste .rings .base{fill:#0a0a0a}
+.book .mu-taste .rings .fg{fill:none;stroke:rgba(255,255,255,.075);stroke-width:1}
+.book .mu-taste .sheen{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.book .mu-taste .tt-cap{margin:0 0 14px;font:italic 400 15px var(--disp);letter-spacing:.04em;opacity:.75}
+/* the paper label: white, black type, the cat */
+.book .mu-taste .lbl{position:absolute;inset:33.5%;border-radius:50%;container-type:inline-size;color:#0b0b0b;overflow:hidden;
+  background:radial-gradient(circle at 34% 24%,#fff 0,#f3f2ef 58%,#e6e5e1 100%);box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.book .mu-taste .lbl::after{content:'';position:absolute;inset:4.5%;border-radius:50%;border:.5px solid rgba(0,0,0,.35);pointer-events:none}
+.book .mu-taste .lbl>*{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;line-height:1}
+.book .mu-taste .l-hole{top:50%;width:6.4cqw;height:6.4cqw;border-radius:50%;background:#060606;transform:translate(-50%,-50%);box-shadow:inset 0 1px 2px #000,0 0 0 .6cqw #d9d8d4}
+.book .mu-taste .lbl b{top:70%;transform:translate(-50%,-50%);font:400 16cqw/1 'Pinyon Script',var(--disp);letter-spacing:0;padding:0 .1em}
+/* the tonearm: thin silver lines, swings onto the groove that is playing */
+.book .mu-taste .arm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.book .mu-taste .arm-g{transition:transform 1.5s cubic-bezier(.3,.6,.2,1);transform-box:view-box}
+.book .mu-taste .a-rod{stroke:#b9b9be;stroke-width:3.2;stroke-linecap:round}
+.book .mu-taste .a-cw{stroke:#b9b9be;stroke-width:12;stroke-linecap:round}
+.book .mu-taste .a-head{fill:#cfcfd3;stroke:#7d7d83;stroke-width:.8}
+.book .mu-taste .a-piv{fill:none;stroke:#b9b9be;stroke-width:1.4}
+.book .mu-taste .a-piv+.a-piv{fill:#b9b9be}
+html.jour .book .mu-taste :is(.a-rod,.a-cw,.a-piv){stroke:#8e8e94}html.jour .book .mu-taste .a-piv+.a-piv{fill:#8e8e94}
+/* controls under the record */
+.book .mu-taste .tt-ctl{margin-top:18px}
+.book .mu-taste .tt-play{display:inline-flex;align-items:center;gap:10px;margin:0 0 12px;padding:6px 0;font:500 19px var(--disp);color:inherit;background:none;border:0;border-bottom:.5px solid currentColor;cursor:pointer}
+.book .mu-taste .tt-ic{width:9px;height:11px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.book .mu-taste.playing .tt-ic{clip-path:polygon(0 0,35% 0,35% 100%,0 100%,0 0,65% 0,100% 0,100% 100%,65% 100%,65% 0)}
+.book .mu-taste .tt-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.book .mu-taste .tt-list button{display:block;width:100%;text-align:left;padding:3px 0;font:13.5px/1.35 var(--text);color:inherit;background:none;border:0;cursor:pointer;white-space:nowrap;opacity:.7;transition:opacity .25s}
+.book .mu-taste .tt-list small{display:inline-block;width:2.1em;font-size:10px;letter-spacing:.08em;font-variant-numeric:lining-nums;opacity:.7}
+.book .mu-taste .tt-list button:hover,.book .mu-taste .tt-list button.on{opacity:1}
+.book .mu-taste .tt-list button.on{font-style:italic;text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:4px}
+@media(max-width:760px){
+  .book .mu-taste{grid-template-columns:1fr;gap:26px;margin-bottom:60px}
+  .book .mu-taste .tt{max-width:380px;margin:0 auto}
+  .book .mu-taste .tt-ctl{max-width:380px;margin:18px auto 0}
+  .book .mu-taste .tt-list button{padding:7px 0}
+  .book .mu-taste .tt-rule{width:auto;height:.5px}
+  .book .mu-taste .tt-right:empty,.book .mu-taste .tt-right:empty~*,.book .mu-taste .tt-rule:has(+.tt-right:empty){display:none}
+}
+
+/* the long chapter title */
+.book[data-ch="music"] .chead h1{max-width:16em;font-size:clamp(26px,3.4vw,42px);line-height:1.12;text-wrap:balance;hyphens:none;-webkit-hyphens:none}
+.book[data-ch="music"] .chead h1 .nw{white-space:nowrap}
+
+/* right column: Sylvia's words */
+.book .mu-taste .tt-right{align-self:center}
+.book .mu-intro p{margin:0 0 18px;text-align:left;hyphens:none;-webkit-hyphens:none;text-wrap:pretty;font-size:18px;line-height:1.75}
+html:lang(zh-Hans) .book .mu-intro p{line-break:strict;line-height:1.95;text-align:justify}
+.book .mu-intro p:last-child{margin:26px 0 0;font:italic 500 21px/1.5 var(--disp)}
+html:lang(zh-Hans) .book .mu-intro p:last-child{font-style:normal;font-weight:600;font-size:18px;text-align:left}
+
+/* platforms under the intro */
+.book .mu-plat{margin-top:22px}
+.book .mu-icons{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:flex-start}
+.book .mu-icons>*{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:44px;text-decoration:none;color:inherit;opacity:.85;transition:opacity .25s}
+.book .mu-icons a:hover{opacity:1}
+.book .mu-icons svg{width:22px;height:22px;fill:currentColor}
+.book .mu-icons span{font-size:11.5px;letter-spacing:.06em;white-space:nowrap}
+.book .mu-at{margin:16px 0 0;font:500 22px var(--disp)}
+
+/* the startup, part by part */
+.book .mu-part{margin:0 0 40px;padding-top:26px;border-top:.5px solid var(--bi)}
+.book .mu-part header{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.book .mu-no{font:500 15px var(--disp);letter-spacing:.08em;opacity:.7;min-width:2.2em}
+.book .mu-part h2{margin:0;display:flex;align-items:baseline;gap:12px;font:500 30px/1.1 var(--disp)}
+.book .mu-kz{font-size:18px;letter-spacing:.12em;opacity:.8}
+.book .mu-body{padding-left:calc(2.2em + 14px)}
+.book .mu-body p{margin:0 0 12px;text-align:left;hyphens:none;-webkit-hyphens:none;text-wrap:pretty}
+.book .mu-li{margin:0;padding:0;list-style:none}
+.book .mu-li li{position:relative;padding:0 0 10px 1.2em;text-wrap:pretty}
+.book .mu-li li::before{content:'';position:absolute;left:0;top:.72em;width:.5em;height:.5px;background:currentColor}
+.book .mu-s4{grid-template-columns:repeat(4,1fr);margin:22px 0 0}
+.book .mu-s4 .mu-stat{padding:18px 8px}
+.book .mu-s4 .mu-stat b{font-size:clamp(26px,3vw,36px)}
+.book .mu-s4 .mu-stat>span{font-size:13.5px}
+.book .mu-part + .mu-photo{margin:-8px 0 44px}
+@media(max-width:760px){
+  .book .mu-body{padding-left:0}
+  .book .mu-s4{grid-template-columns:1fr 1fr}
+  .book .mu-s4 .mu-stat:nth-child(3){border-left:0}
+  .book .mu-s4 .mu-stat:nth-child(n+3){border-top:.5px solid var(--bi)}
+  .book .mu-s4 .mu-stat:nth-child(2){border-top:0}
+  .book .mu-s4 .mu-stat:nth-child(2n){border-left:.5px solid var(--bi)}
+}
+/* SouLA videos (open on Xiaohongshu) */
+.book .mu-vids{list-style:none;margin:14px 0 0;padding:0;border-top:.5px solid var(--bi,currentColor)}
+.book .mu-vids li{border-bottom:.5px solid var(--bi,currentColor)}
+.book .mu-vids a{display:flex;align-items:center;gap:14px;padding:12px 2px;color:inherit;text-decoration:none;transition:opacity .25s}
+.book .mu-vids a:hover{opacity:.7}
+.book .mu-vids i{flex:none;width:30px;height:30px;border:.5px solid currentColor;border-radius:50%;display:grid;place-items:center}
+.book .mu-vids i svg{width:10px;height:10px;fill:currentColor;margin-left:2px}
+.book .mu-vt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.book .mu-vt b{font-weight:500;font-size:16px;line-height:1.4}
+.book .mu-vt small{font-size:12px;letter-spacing:.04em;opacity:.7}
+.book .mu-vids em{flex:none;font-style:normal;font-size:12px;letter-spacing:.06em;opacity:.75;white-space:nowrap}
+.book .mu .nw,.book .mu-vids .nw{white-space:nowrap}
+/* five growth figures: reach on top (2), multipliers below (3) */
+.book .mu-s5{grid-template-columns:repeat(6,1fr)}
+.book .mu-s5 .mu-stat:nth-child(-n+2){grid-column:span 3}
+.book .mu-s5 .mu-stat:nth-child(n+3){grid-column:span 2;border-top:.5px solid var(--bi)}
+.book .mu-s5 .mu-stat:nth-child(3){border-left:0}
+@media(max-width:760px){
+  .book .mu-s5{grid-template-columns:1fr 1fr}
+  .book .mu-s5 .mu-stat:nth-child(n){grid-column:auto;border-left:.5px solid var(--bi);border-top:.5px solid var(--bi)}
+  .book .mu-s5 .mu-stat:nth-child(odd){border-left:0}
+  .book .mu-s5 .mu-stat:nth-child(-n+2){border-top:0}
+  .book .mu-s5 .mu-stat:nth-child(5){grid-column:span 2}
+}

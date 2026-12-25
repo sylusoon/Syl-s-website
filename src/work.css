@@ -1,0 +1,51 @@
+/* Selected Work chapter. Black and white, like the rest of the book. */
+.book .wk{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+.book .wk :is(p,h2,b,i,span){hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal}
+/* The 悦宋 file is a small subset; one full Chinese face keeps these pages from mixing two inside a line. */
+html:lang(zh-Hans) .book[data-ch="work"]{--disp:'Cormorant Garamond','Noto Serif SC',serif;--text:'EB Garamond','Noto Serif SC',serif}
+html:lang(zh-Hans) .book[data-ch="work"] :is(p,h2){line-break:strict}
+html:lang(zh-Hans) .book[data-ch="work"] :is(.cdek,.wk-lede,.entries i,.mu-stat>span,.wk-next span){font-style:normal}
+
+.book .wk .entries a{grid-template-columns:minmax(0,1fr) auto;gap:4px 24px}
+.book .wk .entries b{line-height:1.2}
+.book .wk .entries i{line-height:1.45}
+.book .wk .entries a>span{display:flex;flex-direction:column;align-items:flex-end;gap:4px;letter-spacing:.06em}
+html:lang(zh-Hans) .book[data-ch="work"] h1{font-family:var(--disp)}
+.book .wk .entries a>span .nw{align-self:auto}
+.book .wk .entries a>span .nw+.nw{opacity:.7}
+.book .wk .entries b span,.book .wk .entries i span{font-size:inherit;letter-spacing:inherit;text-transform:none}
+.book .wk-dot{opacity:.55}
+.book .wk-meta{margin:10px 0 0;font-size:16px;letter-spacing:.04em;opacity:.75;font-variant-numeric:lining-nums}
+
+.book .wk-stats{margin:0 0 52px}
+.book .wk-points section+section{margin-top:34px}
+.book .wk-points h2{margin:0 0 6px;font:500 25px/1.25 var(--disp)}
+.book .wk-points p{margin:0;text-align:left;text-wrap:pretty}
+.book .wk-more{margin-top:44px}
+.book .wk-next{margin-top:64px;padding-top:22px;border-top:.5px solid var(--bi)}
+.book .wk-next a{display:flex;flex-direction:column;gap:2px}
+.book .wk-next small{letter-spacing:.14em;text-transform:uppercase;font-size:.78em;opacity:.75}
+.book .wk-next a>span{font:italic 500 26px/1.3 var(--disp)}
+html:lang(zh-Hans) .book .wk-points h2{font-size:21px;font-weight:600}
+@media(max-width:640px){
+  .book .wk .entries a{grid-template-columns:minmax(0,1fr)}
+  .book .wk .entries a>span{grid-row:auto;grid-column:1;flex-direction:row;justify-content:flex-start;gap:14px;margin-top:4px}
+}
+
+/* Two tabs: Internships / Leadership & Ventures */
+.book[data-ch="work"] .cbody{position:relative}
+.book .wk-tabs button{display:block;padding:12px 0 12px 18px;border:0;border-left:.5px solid transparent;background:none;color:var(--bi);font:500 19px/1.3 var(--disp);text-align:left;white-space:nowrap;cursor:pointer;opacity:.5;transition:opacity .3s,border-color .3s}
+.book .wk-tabs button:hover,.book .wk-tabs button[aria-current]{opacity:1}
+.book .wk-tabs button[aria-current]{border-color:var(--bi)}
+.book .wk-tabs button:focus-visible{outline:1px solid var(--bi);outline-offset:3px;opacity:1}
+html:lang(zh-Hans) .book .wk-tabs button{font-size:17px}
+@media(min-width:1120px){
+  .book .wk-tabs{position:absolute;top:0;bottom:0;right:calc(50% + 17em + 28px)}
+  .book .wk-tabs>div{position:sticky;top:calc(var(--rh,70px) + 40px)}
+}
+@media(max-width:1119px){
+  .book .wk-tabs{position:sticky;top:calc(var(--rh,52px) - 1px);z-index:4;margin:0 0 36px;background:var(--bp);border-bottom:.5px solid var(--bi)}
+  .book .wk-tabs>div{display:flex;justify-content:center;gap:28px;padding:0 16px}
+  .book .wk-tabs button{padding:13px 0 11px;border-left:0;border-bottom:1.5px solid transparent;font-size:17px}
+  html:lang(zh-Hans) .book .wk-tabs button{font-size:16px}
+}
