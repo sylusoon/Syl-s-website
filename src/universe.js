@@ -870,6 +870,16 @@ import * as THREE from './vendor/three.module.min.js';
     ready: true,
   };
 
+  // app.js may have drawn the page already (it stops waiting for this module after a few seconds on slow
+  // connections). Pick up whatever is on screen now, so a late start still turns into the 3D view.
+  const drawnMap = document.querySelector('.map');
+  if (drawnMap) window.Universe.attachMap(drawnMap);
+  else {
+    const m = location.hash.match(/^#\/([\w-]+)/);
+    if (m && nodes[m[1]]) setView('page', m[1]);
+    else if (document.querySelector('.sommaire')) setView('index');
+  }
+
   resize();
   requestAnimationFrame(frame);
 })();
