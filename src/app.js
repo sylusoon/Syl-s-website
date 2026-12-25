@@ -52,10 +52,11 @@ function route(focus=true){resizeObserver?.disconnect();closeMenu();document.bod
 const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 const CAT_SVG=`<svg viewBox="138 144 310 746" aria-hidden="true"><path d="${document.querySelector('.mark.logo path')?.getAttribute('d')||''}"/></svg>`;
 const FIN='<i class="fin" aria-hidden="true"></i>';
+const HOME_LINK='Back to Syl’s Universe';   // stays in English on the Chinese pages too (Sylvia's choice)
 const chapterNo=id=>ROMAN[SITE.sections.findIndex(s=>s.id===id)]||'';
 const chLabel=id=>chapterNo(id);
 /* words the segmenter splits; a word joiner keeps them whole. Longest first. */
-const KEEP_ZH=['北卡罗来纳','转瞬即逝','尽我所能','安娜堡','密歇根','天际线','能动性','内驱力','碎片化','高反差','悖论','转译','蜕变','较为','逃离','纹理','瞥见','观者','展厅','展板','景观','并置','知晓','抓拍','走动','触及','两种','两幅','两件','两块','两个','多张','空无','领地','而非','一侧','横向','跃上','纵向','纵深','求索','求学','始于','满绩','转学','途经','此前','此处','交汇','共情','终将','热衷','倒推','长线','启封','私密','冲扫','扫街','未被'];
+const KEEP_ZH=['北卡罗来纳','转瞬即逝','尽我所能','安娜堡','密歇根','天际线','能动性','内驱力','碎片化','高反差','悖论','转译','蜕变','较为','逃离','纹理','瞥见','观者','展厅','展板','景观','并置','知晓','抓拍','走动','触及','两种','两幅','两件','两块','两个','多张','空无','领地','而非','一侧','横向','跃上','纵向','纵深','求索','求学','始于','满绩','转学','途经','此前','此处','交汇','共情','终将','热衷','倒推','长线','启封','私密','冲扫','扫街','未被','显影'];
 const whole=t=>KEEP_ZH.reduce((a,w)=>a.split(w).join([...w].join('\u2060')),String(t));
 /* Chinese: keep each word on one line (e.g. never 加|州) */
 const segDom=root=>{if(!root||SL_LANG()!=='zh'||!window.Intl?.Segmenter)return;const S=new Intl.Segmenter('zh',{granularity:'word'}),w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!/[\u4e00-\u9fff]/.test(n.data))return;const f=document.createDocumentFragment();for(const x of S.segment(whole(n.data))){if(x.isWordLike&&x.segment.length>1){const s=document.createElement('span');s.className='nw';s.textContent=x.segment;f.append(s)}else f.append(x.segment)}n.replaceWith(f)})};
@@ -67,7 +68,7 @@ function chapter(id,{title,dek,dekHtml,rc,body,sub,back}){
   const s=sec(id),i=SITE.sections.findIndex(x=>x.id===id),next=SITE.sections[(i+1)%SITE.sections.length],n=chapterNo(id);
   const jour=bookNight();
   main.innerHTML=`<article class="book" data-ch="${esc(id)}">
-  <div class="rh"><a class="back" href="${back?back[0]:'#/'}">← <span>${back?esc(back[1]):T("Back to Syl's Universe",'回到 Syl 的宇宙')}</span></a><span class="rc">${esc(rc||s.label)}</span>
+  <div class="rh"><a class="back" href="${back?back[0]:'#/'}">← ${back?`<span>${esc(back[1])}</span>`:`<span lang="en">${HOME_LINK}</span>`}</a><span class="rc">${esc(rc||s.label)}</span>
     <span class="rr"><button class="jn" type="button" aria-label="Switch between night and day pages"><span class="${jour?'':'on'}">${T('Night','夜')}</span> · <span class="${jour?'on':''}">${T('Day','昼')}</span></button><span class="folio">${n}${sub?'.'+esc(sub):''}</span></span></div>
   <header class="chead"><p class="cno dev">${chLabel(id)}</p><h1 class="dev">${seg(title||s.label)}</h1>${dekHtml||`<p class="cdek dev">${seg(dek||s.subtitle)}</p>`}<div class="orn dev" aria-hidden="true">⁂</div></header>
   <div class="cbody">${body}</div>
@@ -277,7 +278,7 @@ function bookConnect(){
 }
 function bookNotFound(){
   bookNight();
-  main.innerHTML=`<article class="book perdu"><div class="pcat">${CAT_SVG}</div><p class="cno">CDIV</p><h1>${T('This frame didn’t develop.','这一帧没有显影。')}</h1><p class="cdek">${T('The page you were looking for has wandered off — like a cat.','你要找的页面，像猫一样溜走了。')}</p><a class="pback" href="#/">← ${T("Back to Syl's Universe",'回到 Syl 的宇宙')}</a></article>`;
+  main.innerHTML=`<article class="book perdu"><div class="pcat">${CAT_SVG}</div><p class="cno">CDIV</p><h1>${seg(T('This frame didn’t develop.','这一帧没有显影。'))}</h1><p class="cdek">${seg(T('The page you were looking for has wandered off — like a cat.','你要找的页面，像猫一样溜走了。'))}</p><a class="pback" href="#/">← <span lang="en">${HOME_LINK}</span></a></article>`;
 }
 
 const NAVZ={'#/work':'工作','#/music':'音乐','#/lens':'镜头','#/connect':'联系'};

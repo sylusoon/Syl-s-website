@@ -11,6 +11,6 @@ window.sylLoad=(()=>{const seen={};return src=>seen[src]||(seen[src]=new Promise
 let started=false;
 const failed=()=>{const zh=(()=>{try{return localStorage.getItem("sl-lang")==="zh"}catch{return false}})();document.getElementById("main").innerHTML=zh?'<article class="book perdu"><h1><span class="nw">这一页</span><span class="nw">没能</span><span class="nw">加载出来。</span></h1><p class="cdek"><span class="nw">网络</span><span class="nw">可能</span><span class="nw">开了</span><span class="nw">小差，</span><span class="nw">请</span><span class="nw">刷新</span><span class="nw">再试</span><span class="nw">一次。</span></p></article>':'<article class="book perdu"><h1>This page didn’t load.</h1><p class="cdek">The connection may have dropped. Please refresh to try again.</p></article>';document.documentElement.classList.add("book")};
 const run=async()=>{if(started)return;started=true;if(!window.SITE&&!await sylLoad("content.js"))return failed();if(!await sylLoad("app.js"))failed()};
-if(/^#\/?[^/]/.test(location.hash))run();else{setTimeout(run,6000);addEventListener("hashchange",run,{once:true})}
+if(/^#\/?[^/]/.test(location.hash))run();else{setTimeout(run,1500);addEventListener("hashchange",run,{once:true})}
 import("./universe.js").then(run,run);
 </script><noscript><p style="padding:24px">This site needs JavaScript.</p></noscript></body></html>
