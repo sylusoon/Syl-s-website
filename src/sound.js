@@ -261,8 +261,10 @@
     const felis = el && el.closest('.felis-hit');
     const page = (location.hash.match(/^#\/?([^/]+)/) || [])[1];   // inside a chapter, clicks play that chapter's own instrument
     const id = node ? node.dataset.id : felis ? 'felis' : (page && NEBULA[page] ? page : null);
+    const asked = performance.now(), late = () => performance.now() - asked > 1000;   // samples still downloading: drop the note rather than play a pile of them later
     ready.then(() => {
-      if (id && NEBULA[id]) { loadExtras(); Promise.resolve(loading[INSTR[id]]).then(() => nebula(id, 0.95, true)); }
+      if (late()) return;
+      if (id && NEBULA[id]) { loadExtras(); Promise.resolve(loading[INSTR[id]]).then(() => { if (!late()) nebula(id, 0.95, true); }); }
       else piano(e.clientX / innerWidth, 0.9);
     });
   }, true);

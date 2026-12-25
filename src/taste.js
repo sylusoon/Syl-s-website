@@ -6,7 +6,7 @@
   const FILES=['01-jazz','02-rnb','03-soul','04-rock','05-funk','06-alternative','07-folk','08-classical','09-blues','10-musical','11-experimental','12-everything-else'].map(f=>`music/taste/${f}.mp3`);
   const R0=235,STEP=13.5;                       // groove k sits at radius R0-k*STEP (disc radius 250)
   const ARM={x:598,y:46,len:372};               // tonearm pivot and length, in the 640×500 stage
-  let player=null,sel=0,loaded=-1,raf=0;        // kept outside mount: switching language redraws the page while a track plays
+  let player=null,sel=0,loaded=-1,failed=false,raf=0;        // kept outside mount: switching language redraws the page while a track plays
 
   /* Where the stylus lands for a groove: swing the arm until its tip is that far from the spindle. */
   function armAngle(R){
@@ -49,11 +49,11 @@
     let angle=0,drag=null,moved=0,last=0;
     const paint=()=>{rot.style.transform=`rotate(${angle}deg)`};
     const show=n=>{rings.forEach((c,i)=>c.classList.toggle('on',i===n));items.forEach((b,i)=>b.classList.toggle('on',i===n))};
-    const state=()=>{const p=!player.paused;sec.classList.toggle('playing',p);btn.setAttribute('aria-label',(p?T('Pause ','暂停 '):T('Play ','播放 '))+GENRES[sel]);now.textContent=GENRES[sel];
+    const state=()=>{const p=!player.paused;sec.classList.toggle('playing',p);btn.setAttribute('aria-label',(p?T('Pause ','暂停 '):T('Play ','播放 '))+GENRES[sel]);now.textContent=GENRES[sel]+(failed?T(' · tap to retry',' · 点击重试'):'');
       armG.style.transform=`rotate(${p?armAngle(R0-sel*STEP):0}deg)`;
       cancelAnimationFrame(raf);if(p&&!still){last=performance.now();const spin=t=>{if(drag==null){angle+=(t-last)*.045;paint()}last=t;raf=requestAnimationFrame(spin)};raf=requestAnimationFrame(spin)}};
     player.onplaying=player.onpause=player.onended=state;
-    function listen(k,resume){sel=k;show(k);if(!resume||loaded!==k){player.src=FILES[k];loaded=k}player.play().catch(e=>{if(e.name!=='AbortError')now.textContent=GENRES[k]+T(' · tap to retry',' · 点击重试')});state()}
+    function listen(k,resume){sel=k;failed=false;show(k);if(!resume||loaded!==k){player.src=FILES[k];loaded=k}player.play().catch(e=>{if(e.name==='AbortError')return;loaded=-1;failed=true;player.pause();state()});state()}
     btn.onclick=()=>player.paused?listen(sel,true):player.pause();
     items.forEach((b,k)=>{b.onclick=()=>listen(k);b.onmouseenter=()=>show(k)});
     sec.querySelector('.tt-list').onmouseleave=()=>show(sel);
