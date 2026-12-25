@@ -9,7 +9,8 @@
 .u-veil.on{opacity:.55;transition-delay:.25s}
 html.webgl body{background:#0a0a0f}
 html.webgl body::after{content:none;display:none;position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-html.webgl .top,html.webgl main,html.webgl .footer,html.webgl .top{background:linear-gradient(rgba(10,10,15,.82),rgba(10,10,15,0));border-bottom-color:transparent;backdrop-filter:none}
+html.webgl .top,html.webgl main,html.webgl .footer{position:relative;z-index:1}
+html.webgl .top{background:linear-gradient(rgba(10,10,15,.82),rgba(10,10,15,0));border-bottom-color:transparent;backdrop-filter:none}
 html.webgl .footer{border-top-color:rgba(196,200,210,.08);background:linear-gradient(rgba(10,10,15,0),rgba(10,10,15,.7))}
 html.webgl.u-page #universe{opacity:.62}
 html.webgl.u-index #universe{opacity:.5}
