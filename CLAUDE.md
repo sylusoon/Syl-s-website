@@ -37,3 +37,9 @@ If Sylvia gives only one language, write the other and show it to her to check.
 
 - Changes go to a Vercel preview first. Merging into `live` deploys sylusoon.com, so only
   merge when Sylvia says to ship.
+
+## Visit log
+
+`src/analytics.js` posts one entry per browser tab to `api/visit.js`, which stores the IP address in a private
+Vercel Blob store. Sylvia reads it at `/visits` with the password in the `VISITS_PASSWORD` variable on Vercel.
+`api/purge.js` deletes entries after 90 days; the note on the Connect page says so, so change both together.

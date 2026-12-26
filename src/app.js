@@ -278,7 +278,8 @@ function bookCuriosities(){
 function bookConnect(){
   const rows=[{a:T('Email','邮箱'),b:SITE.email,href:'mailto:'+SITE.email},{a:'LinkedIn',b:'linkedin.com/in/sylvialiu030',href:SITE.linkedin,ext:1}];
   if(SITE.instagram)rows.push({a:'Instagram',b:'@'+SITE.instagram,href:`https://www.instagram.com/${encodeURIComponent(SITE.instagram)}/`,ext:1});
-  chapter('connect',{title:T('All the waters of the world meet again.','全世界的水都会重逢。'),dekHtml:'<span hidden></span>',body:`<div class="col">${leaders(rows)}${endcat}</div>`});
+  const note=T('Visits to this site are logged, with IP\u00a0address and approximate location. Only Sylvia sees the log, and each entry is deleted after 90\u00a0days.','本站会记录访问，包括 IP\u00a0地址和大致位置。记录只有 Sylvia 能看到，满 90\u00a0天即删除。');
+  chapter('connect',{title:T('All the waters of the world meet again.','全世界的水都会重逢。'),dekHtml:'<span hidden></span>',body:`<div class="col">${leaders(rows)}${endcat}<p class="log-note dev">${seg(note)}</p></div>`});
 }
 function bookNotFound(){
   bookNight();

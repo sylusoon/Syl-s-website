@@ -17,4 +17,14 @@
   document.head.appendChild(s);
   addEventListener('hashchange',view);
   view();
+
+  /* The visit log Sylvia reads at /visits (api/visit.js adds the IP address). One entry per browser tab. */
+  try{
+    if(sessionStorage.getItem('sl-visit'))return;
+    sessionStorage.setItem('sl-visit','1');
+  }catch{}
+  let ref='';
+  try{ref=new URL(document.referrer).hostname}catch{}
+  fetch('/api/visit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({page:location.hash.replace(/^#/,'').split('?')[0]||'/',from:tag,ref:ref===location.hostname?'':ref})}).catch(()=>{});
 })();
