@@ -58,6 +58,8 @@ html.book:not(.cc-light) .cc-pt .dot{background:#fff;box-shadow:none}
 .book .plates{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
 .book .plates figure{margin:0}.book .plates div{aspect-ratio:4/5;border:.5px solid var(--bi);display:flex;align-items:center;justify-content:center;font-style:italic;font-size:15px}
 .book .plates figcaption{margin-top:8px;text-align:center;font-size:14px;letter-spacing:.1em;text-transform:uppercase;font-size:.78em}
+/* Connect: the note that visits are logged (api/visit.js) */
+.book .log-note{margin:40px auto 0;max-width:30em;text-align:center;text-wrap:balance;font-size:15px;line-height:1.6;opacity:.7}
 .book .leaders{list-style:none;margin:26px 0 0;padding:0}
 .book .leaders a{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:baseline;padding:10px 0;font-size:20px}
 .book .lead{height:1px;transform:translateY(-5px);background:radial-gradient(circle,var(--bi) .7px,transparent 1px) 0 0/7px 1px repeat-x}

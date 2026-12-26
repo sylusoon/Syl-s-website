@@ -1,5 +1,7 @@
 {
   "outputDirectory": "src",
+  "rewrites": [{ "source": "/visits", "destination": "/api/visits" }],
+  "crons": [{ "path": "/api/purge", "schedule": "20 10 * * *" }],
   "headers": [
     {
       "source": "/fonts/g/(.*)",
