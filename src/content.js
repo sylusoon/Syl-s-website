@@ -314,7 +314,10 @@ const SITE = {
     {n:'12',w:1500,h:2000,alt:'Fashion editorial in an office archive among flat files'},
     {n:'13',w:2000,h:1500,alt:'Fashion editorial in an office archive among flat files'},
     {n:'14',w:2000,h:1500,alt:'Fashion editorial in an office archive among flat files'},
-    {n:'15',w:2000,h:1500,alt:'Fashion editorial in an office archive among flat files'}
+    {n:'15',w:2000,h:1500,alt:'Fashion editorial in an office archive among flat files'},
+    {n:'16',w:2000,h:2000,alt:'Fashion editorial in an office archive among flat files'},
+    {n:'17',w:1333,h:2000,alt:'Fashion editorial in an office archive among flat files'},
+    {n:'18',w:1333,h:2000,alt:'Fashion editorial in an office archive among flat files'}
   ]},
   {slug:'red-studio',credit:{t:'@UCLAFPS',u:'https://www.instagram.com/uclafps'},date:'11.2025',place:'',placeZh:'',tags:['portrait','studio'],cover:0,title:'Mouthpiece',titleZh:'Mouthpiece',dek:'',dekZh:'',intro:'',introZh:'',gear:'',images:[
     {n:'01',w:1333,h:2000,alt:'Studio portrait against a red backdrop'},
