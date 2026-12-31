@@ -302,11 +302,8 @@ const SITE = {
     {n:'26',w:2000,h:1500,alt:'Fashion portrait in navy against a concrete wall'},
     {n:'16',w:2000,h:1500,alt:'Fashion portrait in navy against a concrete wall'}
 ]},
-  {slug:'politics-short-skirts',credit:{t:'@UCLAFAST',u:'https://www.instagram.com/uclafast'},date:'10.2026',place:'',placeZh:'',tags:['fashion'],cover:0,title:'Politics & Short Skirts Don\'t Align',titleZh:'Politics & Short Skirts Don\'t Align',dek:'',dekZh:'',intro:'',introZh:'',gear:'',images:[
-    {n:'01',w:2000,h:1548,alt:'Fashion editorial in an office archive among flat files'},
-    {n:'02',w:2000,h:1333,alt:'Fashion editorial in an office archive among flat files'},
+  {slug:'politics-short-skirts',credit:{t:'@UCLAFAST',u:'https://www.instagram.com/uclafast'},date:'10.2026',place:'',placeZh:'',tags:['fashion'],cover:11,title:'Politics & Short Skirts Don\'t Align',titleZh:'Politics & Short Skirts Don\'t Align',dek:'',dekZh:'',intro:'',introZh:'',gear:'',images:[
     {n:'03',w:2000,h:1500,alt:'Fashion editorial in an office archive among flat files'},
-    {n:'04',w:1333,h:2000,alt:'Fashion editorial in an office archive among flat files'},
     {n:'05',w:2000,h:1500,alt:'Fashion editorial in an office archive among flat files'},
     {n:'06',w:2000,h:1333,alt:'Fashion editorial in an office archive among flat files'},
     {n:'07',w:2000,h:1333,alt:'Fashion editorial in an office archive among flat files'},
