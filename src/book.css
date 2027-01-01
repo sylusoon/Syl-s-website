@@ -536,3 +536,11 @@ html:lang(zh-Hans) .book .eye-row .lens-intro{font-size:12px}
   .book .eye-row .lens-intro{max-width:none;font-size:13px}
   .book .eye-row .eye-lead img{width:min(44vw,220px);height:auto}   /* keep the photo's own shape: the desktop height above must not apply */
 }
+/* desktop: series in rows of 3, then rows of 4 */
+@media(min-width:901px){
+  .book .clusters{max-width:1600px;grid-template-columns:repeat(12,minmax(0,1fr));gap:8vh 2.4vw}
+  .book .clusters>.cluster{grid-column:span 3}
+  .book .clusters>.cluster:nth-child(-n+3){grid-column:span 4}
+  .book .clusters>.cluster:nth-child(n+4) .c-label{width:52%}
+  .book .clusters>.cluster:nth-child(n+4) .c-t{font-size:clamp(13px,1vw,15px)}
+}
